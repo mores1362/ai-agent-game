@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
@@ -69,7 +69,7 @@
   /* ---------- Stats: three neat columns ---------- */
   #hud { flex: none; display: grid; grid-template-columns: 1fr 1fr 1fr; margin: 10px 20px 0; }
   .stat { text-align: center; padding: 2px 6px 4px; min-width: 0; }
-  .stat:not(:last-child) { border-left: 1px solid rgba(255,255,255,.38); }
+  .stat:not(:last-child) { border-inline-end: 1px solid rgba(255,255,255,.38); }
   .stat .v { font-size: clamp(19px, 5.6vw, 27px); font-weight: 900; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; text-shadow: 0 2px 12px rgba(2,60,140,.35); }
   .stat .k { font-size: 12.5px; color: rgba(255,255,255,.88); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -188,7 +188,7 @@
   .overlay h1 .en { display: block; font-size: clamp(12px, 3.2vw, 15px); font-weight: 700; color: rgba(255,255,255,.85); letter-spacing: .16em; text-transform: uppercase; margin-top: 2px; }
   .overlay p { margin: 8px 0 0; color: rgba(255,255,255,.92); font-size: clamp(13.5px, 3.8vw, 16px); line-height: 1.9; max-width: 560px; }
   .overlay p .en { display: block; color: rgba(255,255,255,.68); font-size: .86em; direction: ltr; }
-  .shop-group { width: 100%; max-width: 560px; margin-top: 20px; text-align: right; }
+  .shop-group { width: 100%; max-width: 560px; margin-top: 20px; text-align: start; }
   .shop-group h2 { margin: 0 4px 10px; font-size: 17px; font-weight: 900; color: #fff; }
   .shop-group h2 .en { color: #8fb8dd; font-size: 12px; font-weight: 600; }
   .pack-row { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -264,7 +264,7 @@
   .page .lead { margin: 8px 0 0; color: rgba(255,255,255,.92); font-size: 14.5px; line-height: 1.9; }
   .page .lead .en { display: block; color: rgba(255,255,255,.68); font-size: .86em; direction: ltr; }
   .card {
-    margin-top: 18px; padding: 18px 16px; border-radius: 26px; text-align: right;
+    margin-top: 18px; padding: 18px 16px; border-radius: 26px; text-align: start;
     background: linear-gradient(180deg, #17181b, #0a0a0c);
     border: 1px solid rgba(255,255,255,.14);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 36px rgba(0,0,0,.5);
@@ -287,7 +287,7 @@
   .page-msg:empty { display: none; }
 
   /* daily calendar */
-  #dailyGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 14px; direction: rtl; }
+  #dailyGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
   .day-cell {
     border-radius: 16px; padding: 9px 2px 8px; text-align: center;
     background: linear-gradient(180deg, #232529, #141518);
@@ -383,32 +383,32 @@
     <div id="coinBadge" aria-hidden="true">A</div>
     <div id="topTitle">
       <div class="t">AI Agent Miner</div>
-      <div class="s">ماینر AGENT</div>
+      <div class="s" data-i18n="subtitle"></div>
     </div>
-    <button class="icon-btn" id="soundBtn" aria-label="صدا / Sound">🔊</button>
+    <button class="icon-btn" id="soundBtn" data-i18n-aria="sound">🔊</button>
   </div>
 
   <div id="stage">
     <canvas id="game"></canvas>
-    <div id="fullBanner" dir="rtl">🏆 ظرفیت ذخیره پر شد! جمع‌آوری کن · Storage full!</div>
+    <div id="fullBanner" dir="rtl" data-i18n="fullBanner"></div>
   </div>
 
   <div id="hero" dir="rtl">
-    <div class="k">🖥️ AGENT ماین‌شده</div>
+    <div class="k" data-i18n="minedLabel"></div>
     <div id="hudMined">0.00</div>
-    <div id="heroSub">Mined so far</div>
+    <div id="heroSub"></div>
   </div>
 
   <div id="hud" dir="rtl">
-    <div class="stat rate"><div class="v" id="hudRate">5/h</div><div class="k">سرعت ماین</div></div>
-    <div class="stat"><div class="v" id="hudCap">4h</div><div class="k">ظرفیت ذخیره</div></div>
-    <div class="stat"><div class="v" id="hudFull">4:00:00</div><div class="k">تا پر شدن</div></div>
+    <div class="stat rate"><div class="v" id="hudRate">5/h</div><div class="k" data-i18n="rateLabel"></div></div>
+    <div class="stat"><div class="v" id="hudCap">4h</div><div class="k" data-i18n="capLabel"></div></div>
+    <div class="stat"><div class="v" id="hudFull">4:00:00</div><div class="k" data-i18n="toFullLabel"></div></div>
   </div>
 
   <div id="sheet">
     <div id="panel" dir="rtl">
       <div id="panelTop">
-        <span>🗄️ ظرفیت ذخیره <span class="en">Storage</span></span>
+        <span data-i18n="storageLabel"></span>
         <span id="capText"><b>0.00</b> / 20 AGENT</span>
       </div>
       <div id="capBar"><div id="capFill"></div></div>
@@ -417,156 +417,147 @@
 
     <div id="controls" dir="rtl">
       <div class="action">
-        <button id="collectBtn" disabled><span class="ic">🖥️</span><span>در حال ماین</span><small>Mining…</small></button>
-        <div class="lbl">جمع‌آوری<small>Collect</small></div>
+        <button id="collectBtn" disabled><span class="ic">🖥️</span></button>
+        <div class="lbl" data-i18n="collectLabel"></div>
       </div>
       <div class="action">
-        <button id="shopBtn"><span class="ic">🛒</span><small>بسته‌ها · Packs</small></button>
-        <div class="lbl">فروشگاه<small>Shop</small></div>
+        <button id="shopBtn"><span class="ic">🛒</span><small data-i18n="packsLabel"></small></button>
+        <div class="lbl" data-i18n="shopLabel"></div>
       </div>
     </div>
 
     <div id="collectHint" dir="rtl"></div>
     <div id="msgLine" dir="rtl"></div>
 
-    <footer dir="rtl">
-      ماینر خودکار ماین می‌کنه (لول ۱: ۵ AGENT در ساعت؛ لول‌های بالاتر سریع‌ترن)؛ وقتی ظرفیت پر بشه ماین می‌ایسته تا جمع‌آوری کنی. این بازی سود یا برگشت پول را تضمین نمی‌کند؛ ارزش توکن به بازار بستگی دارد.
-      <span class="en">Your ASIC miner works automatically (Level 1: 5 AGENT/hour; higher levels are faster); when storage is full, mining stops until you collect. No guaranteed returns — token value depends on the market.</span>
-    </footer>
+    <footer dir="rtl" data-i18n="footerNote"></footer>
   </div>
 
  </section>
 
   <div class="overlay hidden" id="shopOverlay" data-page="shop" dir="rtl">
-    <h1>🛒 فروشگاه ماینر<span class="en">Miner Shop</span></h1>
-    <p>ماینرت رو ارتقا بده تا سریع‌تر ماین کنه، یا ظرفیت ذخیره رو بالا ببر تا دیرتر پر بشه. پرداخت با SOL به کیف پول پروژه می‌ره.
-      <span class="en">Upgrade your ASIC miner to mine faster, or expand storage so it fills later. Payment in SOL goes to the project wallet.</span>
-    </p>
+    <h1 data-i18n="shopTitle"></h1>
+    <p data-i18n="shopLead"></p>
 
     <div class="shop-group">
-      <h2>🖥️ ارتقای ماینر <span class="en">· ASIC miner levels</span></h2>
+      <h2 data-i18n="minerLevelsTitle"></h2>
       <div class="pack-row">
         <div class="pack" data-pack-card="miner1">
           <div class="asic-visual lv1" aria-hidden="true"><span class="fan"></span></div>
-          <div class="name">ماینر خاکستری · لول ۱</div>
-          <div class="desc">سرعت 5 AGENT در ساعت · دائمی<br><span dir="ltr">Level 1 · 5 AGENT/hour · permanent</span></div>
-          <div class="price">رایگان</div>
-          <div class="sol">Free · included</div>
+          <div class="name" data-i18n="miner1Name"></div>
+          <div class="desc" data-i18n="minerDesc" data-rate="5"></div>
+          <div class="price" data-i18n="free"></div>
+          <div class="sol" data-i18n="freeIncluded"></div>
         </div>
         <div class="pack" data-pack-card="miner2">
           <div class="asic-visual lv2" aria-hidden="true"><span class="fan"></span><span class="fan"></span></div>
-          <div class="name">ماینر آبی · لول ۲</div>
-          <div class="desc">سرعت 10 AGENT در ساعت · دائمی<br><span dir="ltr">Level 2 · 10 AGENT/hour · permanent</span></div>
+          <div class="name" data-i18n="miner2Name"></div>
+          <div class="desc" data-i18n="minerDesc" data-rate="10"></div>
           <div class="price">$0.5</div>
           <div class="sol">≈ 0.00820 SOL</div>
-          <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.00820&amp;cluster=mainnet-beta" target="_blank" rel="noopener">👻 پرداخت با Phantom</a>
-          <button class="confirm" data-pack="miner2">✅ پرداخت کردم، در ربات ثبت کن</button>
+          <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.00820&amp;cluster=mainnet-beta" target="_blank" rel="noopener" data-i18n="payPhantom"></a>
+          <button class="confirm" data-pack="miner2" data-i18n="paidConfirm"></button>
         </div>
         <div class="pack" data-pack-card="miner3">
           <div class="asic-visual lv3" aria-hidden="true"><span class="fan"></span><span class="fan"></span></div>
-          <div class="name">ماینر بنفش · لول ۳</div>
-          <div class="desc">سرعت 15 AGENT در ساعت · دائمی<br><span dir="ltr">Level 3 · 15 AGENT/hour · permanent</span></div>
+          <div class="name" data-i18n="miner3Name"></div>
+          <div class="desc" data-i18n="minerDesc" data-rate="15"></div>
           <div class="price">$1.5</div>
           <div class="sol">≈ 0.02459 SOL</div>
-          <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.02459&amp;cluster=mainnet-beta" target="_blank" rel="noopener">👻 پرداخت با Phantom</a>
-          <button class="confirm" data-pack="miner3">✅ پرداخت کردم، در ربات ثبت کن</button>
+          <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.02459&amp;cluster=mainnet-beta" target="_blank" rel="noopener" data-i18n="payPhantom"></a>
+          <button class="confirm" data-pack="miner3" data-i18n="paidConfirm"></button>
         </div>
         <div class="pack" data-pack-card="miner4">
           <div class="asic-visual lv4" aria-hidden="true"><span class="fan"></span><span class="fan"></span><span class="fan"></span></div>
-          <div class="name">ماینر طلایی · لول ۴</div>
-          <div class="desc">سرعت 25 AGENT در ساعت · دائمی<br><span dir="ltr">Level 4 · 25 AGENT/hour · permanent</span></div>
+          <div class="name" data-i18n="miner4Name"></div>
+          <div class="desc" data-i18n="minerDesc" data-rate="25"></div>
           <div class="price">$3</div>
           <div class="sol">≈ 0.04918 SOL</div>
-          <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.04918&amp;cluster=mainnet-beta" target="_blank" rel="noopener">👻 پرداخت با Phantom</a>
-          <button class="confirm" data-pack="miner4">✅ پرداخت کردم، در ربات ثبت کن</button>
+          <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.04918&amp;cluster=mainnet-beta" target="_blank" rel="noopener" data-i18n="payPhantom"></a>
+          <button class="confirm" data-pack="miner4" data-i18n="paidConfirm"></button>
         </div>
       </div>
     </div>
 
     <div class="shop-group">
-      <h2>⚡ افزایش سرعت ماین <span class="en">· Speed boost</span></h2>
+      <h2 data-i18n="speedBoostTitle"></h2>
       <div class="pack-row">
         <div class="pack" data-pack-card="speed2">
-          <div class="name">سرعت ×۲</div>
-          <div class="desc">ماین دوبرابر سریع‌تر، به مدت ۷ روز<br><span dir="ltr">2× mining for 7 days</span></div>
+          <div class="name" data-i18n="speed2Name"></div>
+          <div class="desc" data-i18n="speed2Desc"></div>
           <div class="price">$0.5</div>
           <div class="sol">≈ 0.00820 SOL</div>
-          <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.00820&amp;cluster=mainnet-beta" target="_blank" rel="noopener">👻 پرداخت با Phantom</a>
-          <button class="confirm" data-pack="speed2">✅ پرداخت کردم، در ربات ثبت کن</button>
+          <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.00820&amp;cluster=mainnet-beta" target="_blank" rel="noopener" data-i18n="payPhantom"></a>
+          <button class="confirm" data-pack="speed2" data-i18n="paidConfirm"></button>
         </div>
         <div class="pack" data-pack-card="speed3">
-          <div class="name">سرعت ×۳</div>
-          <div class="desc">ماین سه‌برابر سریع‌تر، به مدت ۳۰ روز<br><span dir="ltr">3× mining for 30 days</span></div>
+          <div class="name" data-i18n="speed3Name"></div>
+          <div class="desc" data-i18n="speed3Desc"></div>
           <div class="price">$1.5</div>
           <div class="sol">≈ 0.02459 SOL</div>
-          <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.02459&amp;cluster=mainnet-beta" target="_blank" rel="noopener">👻 پرداخت با Phantom</a>
-          <button class="confirm" data-pack="speed3">✅ پرداخت کردم، در ربات ثبت کن</button>
+          <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.02459&amp;cluster=mainnet-beta" target="_blank" rel="noopener" data-i18n="payPhantom"></a>
+          <button class="confirm" data-pack="speed3" data-i18n="paidConfirm"></button>
         </div>
       </div>
     </div>
 
     <div class="shop-group">
-      <h2>🗄️ افزایش ساعت ماین (دائمی) <span class="en">· Storage, permanent</span></h2>
+      <h2 data-i18n="storageTitle"></h2>
       <div class="pack-row">
         <div class="pack" data-pack-card="cap8">
-          <div class="name">ظرفیت ۸ ساعت</div>
-          <div class="desc">ماینر تا ۸ ساعت ماین می‌کنه؛ دائمی<br><span dir="ltr">8h storage · permanent</span></div>
+          <div class="name" data-i18n="capName" data-h="8"></div>
+          <div class="desc" data-i18n="capDesc" data-h="8"></div>
           <div class="price">$0.3</div>
           <div class="sol">≈ 0.00492 SOL</div>
-          <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.00492&amp;cluster=mainnet-beta" target="_blank" rel="noopener">👻 پرداخت با Phantom</a>
-          <button class="confirm" data-pack="cap8">✅ پرداخت کردم، در ربات ثبت کن</button>
+          <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.00492&amp;cluster=mainnet-beta" target="_blank" rel="noopener" data-i18n="payPhantom"></a>
+          <button class="confirm" data-pack="cap8" data-i18n="paidConfirm"></button>
         </div>
         <div class="pack" data-pack-card="cap12">
-          <div class="name">ظرفیت ۱۲ ساعت</div>
-          <div class="desc">ماینر تا ۱۲ ساعت ماین می‌کنه؛ دائمی<br><span dir="ltr">12h storage · permanent</span></div>
+          <div class="name" data-i18n="capName" data-h="12"></div>
+          <div class="desc" data-i18n="capDesc" data-h="12"></div>
           <div class="price">$0.5</div>
           <div class="sol">≈ 0.00820 SOL</div>
-          <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.00820&amp;cluster=mainnet-beta" target="_blank" rel="noopener">👻 پرداخت با Phantom</a>
-          <button class="confirm" data-pack="cap12">✅ پرداخت کردم، در ربات ثبت کن</button>
+          <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.00820&amp;cluster=mainnet-beta" target="_blank" rel="noopener" data-i18n="payPhantom"></a>
+          <button class="confirm" data-pack="cap12" data-i18n="paidConfirm"></button>
         </div>
       </div>
     </div>
 
-    <p style="font-size:.9em">بعد از پرداخت، دکمه‌ی «پرداخت کردم» رو بزن و هش تراکنش رو در ربات بفرست تا بسته بعد از تأیید فعال بشه.
-      <span class="en">After paying, tap “I paid” and send the transaction hash in the bot — the pack activates after verification.</span>
-    </p>
+    <p style="font-size:.9em" data-i18n="shopNote"></p>
     <div id="shopSent"></div>
-    <button class="ghost-btn" id="shopCloseBtn">🏠 بازگشت به خانه · Back home</button>
+    <button class="ghost-btn" id="shopCloseBtn" data-i18n="backHome"></button>
   </div>
 
   <section class="page hidden" id="page-tasks" data-page="tasks" dir="rtl">
     <div class="page-inner">
-      <h1>🎯 تسک‌ها<span class="en">Tasks &amp; Daily Rewards</span></h1>
-      <p class="lead">هر روز به بازی سر بزن و جایزه‌ت رو بگیر؛ جایزه‌ها هر روز بزرگ‌تر می‌شن: روز ۱ پنج، روز ۷ بیست‌وپنج، روز ۱۴ پنجاه و روز ۳۰ صدوپنجاه AGENT.
-        <span class="en">Come back every day — rewards grow: day 1 = 5, day 7 = 25, day 14 = 50, day 30 = 150 AGENT.</span>
-      </p>
+      <h1 data-i18n="tasksTitle"></h1>
+      <p class="lead" data-i18n="tasksLead"></p>
 
       <div class="card">
-        <h2>📅 جایزه‌ی روزانه‌ی ۳۰ روزه <span class="en">· 30-day daily reward</span></h2>
+        <h2 data-i18n="dailyTitle"></h2>
         <p class="sub" id="dailyStatus"></p>
         <div id="dailyGrid"></div>
-        <button class="big-btn gold" id="dailyClaimBtn">🎁 دریافت جایزه‌ی امروز</button>
+        <button class="big-btn gold" id="dailyClaimBtn" data-i18n="claimTodayReward"></button>
         <div class="page-msg" id="dailyMsg"></div>
       </div>
 
       <div class="card">
-        <h2>🤝 تسک‌های جوین <span class="en">· Join tasks</span></h2>
-        <p class="sub">عضو کانال و گروه رسمی شو و جایزه بگیر. لینک‌ها به‌زودی اینجا اضافه می‌شن.</p>
+        <h2 data-i18n="joinTitle"></h2>
+        <p class="sub" data-i18n="joinSub"></p>
         <div class="task-row">
           <div class="task-ic">📣</div>
           <div class="task-info">
-            <div class="t">عضویت در کانال رسمی <span class="soon-badge">به‌زودی</span></div>
-            <div class="s">جایزه: <b>+20 AGENT</b> · Join the official channel</div>
+            <div class="t"><span data-i18n="joinChannel"></span> <span class="soon-badge" data-i18n="soon"></span></div>
+            <div class="s" data-i18n="reward20"></div>
           </div>
-          <button class="claim-btn" data-task="join_channel">دریافت</button>
+          <button class="claim-btn" data-task="join_channel" data-i18n="claim"></button>
         </div>
         <div class="task-row">
           <div class="task-ic">💬</div>
           <div class="task-info">
-            <div class="t">عضویت در گروه رسمی <span class="soon-badge">به‌زودی</span></div>
-            <div class="s">جایزه: <b>+20 AGENT</b> · Join the official group</div>
+            <div class="t"><span data-i18n="joinGroup"></span> <span class="soon-badge" data-i18n="soon"></span></div>
+            <div class="s" data-i18n="reward20"></div>
           </div>
-          <button class="claim-btn" data-task="join_group">دریافت</button>
+          <button class="claim-btn" data-task="join_group" data-i18n="claim"></button>
         </div>
         <div class="page-msg" id="taskMsg"></div>
       </div>
@@ -575,22 +566,20 @@
 
   <section class="page hidden" id="page-invite" data-page="invite" dir="rtl">
     <div class="page-inner">
-      <h1>👥 دعوت دوستان<span class="en">Invite Friends</span></h1>
-      <p class="lead">لینک دعوتت رو برای دوستات بفرست؛ هر دوستی که با لینک تو وارد ربات بشه، برای تو جایزه‌ی AGENT میاره.
-        <span class="en">Share your invite link — every friend who joins through it earns you AGENT.</span>
-      </p>
+      <h1 data-i18n="inviteTitle"></h1>
+      <p class="lead" data-i18n="inviteLead"></p>
 
       <div class="card">
-        <h2>🔗 لینک دعوت تو <span class="en">· Your invite link</span></h2>
+        <h2 data-i18n="inviteLinkTitle"></h2>
         <div class="link-box">
-          <input id="inviteLink" type="text" readonly value="https://t.me/AiAgentMinebot" aria-label="لینک دعوت" />
-          <button class="copy-btn" id="copyInviteBtn">📋 کپی</button>
+          <input id="inviteLink" type="text" readonly value="https://t.me/AiAgentMinebot" data-i18n-aria="inviteLinkAria" />
+          <button class="copy-btn" id="copyInviteBtn" data-i18n="copy"></button>
         </div>
-        <button class="big-btn" id="shareInviteBtn">📤 اشتراک‌گذاری در تلگرام</button>
+        <button class="big-btn" id="shareInviteBtn" data-i18n="shareTelegram"></button>
         <div class="page-msg" id="inviteMsg"></div>
         <div class="stat-pair">
-          <div class="cell"><div class="v" id="inviteCount">—</div><div class="k">دوستان دعوت‌شده<br>Invited friends</div></div>
-          <div class="cell"><div class="v" id="inviteEarned">—</div><div class="k">جایزه‌ی دعوت (AGENT)<br>Referral earnings</div></div>
+          <div class="cell"><div class="v" id="inviteCount">—</div><div class="k" data-i18n="invitedFriends"></div></div>
+          <div class="cell"><div class="v" id="inviteEarned">—</div><div class="k" data-i18n="referralEarnings"></div></div>
         </div>
       </div>
     </div>
@@ -598,45 +587,43 @@
 
   <section class="page hidden" id="page-wallet" data-page="wallet" dir="rtl">
     <div class="page-inner">
-      <h1>👛 کیف پول<span class="en">Wallet</span></h1>
-      <p class="lead">موجودی AGENT و برداشت به کیف پول سولانای خودت.
-        <span class="en">Your AGENT balance and withdrawals to your Solana wallet.</span>
-      </p>
+      <h1 data-i18n="walletTitle"></h1>
+      <p class="lead" data-i18n="walletLead"></p>
 
       <div class="card">
-        <h2>💰 موجودی <span class="en">· Balance</span></h2>
+        <h2 data-i18n="balanceTitle"></h2>
         <div class="balance-big">
           <div class="v" id="walletBalance">0.00</div>
-          <div class="k">AGENT · موجودی در ربات</div>
+          <div class="k" data-i18n="balanceInBot"></div>
         </div>
-        <p class="sub" style="text-align:center">حداقل برداشت: <b style="color:#ffd23e">1,000 AGENT</b> · Minimum withdrawal: 1,000 AGENT</p>
+        <p class="sub" style="text-align:center" data-i18n="minWithdraw"></p>
       </div>
 
       <div class="card">
-        <h2>🔌 وصل کردن کیف پول سولانا <span class="en">· Connect Solana wallet</span></h2>
-        <p class="sub">آدرس کیف پول سولانات (مثل Phantom) رو وارد و ذخیره کن تا برداشت به همون آدرس انجام بشه.</p>
+        <h2 data-i18n="connectWalletTitle"></h2>
+        <p class="sub" data-i18n="connectWalletSub"></p>
         <input class="wallet-input" id="walletInput" type="text" inputmode="text" autocomplete="off" spellcheck="false"
-               placeholder="Solana wallet address…" aria-label="آدرس کیف پول سولانا" />
-        <button class="big-btn" id="saveWalletBtn">💾 ذخیره‌ی کیف پول</button>
+               data-i18n-placeholder="walletPlaceholder" data-i18n-aria="walletAria" />
+        <button class="big-btn" id="saveWalletBtn" data-i18n="saveWallet"></button>
         <div class="saved-wallet" id="savedWallet"></div>
-        <div style="text-align:center"><button class="text-btn" id="removeWalletBtn" style="display:none">حذف کیف پول ذخیره‌شده</button></div>
+        <div style="text-align:center"><button class="text-btn" id="removeWalletBtn" style="display:none" data-i18n="removeWallet"></button></div>
       </div>
 
       <div class="card">
-        <h2>🏧 برداشت <span class="en">· Withdraw</span></h2>
-        <p class="sub">درخواست برداشت به ربات ارسال می‌شه و بعد از تأیید، AGENT به کیف پول سولانات واریز می‌شه.</p>
-        <button class="big-btn gold" id="withdrawBtn">🏧 درخواست برداشت</button>
+        <h2 data-i18n="withdrawTitle"></h2>
+        <p class="sub" data-i18n="withdrawSub"></p>
+        <button class="big-btn gold" id="withdrawBtn" data-i18n="withdrawBtn"></button>
         <div class="page-msg" id="walletMsg"></div>
       </div>
     </div>
   </section>
 
-  <nav id="tabbar" dir="rtl" aria-label="منوی بازی">
-    <button class="tab-btn active" data-tab="home"><span class="ic">🏠</span><span class="lbl">خانه</span></button>
-    <button class="tab-btn" data-tab="tasks"><span class="ic">🎯<span class="tab-dot" id="tasksDot"></span></span><span class="lbl">تسک‌ها</span></button>
-    <button class="tab-btn" data-tab="shop"><span class="ic">🛒</span><span class="lbl">فروشگاه</span></button>
-    <button class="tab-btn" data-tab="invite"><span class="ic">👥</span><span class="lbl">دعوت دوستان</span></button>
-    <button class="tab-btn" data-tab="wallet"><span class="ic">👛</span><span class="lbl">کیف پول</span></button>
+  <nav id="tabbar" dir="rtl" data-i18n-aria="tabbarAria">
+    <button class="tab-btn active" data-tab="home"><span class="ic">🏠</span><span class="lbl" data-i18n="tabHome"></span></button>
+    <button class="tab-btn" data-tab="tasks"><span class="ic">🎯<span class="tab-dot" id="tasksDot"></span></span><span class="lbl" data-i18n="tabTasks"></span></button>
+    <button class="tab-btn" data-tab="shop"><span class="ic">🛒</span><span class="lbl" data-i18n="tabShop"></span></button>
+    <button class="tab-btn" data-tab="invite"><span class="ic">👥</span><span class="lbl" data-i18n="tabInvite"></span></button>
+    <button class="tab-btn" data-tab="wallet"><span class="ic">👛</span><span class="lbl" data-i18n="tabWallet"></span></button>
   </nav>
 </div>
 
@@ -649,7 +636,631 @@
   if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
   /* Collect / buy_pack always send to the bot via tg.sendData whenever
      the Telegram WebApp object exists — no initData/query_id guard. */
-  var SEND_FAIL_MSG = "⚠️ ارسال به ربات انجام نشد؛ توکن‌هات سر جاشونن، دوباره تلاش کن. · Could not send to the bot — your tokens are safe, try again.";
+  /* ---------- Language ----------
+     The bot passes the user's chosen language as ?lang=en|fa|ar|hi|zh|es|ru
+     so the game always matches the bot. Fallbacks: the Telegram user's
+     language_code, then Persian. fa/ar are RTL, the rest LTR. */
+  var SUPPORTED_LANGS = ["en", "fa", "ar", "hi", "zh", "es", "ru"];
+  function detectLang() {
+    var m = location.search.match(/[?&]lang=([a-zA-Z-]+)/);
+    var cand = m ? m[1].toLowerCase().split("-")[0] : "";
+    if (SUPPORTED_LANGS.indexOf(cand) !== -1) return cand;
+    try {
+      var lc = tg && tg.initDataUnsafe && tg.initDataUnsafe.user &&
+               tg.initDataUnsafe.user.language_code;
+      if (lc) {
+        cand = String(lc).toLowerCase().split("-")[0];
+        if (SUPPORTED_LANGS.indexOf(cand) !== -1) return cand;
+      }
+    } catch (e) {}
+    return "fa";
+  }
+  var LANG = detectLang();
+  var IS_RTL = (LANG === "fa" || LANG === "ar");
+
+  var I18N = {
+    fa: {
+      docTitle: "AI Agent Miner — ماینر AGENT", subtitle: "ماینر AGENT", sound: "صدا",
+      fullBanner: "🏆 ظرفیت ذخیره پر شد! جمع‌آوری کن",
+      minedLabel: "🖥️ AGENT ماین‌شده", rateLabel: "سرعت ماین", capLabel: "ظرفیت ذخیره",
+      toFullLabel: "تا پر شدن", storageLabel: "🗄️ ظرفیت ذخیره",
+      collectLabel: "جمع‌آوری", shopLabel: "فروشگاه", packsLabel: "بسته‌ها",
+      footerNote: "ماینر خودکار ماین می‌کنه (لول ۱: ۵ AGENT در ساعت؛ لول‌های بالاتر سریع‌ترن)؛ وقتی ظرفیت پر بشه ماین می‌ایسته تا جمع‌آوری کنی. این بازی سود یا برگشت پول را تضمین نمی‌کند؛ ارزش توکن به بازار بستگی دارد.",
+      shopTitle: "🛒 فروشگاه ماینر",
+      shopLead: "ماینرت رو ارتقا بده تا سریع‌تر ماین کنه، یا ظرفیت ذخیره رو بالا ببر تا دیرتر پر بشه. پرداخت با SOL به کیف پول پروژه می‌ره.",
+      minerLevelsTitle: "🖥️ ارتقای ماینر", speedBoostTitle: "⚡ افزایش سرعت ماین",
+      storageTitle: "🗄️ افزایش ساعت ماین (دائمی)",
+      miner1Name: "ماینر خاکستری · لول ۱", miner2Name: "ماینر آبی · لول ۲",
+      miner3Name: "ماینر بنفش · لول ۳", miner4Name: "ماینر طلایی · لول ۴",
+      miner1Short: "ماینر خاکستری", miner2Short: "ماینر آبی",
+      miner3Short: "ماینر بنفش", miner4Short: "ماینر طلایی",
+      minerDesc: "سرعت {rate} AGENT در ساعت · دائمی",
+      free: "رایگان", freeIncluded: "رایگان · شامل شده",
+      payPhantom: "👻 پرداخت با Phantom", paidConfirm: "✅ پرداخت کردم، در ربات ثبت کن",
+      speed2Name: "سرعت ×۲", speed2Desc: "ماین دوبرابر سریع‌تر، به مدت ۷ روز",
+      speed3Name: "سرعت ×۳", speed3Desc: "ماین سه‌برابر سریع‌تر، به مدت ۳۰ روز",
+      capName: "ظرفیت {h} ساعت", capDesc: "ماینر تا {h} ساعت ماین می‌کنه؛ دائمی",
+      shopNote: "بعد از پرداخت، دکمه‌ی «پرداخت کردم» رو بزن و هش تراکنش رو در ربات بفرست تا بسته بعد از تأیید فعال بشه.",
+      backHome: "🏠 بازگشت به خانه",
+      tasksTitle: "🎯 تسک‌ها",
+      tasksLead: "هر روز به بازی سر بزن و جایزه‌ت رو بگیر؛ جایزه‌ها هر روز بزرگ‌تر می‌شن: روز ۱ پنج، روز ۷ بیست‌وپنج، روز ۱۴ پنجاه و روز ۳۰ صدوپنجاه AGENT.",
+      dailyTitle: "📅 جایزه‌ی روزانه‌ی ۳۰ روزه", claimTodayReward: "🎁 دریافت جایزه‌ی امروز",
+      joinTitle: "🤝 تسک‌های جوین",
+      joinSub: "عضو کانال و گروه رسمی شو و جایزه بگیر. لینک‌ها به‌زودی اینجا اضافه می‌شن.",
+      joinChannel: "عضویت در کانال رسمی", joinGroup: "عضویت در گروه رسمی",
+      soon: "به‌زودی", reward20: "جایزه: +20 AGENT", claim: "دریافت",
+      inviteTitle: "👥 دعوت دوستان",
+      inviteLead: "لینک دعوتت رو برای دوستات بفرست؛ هر دوستی که با لینک تو وارد ربات بشه، برای تو جایزه‌ی AGENT میاره.",
+      inviteLinkTitle: "🔗 لینک دعوت تو", inviteLinkAria: "لینک دعوت",
+      copy: "📋 کپی", shareTelegram: "📤 اشتراک‌گذاری در تلگرام",
+      invitedFriends: "دوستان دعوت‌شده", referralEarnings: "جایزه‌ی دعوت (AGENT)",
+      walletTitle: "👛 کیف پول",
+      walletLead: "موجودی AGENT و برداشت به کیف پول سولانای خودت.",
+      balanceTitle: "💰 موجودی", balanceInBot: "AGENT · موجودی در ربات",
+      minWithdraw: "حداقل برداشت: 1,000 AGENT",
+      connectWalletTitle: "🔌 وصل کردن کیف پول سولانا",
+      connectWalletSub: "آدرس کیف پول سولانات (مثل Phantom) رو وارد و ذخیره کن تا برداشت به همون آدرس انجام بشه.",
+      walletPlaceholder: "آدرس کیف پول سولانا…", walletAria: "آدرس کیف پول سولانا",
+      saveWallet: "💾 ذخیره‌ی کیف پول", removeWallet: "حذف کیف پول ذخیره‌شده",
+      withdrawTitle: "🏧 برداشت",
+      withdrawSub: "درخواست برداشت به ربات ارسال می‌شه و بعد از تأیید، AGENT به کیف پول سولانات واریز می‌شه.",
+      withdrawBtn: "🏧 درخواست برداشت",
+      tabHome: "خانه", tabTasks: "تسک‌ها", tabShop: "فروشگاه",
+      tabInvite: "دعوت دوستان", tabWallet: "کیف پول", tabbarAria: "منوی بازی",
+      sendFail: "⚠️ ارسال به ربات انجام نشد؛ توکن‌هات سر جاشونن، دوباره تلاش کن.",
+      daysHours: "{d} روز و {h} ساعت", hoursMins: "{h} ساعت و {m} دقیقه",
+      ofCapacity: "از ظرفیت {cap} AGENT", full: "پر!",
+      boostLineBoosted: "🖥️ {name} (لول {level}) · ⚡ بوست سرعت ×{mult} فعاله · {left} مونده",
+      boostLineNormal: "🖥️ {name} (لول {level}) · سرعت {rate} AGENT در ساعت · ظرفیت {hours} ساعته ({cap} AGENT)",
+      totalCollected: " · مجموع جمع‌آوری: {total} AGENT",
+      mining: "در حال ماین", minAmount: "حداقل {min} AGENT",
+      hintReady: "✅ {whole} توکن کامل به بالانس ربات اضافه می‌شه",
+      hintRemainder: " · {rest} AGENT باقی‌مانده ذخیره می‌مونه",
+      hintWait: "⏳ حداقل برداشت {min} توکنه · {left} AGENT دیگه تا فعال شدن دکمه مونده",
+      collectTooLow: "⏳ حداقل برداشت {min} توکنه؛ هنوز {left} AGENT مونده",
+      collectSuccess: "✅ {amount} AGENT به بالانس ربات اضافه شد",
+      active: "✅ فعاله",
+      packSent: "✅ درخواست بسته به ربات ارسال شد؛ هش تراکنش رو در ربات بفرست تا بعد از تأیید فعال بشه.",
+      packSendFail: "ℹ️ ارسال درخواست به ربات انجام نشد؛ بازی رو داخل ربات تلگرام باز کن و دوباره تلاش کن.",
+      day: "روز {day}",
+      dailyAllDone: "🏆 هر ۳۰ روز رو کامل کردی! آفرین",
+      dailyCompletedBtn: "✅ کامل شد",
+      dailyClaimedToday: "✅ جایزه‌ی امروز (روز {claimed} · +{reward} AGENT) گرفته شد؛ فردا برای روز {today} برگرد",
+      comeBackTomorrowBtn: "⏳ فردا دوباره بیا",
+      dailyTodayStatus: "🎁 جایزه‌ی امروز: روز {today} · +{reward} AGENT",
+      dailyTomorrow: " · فردا +{reward} AGENT",
+      dailyClaimBtnText: "🎁 دریافت +{reward} AGENT (روز {today})",
+      sent: "✅ ارسال شد",
+      dailyClaimSent: "✅ جایزه‌ی روز {day} (+{reward} AGENT) به ربات ارسال شد",
+      taskClaimSent: "✅ درخواست جایزه‌ی تسک به ربات ارسال شد",
+      inviteCopied: "✅ لینک دعوت کپی شد",
+      shareText: "⛏️ با من AGENT ماین کن! ماینرت رو روشن کن و هر روز جایزه بگیر 👇",
+      invalidWallet: "⚠️ آدرس کیف پول سولانا معتبر نیست؛ دوباره بررسی کن",
+      walletSaved: "✅ کیف پول ذخیره شد", walletRemoved: "کیف پول حذف شد",
+      saveWalletFirst: "⚠️ اول آدرس کیف پول سولانات رو ذخیره کن",
+      withdrawSent: "✅ درخواست برداشت به ربات ارسال شد؛ بعد از تأیید واریز می‌شه",
+      canvasFull: "FULL · پر"
+    },
+    en: {
+      docTitle: "AI Agent Miner", subtitle: "AGENT Miner", sound: "Sound",
+      fullBanner: "🏆 Storage full! Collect now",
+      minedLabel: "🖥️ AGENT mined", rateLabel: "Mining speed", capLabel: "Storage",
+      toFullLabel: "Until full", storageLabel: "🗄️ Storage",
+      collectLabel: "Collect", shopLabel: "Shop", packsLabel: "Packs",
+      footerNote: "Your ASIC miner works automatically (Level 1: 5 AGENT/hour; higher levels are faster); when storage is full, mining stops until you collect. No guaranteed returns — token value depends on the market.",
+      shopTitle: "🛒 Miner Shop",
+      shopLead: "Upgrade your ASIC miner to mine faster, or expand storage so it fills later. Payment in SOL goes to the project wallet.",
+      minerLevelsTitle: "🖥️ ASIC miner levels", speedBoostTitle: "⚡ Speed boost",
+      storageTitle: "🗄️ Storage (permanent)",
+      miner1Name: "Gray Miner · Level 1", miner2Name: "Blue Miner · Level 2",
+      miner3Name: "Purple Miner · Level 3", miner4Name: "Gold Miner · Level 4",
+      miner1Short: "Gray Miner", miner2Short: "Blue Miner",
+      miner3Short: "Purple Miner", miner4Short: "Gold Miner",
+      minerDesc: "{rate} AGENT/hour · permanent",
+      free: "Free", freeIncluded: "Free · included",
+      payPhantom: "👻 Pay with Phantom", paidConfirm: "✅ I paid — register in the bot",
+      speed2Name: "Speed ×2", speed2Desc: "Mine 2× faster for 7 days",
+      speed3Name: "Speed ×3", speed3Desc: "Mine 3× faster for 30 days",
+      capName: "{h}h storage", capDesc: "Mine for up to {h} hours · permanent",
+      shopNote: "After paying, tap “I paid” and send the transaction hash in the bot — the pack activates after verification.",
+      backHome: "🏠 Back home",
+      tasksTitle: "🎯 Tasks",
+      tasksLead: "Come back every day and claim your reward — rewards grow daily: day 1 = 5, day 7 = 25, day 14 = 50, day 30 = 150 AGENT.",
+      dailyTitle: "📅 30-day daily reward", claimTodayReward: "🎁 Claim today's reward",
+      joinTitle: "🤝 Join tasks",
+      joinSub: "Join the official channel and group to earn rewards. Links coming soon.",
+      joinChannel: "Join the official channel", joinGroup: "Join the official group",
+      soon: "Soon", reward20: "Reward: +20 AGENT", claim: "Claim",
+      inviteTitle: "👥 Invite Friends",
+      inviteLead: "Share your invite link — every friend who joins through it earns you AGENT.",
+      inviteLinkTitle: "🔗 Your invite link", inviteLinkAria: "Invite link",
+      copy: "📋 Copy", shareTelegram: "📤 Share on Telegram",
+      invitedFriends: "Invited friends", referralEarnings: "Referral earnings (AGENT)",
+      walletTitle: "👛 Wallet",
+      walletLead: "Your AGENT balance and withdrawals to your Solana wallet.",
+      balanceTitle: "💰 Balance", balanceInBot: "AGENT · balance in the bot",
+      minWithdraw: "Minimum withdrawal: 1,000 AGENT",
+      connectWalletTitle: "🔌 Connect Solana wallet",
+      connectWalletSub: "Enter and save your Solana wallet address (e.g. Phantom) so withdrawals go to it.",
+      walletPlaceholder: "Solana wallet address…", walletAria: "Solana wallet address",
+      saveWallet: "💾 Save wallet", removeWallet: "Remove saved wallet",
+      withdrawTitle: "🏧 Withdraw",
+      withdrawSub: "Your withdrawal request is sent to the bot; after approval, AGENT is sent to your Solana wallet.",
+      withdrawBtn: "🏧 Request withdrawal",
+      tabHome: "Home", tabTasks: "Tasks", tabShop: "Shop",
+      tabInvite: "Invite", tabWallet: "Wallet", tabbarAria: "Game menu",
+      sendFail: "⚠️ Could not send to the bot — your tokens are safe, try again.",
+      daysHours: "{d}d {h}h", hoursMins: "{h}h {m}m",
+      ofCapacity: "of {cap} AGENT capacity", full: "Full!",
+      boostLineBoosted: "🖥️ {name} (Level {level}) · ⚡ {mult}× speed boost active · {left} left",
+      boostLineNormal: "🖥️ {name} (Level {level}) · {rate} AGENT/hour · {hours}h storage ({cap} AGENT)",
+      totalCollected: " · Total collected: {total} AGENT",
+      mining: "Mining…", minAmount: "Min {min} AGENT",
+      hintReady: "✅ {whole} whole tokens will be added to your bot balance",
+      hintRemainder: " · {rest} AGENT stays in storage",
+      hintWait: "⏳ Minimum collect is {min} token · {left} AGENT to go",
+      collectTooLow: "⏳ Minimum collect is {min} token; {left} AGENT to go",
+      collectSuccess: "✅ {amount} AGENT added to your bot balance",
+      active: "✅ Active",
+      packSent: "✅ Request sent — send your tx hash in the bot for verification.",
+      packSendFail: "ℹ️ Could not send the request — open the game inside the Telegram bot and try again.",
+      day: "Day {day}",
+      dailyAllDone: "🏆 All 30 days claimed — well done!",
+      dailyCompletedBtn: "✅ Completed",
+      dailyClaimedToday: "✅ Today's reward (day {claimed} · +{reward} AGENT) claimed; come back tomorrow for day {today}",
+      comeBackTomorrowBtn: "⏳ Come back tomorrow",
+      dailyTodayStatus: "🎁 Today's reward: day {today} · +{reward} AGENT",
+      dailyTomorrow: " · tomorrow +{reward} AGENT",
+      dailyClaimBtnText: "🎁 Claim +{reward} AGENT (day {today})",
+      sent: "✅ Sent",
+      dailyClaimSent: "✅ Day {day} reward (+{reward} AGENT) sent to the bot",
+      taskClaimSent: "✅ Task claim sent to the bot",
+      inviteCopied: "✅ Invite link copied",
+      shareText: "⛏️ Mine AGENT with me! Start your miner and earn daily rewards 👇",
+      invalidWallet: "⚠️ Invalid Solana wallet address — please check it",
+      walletSaved: "✅ Wallet saved", walletRemoved: "Wallet removed",
+      saveWalletFirst: "⚠️ Save your Solana wallet first",
+      withdrawSent: "✅ Withdrawal request sent to the bot; it pays out after approval",
+      canvasFull: "FULL"
+    },
+    ar: {
+      docTitle: "AI Agent Miner — مُعدّن AGENT", subtitle: "مُعدّن AGENT", sound: "الصوت",
+      fullBanner: "🏆 امتلأ التخزين! اجمع الآن",
+      minedLabel: "🖥️ AGENT المُعدّن", rateLabel: "سرعة التعدين", capLabel: "التخزين",
+      toFullLabel: "حتى الامتلاء", storageLabel: "🗄️ التخزين",
+      collectLabel: "جمع", shopLabel: "المتجر", packsLabel: "الحزم",
+      footerNote: "يعمل المُعدّن تلقائيًا (المستوى ١: 5 AGENT في الساعة؛ المستويات الأعلى أسرع)؛ وعند امتلاء التخزين يتوقف التعدين حتى تجمع. لا أرباح مضمونة — قيمة التوكن تعتمد على السوق.",
+      shopTitle: "🛒 متجر المُعدّن",
+      shopLead: "رقِّ المُعدّن ليعدّن أسرع، أو وسّع التخزين ليمتلئ لاحقًا. الدفع بـ SOL يذهب إلى محفظة المشروع.",
+      minerLevelsTitle: "🖥️ ترقية المُعدّن", speedBoostTitle: "⚡ تعزيز السرعة",
+      storageTitle: "🗄️ التخزين (دائم)",
+      miner1Name: "المُعدّن الرمادي · المستوى ١", miner2Name: "المُعدّن الأزرق · المستوى ٢",
+      miner3Name: "المُعدّن البنفسجي · المستوى ٣", miner4Name: "المُعدّن الذهبي · المستوى ٤",
+      miner1Short: "المُعدّن الرمادي", miner2Short: "المُعدّن الأزرق",
+      miner3Short: "المُعدّن البنفسجي", miner4Short: "المُعدّن الذهبي",
+      minerDesc: "{rate} AGENT في الساعة · دائم",
+      free: "مجاني", freeIncluded: "مجاني · مشمول",
+      payPhantom: "👻 ادفع بـ Phantom", paidConfirm: "✅ دفعت — سجّل في البوت",
+      speed2Name: "السرعة ×٢", speed2Desc: "تعدين أسرع بمرتين لمدة ٧ أيام",
+      speed3Name: "السرعة ×٣", speed3Desc: "تعدين أسرع بثلاث مرات لمدة ٣٠ يومًا",
+      capName: "تخزين {h} ساعات", capDesc: "تعدين حتى {h} ساعات · دائم",
+      shopNote: "بعد الدفع اضغط «دفعت» وأرسل هاش المعاملة في البوت — تُفعَّل الحزمة بعد التحقق.",
+      backHome: "🏠 العودة للرئيسية",
+      tasksTitle: "🎯 المهام",
+      tasksLead: "عد كل يوم وخذ مكافأتك — تكبر المكافآت يوميًا: اليوم ١ = 5، اليوم ٧ = 25، اليوم ١٤ = 50، اليوم ٣٠ = 150 AGENT.",
+      dailyTitle: "📅 مكافأة يومية ٣٠ يومًا", claimTodayReward: "🎁 خذ مكافأة اليوم",
+      joinTitle: "🤝 مهام الانضمام",
+      joinSub: "انضم إلى القناة والمجموعة الرسمية واكسب المكافآت. الروابط قريبًا.",
+      joinChannel: "الانضمام إلى القناة الرسمية", joinGroup: "الانضمام إلى المجموعة الرسمية",
+      soon: "قريبًا", reward20: "المكافأة: +20 AGENT", claim: "استلام",
+      inviteTitle: "👥 دعوة الأصدقاء",
+      inviteLead: "شارك رابط الدعوة — كل صديق ينضم عبره يكسبك AGENT.",
+      inviteLinkTitle: "🔗 رابط الدعوة الخاص بك", inviteLinkAria: "رابط الدعوة",
+      copy: "📋 نسخ", shareTelegram: "📤 مشاركة على تيليغرام",
+      invitedFriends: "الأصدقاء المدعوون", referralEarnings: "أرباح الدعوة (AGENT)",
+      walletTitle: "👛 المحفظة",
+      walletLead: "رصيد AGENT والسحب إلى محفظة سولانا الخاصة بك.",
+      balanceTitle: "💰 الرصيد", balanceInBot: "AGENT · الرصيد في البوت",
+      minWithdraw: "الحد الأدنى للسحب: 1,000 AGENT",
+      connectWalletTitle: "🔌 ربط محفظة سولانا",
+      connectWalletSub: "أدخل واحفظ عنوان محفظة سولانا (مثل Phantom) ليصل السحب إليه.",
+      walletPlaceholder: "عنوان محفظة سولانا…", walletAria: "عنوان محفظة سولانا",
+      saveWallet: "💾 حفظ المحفظة", removeWallet: "حذف المحفظة المحفوظة",
+      withdrawTitle: "🏧 السحب",
+      withdrawSub: "يُرسل طلب السحب إلى البوت؛ وبعد الموافقة يُحوَّل AGENT إلى محفظة سولانا.",
+      withdrawBtn: "🏧 طلب السحب",
+      tabHome: "الرئيسية", tabTasks: "المهام", tabShop: "المتجر",
+      tabInvite: "الدعوة", tabWallet: "المحفظة", tabbarAria: "قائمة اللعبة",
+      sendFail: "⚠️ تعذّر الإرسال إلى البوت — توكناتك بأمان، حاول مجددًا.",
+      daysHours: "{d} يوم و{h} ساعة", hoursMins: "{h} ساعة و{m} دقيقة",
+      ofCapacity: "من سعة {cap} AGENT", full: "ممتلئ!",
+      boostLineBoosted: "🖥️ {name} (المستوى {level}) · ⚡ تعزيز السرعة ×{mult} فعّال · تبقّى {left}",
+      boostLineNormal: "🖥️ {name} (المستوى {level}) · {rate} AGENT في الساعة · تخزين {hours} ساعات ({cap} AGENT)",
+      totalCollected: " · المجموع المُجمَّع: {total} AGENT",
+      mining: "جارٍ التعدين…", minAmount: "الحد الأدنى {min} AGENT",
+      hintReady: "✅ ستُضاف {whole} توكنات كاملة إلى رصيدك في البوت",
+      hintRemainder: " · يبقى {rest} AGENT في التخزين",
+      hintWait: "⏳ الحد الأدنى للجمع {min} توكن · تبقّى {left} AGENT",
+      collectTooLow: "⏳ الحد الأدنى للجمع {min} توكن؛ تبقّى {left} AGENT",
+      collectSuccess: "✅ أُضيف {amount} AGENT إلى رصيدك في البوت",
+      active: "✅ فعّال",
+      packSent: "✅ أُرسل الطلب — أرسل هاش المعاملة في البوت للتحقق.",
+      packSendFail: "ℹ️ تعذّر إرسال الطلب — افتح اللعبة داخل بوت تيليغرام وحاول مجددًا.",
+      day: "اليوم {day}",
+      dailyAllDone: "🏆 أكملت الأيام الثلاثين كلها — أحسنت!",
+      dailyCompletedBtn: "✅ اكتمل",
+      dailyClaimedToday: "✅ أخذت مكافأة اليوم (اليوم {claimed} · +{reward} AGENT)؛ عد غدًا لليوم {today}",
+      comeBackTomorrowBtn: "⏳ عد غدًا",
+      dailyTodayStatus: "🎁 مكافأة اليوم: اليوم {today} · +{reward} AGENT",
+      dailyTomorrow: " · غدًا +{reward} AGENT",
+      dailyClaimBtnText: "🎁 استلام +{reward} AGENT (اليوم {today})",
+      sent: "✅ أُرسل",
+      dailyClaimSent: "✅ أُرسلت مكافأة اليوم {day} (+{reward} AGENT) إلى البوت",
+      taskClaimSent: "✅ أُرسل طلب مكافأة المهمة إلى البوت",
+      inviteCopied: "✅ نُسخ رابط الدعوة",
+      shareText: "⛏️ عدّن AGENT معي! شغّل مُعدّنك واكسب مكافآت يومية 👇",
+      invalidWallet: "⚠️ عنوان محفظة سولانا غير صالح — تحقق منه",
+      walletSaved: "✅ حُفظت المحفظة", walletRemoved: "حُذفت المحفظة",
+      saveWalletFirst: "⚠️ احفظ محفظة سولانا أولًا",
+      withdrawSent: "✅ أُرسل طلب السحب إلى البوت؛ يُدفع بعد الموافقة",
+      canvasFull: "FULL · ممتلئ"
+    },
+    hi: {
+      docTitle: "AI Agent Miner", subtitle: "AGENT माइनर", sound: "आवाज़",
+      fullBanner: "🏆 स्टोरेज भर गया! अभी कलेक्ट करें",
+      minedLabel: "🖥️ माइन किया AGENT", rateLabel: "माइनिंग स्पीड", capLabel: "स्टोरेज",
+      toFullLabel: "भरने तक", storageLabel: "🗄️ स्टोरेज",
+      collectLabel: "कलेक्ट", shopLabel: "शॉप", packsLabel: "पैक",
+      footerNote: "आपका माइनर अपने आप माइन करता है (लेवल 1: 5 AGENT/घंटा; ऊँचे लेवल तेज़ हैं); स्टोरेज भरने पर कलेक्ट करने तक माइनिंग रुक जाती है। कोई गारंटीड रिटर्न नहीं — टोकन का मूल्य बाज़ार पर निर्भर है।",
+      shopTitle: "🛒 माइनर शॉप",
+      shopLead: "तेज़ माइनिंग के लिए माइनर अपग्रेड करें, या स्टोरेज बढ़ाएँ ताकि देर से भरे। SOL में पेमेंट प्रोजेक्ट वॉलेट में जाता है।",
+      minerLevelsTitle: "🖥️ माइनर लेवल", speedBoostTitle: "⚡ स्पीड बूस्ट",
+      storageTitle: "🗄️ स्टोरेज (परमानेंट)",
+      miner1Name: "ग्रे माइनर · लेवल 1", miner2Name: "ब्लू माइनर · लेवल 2",
+      miner3Name: "पर्पल माइनर · लेवल 3", miner4Name: "गोल्ड माइनर · लेवल 4",
+      miner1Short: "ग्रे माइनर", miner2Short: "ब्लू माइनर",
+      miner3Short: "पर्पल माइनर", miner4Short: "गोल्ड माइनर",
+      minerDesc: "{rate} AGENT/घंटा · परमानेंट",
+      free: "फ़्री", freeIncluded: "फ़्री · शामिल",
+      payPhantom: "👻 Phantom से पे करें", paidConfirm: "✅ पेमेंट किया — बॉट में दर्ज करें",
+      speed2Name: "स्पीड ×2", speed2Desc: "7 दिन तक 2× तेज़ माइनिंग",
+      speed3Name: "स्पीड ×3", speed3Desc: "30 दिन तक 3× तेज़ माइनिंग",
+      capName: "{h} घंटे स्टोरेज", capDesc: "{h} घंटे तक माइनिंग · परमानेंट",
+      shopNote: "पेमेंट के बाद «पेमेंट किया» दबाएँ और बॉट में ट्रांज़ैक्शन हैश भेजें — वेरिफ़िकेशन के बाद पैक एक्टिव होगा।",
+      backHome: "🏠 होम पर वापस",
+      tasksTitle: "🎯 टास्क",
+      tasksLead: "रोज़ आएँ और रिवॉर्ड लें — रिवॉर्ड रोज़ बढ़ता है: दिन 1 = 5, दिन 7 = 25, दिन 14 = 50, दिन 30 = 150 AGENT।",
+      dailyTitle: "📅 30-दिन डेली रिवॉर्ड", claimTodayReward: "🎁 आज का रिवॉर्ड लें",
+      joinTitle: "🤝 जॉइन टास्क",
+      joinSub: "ऑफ़िशियल चैनल और ग्रुप जॉइन करके रिवॉर्ड पाएँ। लिंक जल्द आ रहे हैं।",
+      joinChannel: "ऑफ़िशियल चैनल जॉइन करें", joinGroup: "ऑफ़िशियल ग्रुप जॉइन करें",
+      soon: "जल्द", reward20: "रिवॉर्ड: +20 AGENT", claim: "क्लेम",
+      inviteTitle: "👥 दोस्तों को बुलाएँ",
+      inviteLead: "अपना इनवाइट लिंक शेयर करें — इससे जुड़ने वाला हर दोस्त आपको AGENT दिलाता है।",
+      inviteLinkTitle: "🔗 आपका इनवाइट लिंक", inviteLinkAria: "इनवाइट लिंक",
+      copy: "📋 कॉपी", shareTelegram: "📤 Telegram पर शेयर करें",
+      invitedFriends: "बुलाए गए दोस्त", referralEarnings: "रेफ़रल कमाई (AGENT)",
+      walletTitle: "👛 वॉलेट",
+      walletLead: "आपका AGENT बैलेंस और Solana वॉलेट में विड्रॉल।",
+      balanceTitle: "💰 बैलेंस", balanceInBot: "AGENT · बॉट में बैलेंस",
+      minWithdraw: "न्यूनतम विड्रॉल: 1,000 AGENT",
+      connectWalletTitle: "🔌 Solana वॉलेट जोड़ें",
+      connectWalletSub: "अपना Solana वॉलेट एड्रेस (जैसे Phantom) डालकर सेव करें ताकि विड्रॉल वहीं जाए।",
+      walletPlaceholder: "Solana वॉलेट एड्रेस…", walletAria: "Solana वॉलेट एड्रेस",
+      saveWallet: "💾 वॉलेट सेव करें", removeWallet: "सेव किया वॉलेट हटाएँ",
+      withdrawTitle: "🏧 विड्रॉल",
+      withdrawSub: "विड्रॉल रिक्वेस्ट बॉट को भेजी जाती है; मंज़ूरी के बाद AGENT आपके Solana वॉलेट में भेजा जाता है।",
+      withdrawBtn: "🏧 विड्रॉल रिक्वेस्ट",
+      tabHome: "होम", tabTasks: "टास्क", tabShop: "शॉप",
+      tabInvite: "इनवाइट", tabWallet: "वॉलेट", tabbarAria: "गेम मेनू",
+      sendFail: "⚠️ बॉट को नहीं भेज पाए — आपके टोकन सुरक्षित हैं, फिर कोशिश करें।",
+      daysHours: "{d} दिन {h} घंटे", hoursMins: "{h} घंटे {m} मिनट",
+      ofCapacity: "{cap} AGENT क्षमता में से", full: "भर गया!",
+      boostLineBoosted: "🖥️ {name} (लेवल {level}) · ⚡ {mult}× स्पीड बूस्ट एक्टिव · {left} बाकी",
+      boostLineNormal: "🖥️ {name} (लेवल {level}) · {rate} AGENT/घंटा · {hours} घंटे स्टोरेज ({cap} AGENT)",
+      totalCollected: " · कुल कलेक्ट: {total} AGENT",
+      mining: "माइनिंग…", minAmount: "कम से कम {min} AGENT",
+      hintReady: "✅ {whole} पूरे टोकन आपके बॉट बैलेंस में जुड़ेंगे",
+      hintRemainder: " · {rest} AGENT स्टोरेज में रहेगा",
+      hintWait: "⏳ न्यूनतम कलेक्ट {min} टोकन · {left} AGENT और चाहिए",
+      collectTooLow: "⏳ न्यूनतम कलेक्ट {min} टोकन; {left} AGENT और चाहिए",
+      collectSuccess: "✅ {amount} AGENT आपके बॉट बैलेंस में जुड़ा",
+      active: "✅ एक्टिव",
+      packSent: "✅ रिक्वेस्ट भेजी गई — वेरिफ़िकेशन के लिए बॉट में tx हैश भेजें।",
+      packSendFail: "ℹ️ रिक्वेस्ट नहीं भेज पाए — गेम Telegram बॉट में खोलकर फिर कोशिश करें।",
+      day: "दिन {day}",
+      dailyAllDone: "🏆 सभी 30 दिन पूरे — बहुत बढ़िया!",
+      dailyCompletedBtn: "✅ पूरा हुआ",
+      dailyClaimedToday: "✅ आज का रिवॉर्ड (दिन {claimed} · +{reward} AGENT) मिल गया; दिन {today} के लिए कल आएँ",
+      comeBackTomorrowBtn: "⏳ कल फिर आएँ",
+      dailyTodayStatus: "🎁 आज का रिवॉर्ड: दिन {today} · +{reward} AGENT",
+      dailyTomorrow: " · कल +{reward} AGENT",
+      dailyClaimBtnText: "🎁 +{reward} AGENT लें (दिन {today})",
+      sent: "✅ भेजा गया",
+      dailyClaimSent: "✅ दिन {day} का रिवॉर्ड (+{reward} AGENT) बॉट को भेजा गया",
+      taskClaimSent: "✅ टास्क क्लेम बॉट को भेजा गया",
+      inviteCopied: "✅ इनवाइट लिंक कॉपी हुआ",
+      shareText: "⛏️ मेरे साथ AGENT माइन करें! माइनर चालू करें और रोज़ रिवॉर्ड पाएँ 👇",
+      invalidWallet: "⚠️ Solana वॉलेट एड्रेस सही नहीं है — जाँचें",
+      walletSaved: "✅ वॉलेट सेव हुआ", walletRemoved: "वॉलेट हटाया गया",
+      saveWalletFirst: "⚠️ पहले अपना Solana वॉलेट सेव करें",
+      withdrawSent: "✅ विड्रॉल रिक्वेस्ट बॉट को भेजी गई; मंज़ूरी के बाद पेमेंट होगा",
+      canvasFull: "FULL"
+    },
+    zh: {
+      docTitle: "AI Agent Miner", subtitle: "AGENT 矿机", sound: "声音",
+      fullBanner: "🏆 存储已满！立即收取",
+      minedLabel: "🖥️ 已挖 AGENT", rateLabel: "挖矿速度", capLabel: "存储",
+      toFullLabel: "距装满", storageLabel: "🗄️ 存储",
+      collectLabel: "收取", shopLabel: "商店", packsLabel: "套餐",
+      footerNote: "矿机自动挖矿（1 级：5 AGENT/小时；等级越高越快）；存储装满后暂停挖矿，直到你收取。收益不保证——代币价值取决于市场。",
+      shopTitle: "🛒 矿机商店",
+      shopLead: "升级矿机挖得更快，或扩大存储装得更久。用 SOL 支付，款项进入项目钱包。",
+      minerLevelsTitle: "🖥️ 矿机等级", speedBoostTitle: "⚡ 速度加成",
+      storageTitle: "🗄️ 存储（永久）",
+      miner1Name: "灰色矿机 · 1 级", miner2Name: "蓝色矿机 · 2 级",
+      miner3Name: "紫色矿机 · 3 级", miner4Name: "金色矿机 · 4 级",
+      miner1Short: "灰色矿机", miner2Short: "蓝色矿机",
+      miner3Short: "紫色矿机", miner4Short: "金色矿机",
+      minerDesc: "{rate} AGENT/小时 · 永久",
+      free: "免费", freeIncluded: "免费 · 已包含",
+      payPhantom: "👻 用 Phantom 支付", paidConfirm: "✅ 已支付 — 在机器人登记",
+      speed2Name: "速度 ×2", speed2Desc: "7 天内挖矿速度 2 倍",
+      speed3Name: "速度 ×3", speed3Desc: "30 天内挖矿速度 3 倍",
+      capName: "{h} 小时存储", capDesc: "最多挖 {h} 小时 · 永久",
+      shopNote: "支付后点「已支付」，并在机器人里发送交易哈希——验证后套餐生效。",
+      backHome: "🏠 返回首页",
+      tasksTitle: "🎯 任务",
+      tasksLead: "每天回来领奖励——奖励逐日增加：第 1 天 5，第 7 天 25，第 14 天 50，第 30 天 150 AGENT。",
+      dailyTitle: "📅 30 天每日奖励", claimTodayReward: "🎁 领取今日奖励",
+      joinTitle: "🤝 加入任务",
+      joinSub: "加入官方频道和群组领奖励。链接即将上线。",
+      joinChannel: "加入官方频道", joinGroup: "加入官方群组",
+      soon: "即将上线", reward20: "奖励：+20 AGENT", claim: "领取",
+      inviteTitle: "👥 邀请好友",
+      inviteLead: "分享你的邀请链接——每位通过链接加入的好友都会为你带来 AGENT。",
+      inviteLinkTitle: "🔗 你的邀请链接", inviteLinkAria: "邀请链接",
+      copy: "📋 复制", shareTelegram: "📤 分享到 Telegram",
+      invitedFriends: "已邀请好友", referralEarnings: "邀请收益 (AGENT)",
+      walletTitle: "👛 钱包",
+      walletLead: "你的 AGENT 余额与提现到 Solana 钱包。",
+      balanceTitle: "💰 余额", balanceInBot: "AGENT · 机器人内余额",
+      minWithdraw: "最低提现：1,000 AGENT",
+      connectWalletTitle: "🔌 连接 Solana 钱包",
+      connectWalletSub: "填入并保存你的 Solana 钱包地址（如 Phantom），提现将打到该地址。",
+      walletPlaceholder: "Solana 钱包地址…", walletAria: "Solana 钱包地址",
+      saveWallet: "💾 保存钱包", removeWallet: "删除已保存钱包",
+      withdrawTitle: "🏧 提现",
+      withdrawSub: "提现申请发送到机器人；审核通过后 AGENT 打到你的 Solana 钱包。",
+      withdrawBtn: "🏧 申请提现",
+      tabHome: "首页", tabTasks: "任务", tabShop: "商店",
+      tabInvite: "邀请", tabWallet: "钱包", tabbarAria: "游戏菜单",
+      sendFail: "⚠️ 无法发送到机器人——你的代币安全，请重试。",
+      daysHours: "{d} 天 {h} 小时", hoursMins: "{h} 小时 {m} 分钟",
+      ofCapacity: "容量 {cap} AGENT", full: "已满！",
+      boostLineBoosted: "🖥️ {name}（{level} 级）· ⚡ {mult}× 速度加成生效中 · 剩 {left}",
+      boostLineNormal: "🖥️ {name}（{level} 级）· {rate} AGENT/小时 · {hours} 小时存储（{cap} AGENT）",
+      totalCollected: " · 累计收取：{total} AGENT",
+      mining: "挖矿中…", minAmount: "至少 {min} AGENT",
+      hintReady: "✅ {whole} 个完整代币将加入机器人余额",
+      hintRemainder: " · {rest} AGENT 留在存储中",
+      hintWait: "⏳ 最低收取 {min} 个代币 · 还差 {left} AGENT",
+      collectTooLow: "⏳ 最低收取 {min} 个代币；还差 {left} AGENT",
+      collectSuccess: "✅ {amount} AGENT 已加入机器人余额",
+      active: "✅ 已生效",
+      packSent: "✅ 申请已发送——在机器人里发送交易哈希以便验证。",
+      packSendFail: "ℹ️ 无法发送申请——请在 Telegram 机器人里打开游戏后重试。",
+      day: "第 {day} 天",
+      dailyAllDone: "🏆 30 天全部领完——太棒了！",
+      dailyCompletedBtn: "✅ 已完成",
+      dailyClaimedToday: "✅ 今日奖励（第 {claimed} 天 · +{reward} AGENT）已领取；明天回来领第 {today} 天",
+      comeBackTomorrowBtn: "⏳ 明天再来",
+      dailyTodayStatus: "🎁 今日奖励：第 {today} 天 · +{reward} AGENT",
+      dailyTomorrow: " · 明天 +{reward} AGENT",
+      dailyClaimBtnText: "🎁 领取 +{reward} AGENT（第 {today} 天）",
+      sent: "✅ 已发送",
+      dailyClaimSent: "✅ 第 {day} 天奖励（+{reward} AGENT）已发送到机器人",
+      taskClaimSent: "✅ 任务奖励申请已发送到机器人",
+      inviteCopied: "✅ 邀请链接已复制",
+      shareText: "⛏️ 和我一起挖 AGENT！启动矿机，每天领奖励 👇",
+      invalidWallet: "⚠️ Solana 钱包地址无效——请检查",
+      walletSaved: "✅ 钱包已保存", walletRemoved: "钱包已删除",
+      saveWalletFirst: "⚠️ 请先保存你的 Solana 钱包",
+      withdrawSent: "✅ 提现申请已发送到机器人；审核后到账",
+      canvasFull: "FULL · 已满"
+    },
+    es: {
+      docTitle: "AI Agent Miner", subtitle: "Minero AGENT", sound: "Sonido",
+      fullBanner: "🏆 ¡Almacenamiento lleno! Recoge ahora",
+      minedLabel: "🖥️ AGENT minado", rateLabel: "Velocidad", capLabel: "Almacenamiento",
+      toFullLabel: "Hasta llenarse", storageLabel: "🗄️ Almacenamiento",
+      collectLabel: "Recoger", shopLabel: "Tienda", packsLabel: "Paquetes",
+      footerNote: "Tu minero trabaja automáticamente (Nivel 1: 5 AGENT/hora; niveles superiores son más rápidos); cuando el almacenamiento se llena, la minería se detiene hasta que recojas. Sin rendimientos garantizados: el valor del token depende del mercado.",
+      shopTitle: "🛒 Tienda del minero",
+      shopLead: "Mejora tu minero para minar más rápido o amplía el almacenamiento para que tarde más en llenarse. El pago en SOL va a la billetera del proyecto.",
+      minerLevelsTitle: "🖥️ Niveles de minero", speedBoostTitle: "⚡ Aumento de velocidad",
+      storageTitle: "🗄️ Almacenamiento (permanente)",
+      miner1Name: "Minero gris · Nivel 1", miner2Name: "Minero azul · Nivel 2",
+      miner3Name: "Minero morado · Nivel 3", miner4Name: "Minero dorado · Nivel 4",
+      miner1Short: "Minero gris", miner2Short: "Minero azul",
+      miner3Short: "Minero morado", miner4Short: "Minero dorado",
+      minerDesc: "{rate} AGENT/hora · permanente",
+      free: "Gratis", freeIncluded: "Gratis · incluido",
+      payPhantom: "👻 Pagar con Phantom", paidConfirm: "✅ Ya pagué — registrar en el bot",
+      speed2Name: "Velocidad ×2", speed2Desc: "Mina 2× más rápido durante 7 días",
+      speed3Name: "Velocidad ×3", speed3Desc: "Mina 3× más rápido durante 30 días",
+      capName: "Almacenamiento {h}h", capDesc: "Mina hasta {h} horas · permanente",
+      shopNote: "Tras pagar, toca «Ya pagué» y envía el hash de la transacción en el bot: el paquete se activa tras la verificación.",
+      backHome: "🏠 Volver al inicio",
+      tasksTitle: "🎯 Tareas",
+      tasksLead: "Vuelve cada día y reclama tu recompensa: crece a diario — día 1 = 5, día 7 = 25, día 14 = 50, día 30 = 150 AGENT.",
+      dailyTitle: "📅 Recompensa diaria de 30 días", claimTodayReward: "🎁 Reclamar recompensa de hoy",
+      joinTitle: "🤝 Tareas de unión",
+      joinSub: "Únete al canal y grupo oficiales para ganar recompensas. Enlaces muy pronto.",
+      joinChannel: "Únete al canal oficial", joinGroup: "Únete al grupo oficial",
+      soon: "Pronto", reward20: "Recompensa: +20 AGENT", claim: "Reclamar",
+      inviteTitle: "👥 Invitar amigos",
+      inviteLead: "Comparte tu enlace de invitación: cada amigo que se una te da AGENT.",
+      inviteLinkTitle: "🔗 Tu enlace de invitación", inviteLinkAria: "Enlace de invitación",
+      copy: "📋 Copiar", shareTelegram: "📤 Compartir en Telegram",
+      invitedFriends: "Amigos invitados", referralEarnings: "Ganancias por referidos (AGENT)",
+      walletTitle: "👛 Billetera",
+      walletLead: "Tu saldo AGENT y retiros a tu billetera Solana.",
+      balanceTitle: "💰 Saldo", balanceInBot: "AGENT · saldo en el bot",
+      minWithdraw: "Retiro mínimo: 1,000 AGENT",
+      connectWalletTitle: "🔌 Conectar billetera Solana",
+      connectWalletSub: "Ingresa y guarda tu dirección Solana (p. ej. Phantom) para recibir los retiros ahí.",
+      walletPlaceholder: "Dirección de billetera Solana…", walletAria: "Dirección de billetera Solana",
+      saveWallet: "💾 Guardar billetera", removeWallet: "Eliminar billetera guardada",
+      withdrawTitle: "🏧 Retirar",
+      withdrawSub: "Tu solicitud de retiro se envía al bot; tras la aprobación, el AGENT llega a tu billetera Solana.",
+      withdrawBtn: "🏧 Solicitar retiro",
+      tabHome: "Inicio", tabTasks: "Tareas", tabShop: "Tienda",
+      tabInvite: "Invitar", tabWallet: "Billetera", tabbarAria: "Menú del juego",
+      sendFail: "⚠️ No se pudo enviar al bot: tus tokens están a salvo, inténtalo de nuevo.",
+      daysHours: "{d}d {h}h", hoursMins: "{h}h {m}m",
+      ofCapacity: "de {cap} AGENT de capacidad", full: "¡Lleno!",
+      boostLineBoosted: "🖥️ {name} (Nivel {level}) · ⚡ aumento {mult}× activo · quedan {left}",
+      boostLineNormal: "🖥️ {name} (Nivel {level}) · {rate} AGENT/hora · almacenamiento {hours}h ({cap} AGENT)",
+      totalCollected: " · Total recogido: {total} AGENT",
+      mining: "Minando…", minAmount: "Mín. {min} AGENT",
+      hintReady: "✅ {whole} tokens completos se sumarán a tu saldo del bot",
+      hintRemainder: " · {rest} AGENT queda en almacenamiento",
+      hintWait: "⏳ Mínimo para recoger: {min} token · faltan {left} AGENT",
+      collectTooLow: "⏳ Mínimo para recoger: {min} token; faltan {left} AGENT",
+      collectSuccess: "✅ {amount} AGENT añadidos a tu saldo del bot",
+      active: "✅ Activo",
+      packSent: "✅ Solicitud enviada: envía el hash de tu transacción en el bot para verificar.",
+      packSendFail: "ℹ️ No se pudo enviar: abre el juego dentro del bot de Telegram e inténtalo de nuevo.",
+      day: "Día {day}",
+      dailyAllDone: "🏆 ¡Los 30 días reclamados — bien hecho!",
+      dailyCompletedBtn: "✅ Completado",
+      dailyClaimedToday: "✅ Recompensa de hoy (día {claimed} · +{reward} AGENT) reclamada; vuelve mañana por el día {today}",
+      comeBackTomorrowBtn: "⏳ Vuelve mañana",
+      dailyTodayStatus: "🎁 Recompensa de hoy: día {today} · +{reward} AGENT",
+      dailyTomorrow: " · mañana +{reward} AGENT",
+      dailyClaimBtnText: "🎁 Reclamar +{reward} AGENT (día {today})",
+      sent: "✅ Enviado",
+      dailyClaimSent: "✅ Recompensa del día {day} (+{reward} AGENT) enviada al bot",
+      taskClaimSent: "✅ Reclamo de tarea enviado al bot",
+      inviteCopied: "✅ Enlace de invitación copiado",
+      shareText: "⛏️ ¡Mina AGENT conmigo! Enciende tu minero y gana recompensas diarias 👇",
+      invalidWallet: "⚠️ Dirección Solana no válida: revísala",
+      walletSaved: "✅ Billetera guardada", walletRemoved: "Billetera eliminada",
+      saveWalletFirst: "⚠️ Guarda primero tu billetera Solana",
+      withdrawSent: "✅ Solicitud de retiro enviada al bot; se paga tras la aprobación",
+      canvasFull: "FULL"
+    },
+    ru: {
+      docTitle: "AI Agent Miner", subtitle: "Майнер AGENT", sound: "Звук",
+      fullBanner: "🏆 Хранилище полно! Забери сейчас",
+      minedLabel: "🖥️ Намайнено AGENT", rateLabel: "Скорость майнинга", capLabel: "Хранилище",
+      toFullLabel: "До заполнения", storageLabel: "🗄️ Хранилище",
+      collectLabel: "Забрать", shopLabel: "Магазин", packsLabel: "Пакеты",
+      footerNote: "Майнер работает автоматически (уровень 1: 5 AGENT/час; выше — быстрее); когда хранилище полно, майнинг останавливается, пока не заберёшь. Доход не гарантируется — цена токена зависит от рынка.",
+      shopTitle: "🛒 Магазин майнера",
+      shopLead: "Прокачай майнер, чтобы майнить быстрее, или расширь хранилище, чтобы оно заполнялось позже. Оплата в SOL идёт на кошелёк проекта.",
+      minerLevelsTitle: "🖥️ Уровни майнера", speedBoostTitle: "⚡ Ускорение",
+      storageTitle: "🗄️ Хранилище (навсегда)",
+      miner1Name: "Серый майнер · уровень 1", miner2Name: "Синий майнер · уровень 2",
+      miner3Name: "Фиолетовый майнер · уровень 3", miner4Name: "Золотой майнер · уровень 4",
+      miner1Short: "Серый майнер", miner2Short: "Синий майнер",
+      miner3Short: "Фиолетовый майнер", miner4Short: "Золотой майнер",
+      minerDesc: "{rate} AGENT/час · навсегда",
+      free: "Бесплатно", freeIncluded: "Бесплатно · включено",
+      payPhantom: "👻 Оплатить через Phantom", paidConfirm: "✅ Я оплатил — зарегистрировать в боте",
+      speed2Name: "Скорость ×2", speed2Desc: "Майнинг в 2 раза быстрее на 7 дней",
+      speed3Name: "Скорость ×3", speed3Desc: "Майнинг в 3 раза быстрее на 30 дней",
+      capName: "Хранилище {h} ч", capDesc: "Майнинг до {h} часов · навсегда",
+      shopNote: "После оплаты нажми «Я оплатил» и отправь хэш транзакции в боте — пакет активируется после проверки.",
+      backHome: "🏠 На главную",
+      tasksTitle: "🎯 Задания",
+      tasksLead: "Заходи каждый день и забирай награду — она растёт ежедневно: день 1 = 5, день 7 = 25, день 14 = 50, день 30 = 150 AGENT.",
+      dailyTitle: "📅 Ежедневная награда на 30 дней", claimTodayReward: "🎁 Забрать награду дня",
+      joinTitle: "🤝 Задания на вступление",
+      joinSub: "Вступай в официальный канал и группу и получай награды. Ссылки скоро появятся.",
+      joinChannel: "Вступить в официальный канал", joinGroup: "Вступить в официальную группу",
+      soon: "Скоро", reward20: "Награда: +20 AGENT", claim: "Забрать",
+      inviteTitle: "👥 Пригласить друзей",
+      inviteLead: "Поделись ссылкой-приглашением — каждый друг, пришедший по ней, приносит тебе AGENT.",
+      inviteLinkTitle: "🔗 Твоя ссылка-приглашение", inviteLinkAria: "Ссылка-приглашение",
+      copy: "📋 Копировать", shareTelegram: "📤 Поделиться в Telegram",
+      invitedFriends: "Приглашённые друзья", referralEarnings: "Реферальный доход (AGENT)",
+      walletTitle: "👛 Кошелёк",
+      walletLead: "Твой баланс AGENT и вывод на кошелёк Solana.",
+      balanceTitle: "💰 Баланс", balanceInBot: "AGENT · баланс в боте",
+      minWithdraw: "Минимальный вывод: 1,000 AGENT",
+      connectWalletTitle: "🔌 Подключить кошелёк Solana",
+      connectWalletSub: "Введи и сохрани адрес кошелька Solana (например Phantom), чтобы вывод приходил на него.",
+      walletPlaceholder: "Адрес кошелька Solana…", walletAria: "Адрес кошелька Solana",
+      saveWallet: "💾 Сохранить кошелёк", removeWallet: "Удалить сохранённый кошелёк",
+      withdrawTitle: "🏧 Вывод",
+      withdrawSub: "Запрос на вывод отправляется боту; после одобрения AGENT придёт на твой кошелёк Solana.",
+      withdrawBtn: "🏧 Запросить вывод",
+      tabHome: "Главная", tabTasks: "Задания", tabShop: "Магазин",
+      tabInvite: "Друзья", tabWallet: "Кошелёк", tabbarAria: "Меню игры",
+      sendFail: "⚠️ Не удалось отправить боту — твои токены в безопасности, попробуй снова.",
+      daysHours: "{d} д {h} ч", hoursMins: "{h} ч {m} мин",
+      ofCapacity: "из {cap} AGENT", full: "Полно!",
+      boostLineBoosted: "🖥️ {name} (уровень {level}) · ⚡ ускорение ×{mult} активно · осталось {left}",
+      boostLineNormal: "🖥️ {name} (уровень {level}) · {rate} AGENT/час · хранилище {hours} ч ({cap} AGENT)",
+      totalCollected: " · Всего забрано: {total} AGENT",
+      mining: "Майнинг…", minAmount: "Мин. {min} AGENT",
+      hintReady: "✅ {whole} целых токенов добавятся на баланс бота",
+      hintRemainder: " · {rest} AGENT останется в хранилище",
+      hintWait: "⏳ Минимум для сбора {min} токен · осталось {left} AGENT",
+      collectTooLow: "⏳ Минимум для сбора {min} токен; осталось {left} AGENT",
+      collectSuccess: "✅ {amount} AGENT добавлено на баланс бота",
+      active: "✅ Активно",
+      packSent: "✅ Запрос отправлен — отправь хэш транзакции в боте для проверки.",
+      packSendFail: "ℹ️ Не удалось отправить запрос — открой игру в боте Telegram и попробуй снова.",
+      day: "День {day}",
+      dailyAllDone: "🏆 Все 30 дней получены — отличная работа!",
+      dailyCompletedBtn: "✅ Завершено",
+      dailyClaimedToday: "✅ Награда дня (день {claimed} · +{reward} AGENT) получена; завтра приходи за днём {today}",
+      comeBackTomorrowBtn: "⏳ Приходи завтра",
+      dailyTodayStatus: "🎁 Награда дня: день {today} · +{reward} AGENT",
+      dailyTomorrow: " · завтра +{reward} AGENT",
+      dailyClaimBtnText: "🎁 Забрать +{reward} AGENT (день {today})",
+      sent: "✅ Отправлено",
+      dailyClaimSent: "✅ Награда дня {day} (+{reward} AGENT) отправлена боту",
+      taskClaimSent: "✅ Запрос награды за задание отправлен боту",
+      inviteCopied: "✅ Ссылка-приглашение скопирована",
+      shareText: "⛏️ Майни AGENT со мной! Включи майнер и получай ежедневные награды 👇",
+      invalidWallet: "⚠️ Неверный адрес кошелька Solana — проверь его",
+      walletSaved: "✅ Кошелёк сохранён", walletRemoved: "Кошелёк удалён",
+      saveWalletFirst: "⚠️ Сначала сохрани кошелёк Solana",
+      withdrawSent: "✅ Запрос на вывод отправлен боту; выплата после одобрения",
+      canvasFull: "FULL"
+    }
+  };
+  function t(key, vars) {
+    var s = (I18N[LANG] && I18N[LANG][key]) || I18N.en[key] || key;
+    if (vars) for (var k in vars) s = s.split("{" + k + "}").join(vars[k]);
+    return s;
+  }
+  function applyI18n() {
+    var dir = IS_RTL ? "rtl" : "ltr";
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = dir;
+    document.title = t("docTitle");
+    Array.prototype.forEach.call(document.querySelectorAll("[dir=\"rtl\"]"), function (el) {
+      el.setAttribute("dir", dir);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+      el.textContent = t(el.getAttribute("data-i18n"),
+        { rate: el.getAttribute("data-rate") || "", h: el.getAttribute("data-h") || "" });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-placeholder]"), function (el) {
+      el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (el) {
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+  }
+  applyI18n();
+
+  var SEND_FAIL_MSG = t("sendFail");
 
   /* ---------- DOM ---------- */
   function $(id) { return document.getElementById(id); }
@@ -662,10 +1273,10 @@
      a speed boost fills it sooner. Accrual is timestamp-based, so it
      keeps mining while the app is closed, up to the capacity cap. */
   var MINERS = [
-    { level: 1, name: "ماینر خاکستری", rate: 5,  light: "#d1d5db", body: "#6b7280", dark: "#1f2937", accent: "#9ca3af", glow: "156,163,175" },
-    { level: 2, name: "ماینر آبی",     rate: 10, light: "#7dd3fc", body: "#2563eb", dark: "#172554", accent: "#38bdf8", glow: "56,189,248" },
-    { level: 3, name: "ماینر بنفش",    rate: 15, light: "#e9d5ff", body: "#9333ea", dark: "#3b0764", accent: "#c084fc", glow: "192,132,252" },
-    { level: 4, name: "ماینر طلایی",   rate: 25, light: "#fef3c7", body: "#f59e0b", dark: "#92400e", accent: "#ffd23e", glow: "255,210,62" }
+    { level: 1, rate: 5,  light: "#d1d5db", body: "#6b7280", dark: "#1f2937", accent: "#9ca3af", glow: "156,163,175" },
+    { level: 2, rate: 10, light: "#7dd3fc", body: "#2563eb", dark: "#172554", accent: "#38bdf8", glow: "56,189,248" },
+    { level: 3, rate: 15, light: "#e9d5ff", body: "#9333ea", dark: "#3b0764", accent: "#c084fc", glow: "192,132,252" },
+    { level: 4, rate: 25, light: "#fef3c7", body: "#f59e0b", dark: "#92400e", accent: "#ffd23e", glow: "255,210,62" }
   ];
   var BASE_RATE = 5;                 // level-1 AGENT per hour
   var MIN_COLLECT = 1;                // AGENT
@@ -718,6 +1329,7 @@
   })();
 
   function minerInfo() { return MINERS[Math.min(4, Math.max(1, state.minerLevel || 1)) - 1]; }
+  function minerName() { return t("miner" + minerInfo().level + "Short"); }
   function minerRate() { return minerInfo().rate; }
   /* Capacity scales with the miner's rate: rate × capacity hours. */
   function capAmount() { return minerRate() * state.capacityHours; }
@@ -764,9 +1376,9 @@
   }
   function fmtBoostLeft(ms) {
     var h = Math.floor(ms / 3600000), d = Math.floor(h / 24);
-    if (d >= 1) return d + " روز و " + (h % 24) + " ساعت";
+    if (d >= 1) return t("daysHours", { d: d, h: h % 24 });
     var m = Math.floor((ms % 3600000) / 60000);
-    return h + " ساعت و " + m + " دقیقه";
+    return t("hoursMins", { h: h, m: m });
   }
 
   /* ---------- Sound (tiny WebAudio clinks, after first tap) ---------- */
@@ -795,10 +1407,10 @@
     if (now - lastSave > 5000) { save(); lastSave = now; }
 
     $("hudMined").textContent = fmtAmount(stored);
-    $("heroSub").textContent = "از ظرفیت " + cap + " AGENT";
+    $("heroSub").textContent = t("ofCapacity", { cap: cap });
     $("hudRate").textContent = rate + "/h" + (boosted ? " ⚡" : "");
     $("hudCap").textContent = state.capacityHours + "h";
-    $("hudFull").textContent = full ? "پر! Full" : fmtClock(msToFull(now));
+    $("hudFull").textContent = full ? t("full") : fmtClock(msToFull(now));
     $("capText").innerHTML = "<b>" + fmtAmount(stored) + "</b> / " + cap + " AGENT";
     var fill = $("capFill");
     fill.style.width = Math.min(100, stored / cap * 100) + "%";
@@ -807,13 +1419,11 @@
 
     var boost = $("boostLine");
     if (boosted) {
-      boost.innerHTML = "🖥️ " + minerInfo().name + " (لول " + minerInfo().level + ") · ⚡ بوست سرعت <b>×" + state.speedMult + "</b> فعاله · " + fmtBoostLeft(state.speedUntil - now) + " مونده" +
-        " <span class=\"en\">· " + state.speedMult + "× speed boost active</span>" +
-        (state.totalCollected > 0 ? " · مجموع جمع‌آوری: <b>" + fmtAmount(state.totalCollected) + " AGENT</b>" : "");
+      boost.textContent = t("boostLineBoosted", { name: minerName(), level: minerInfo().level, mult: state.speedMult, left: fmtBoostLeft(state.speedUntil - now) }) +
+        (state.totalCollected > 0 ? t("totalCollected", { total: fmtAmount(state.totalCollected) }) : "");
     } else {
-      boost.innerHTML = "🖥️ " + minerInfo().name + " (لول " + minerInfo().level + ") · سرعت " + minerRate() + " AGENT در ساعت · ظرفیت " + state.capacityHours + " ساعته (" + cap + " AGENT)" +
-        " <span class=\"en\">· Level " + minerInfo().level + " miner, " + state.capacityHours + "h storage</span>" +
-        (state.totalCollected > 0 ? " · مجموع جمع‌آوری: <b>" + fmtAmount(state.totalCollected) + " AGENT</b>" : "");
+      boost.textContent = t("boostLineNormal", { name: minerName(), level: minerInfo().level, rate: minerRate(), hours: state.capacityHours, cap: cap }) +
+        (state.totalCollected > 0 ? t("totalCollected", { total: fmtAmount(state.totalCollected) }) : "");
     }
 
     var btn = $("collectBtn"), hint = $("collectHint");
@@ -821,18 +1431,16 @@
     if (whole >= MIN_COLLECT) {
       btn.disabled = false;
       btn.className = full ? "ready" : "";
-      btn.innerHTML = "<span class=\"ic\">🖥️</span><span>" + whole + " AGENT</span><small>جمع‌آوری</small>";
+      btn.innerHTML = "<span class=\"ic\">🖥️</span><span>" + whole + " AGENT</span><small>" + t("collectLabel") + "</small>";
       hint.className = "";
-      hint.textContent = "✅ " + whole + " توکن کامل به بالانس ربات اضافه می‌شه" +
-        (stored - whole > 0.005 ? " · " + fmtAmount(stored - whole) + " AGENT باقی‌مانده ذخیره می‌مونه" : "") +
-        " · Minimum collect: 1 AGENT";
+      hint.textContent = t("hintReady", { whole: whole }) +
+        (stored - whole > 0.005 ? t("hintRemainder", { rest: fmtAmount(stored - whole) }) : "");
     } else {
       btn.disabled = true;
       btn.className = "";
-      btn.innerHTML = "<span class=\"ic\">🖥️</span><span>در حال ماین</span><small>حداقل " + MIN_COLLECT + " AGENT</small>";
+      btn.innerHTML = "<span class=\"ic\">🖥️</span><span>" + t("mining") + "</span><small>" + t("minAmount", { min: MIN_COLLECT }) + "</small>";
       hint.className = "";
-      hint.textContent = "⏳ حداقل برداشت " + MIN_COLLECT + " توکنه · " + fmtAmount(Math.max(0, MIN_COLLECT - stored)) +
-        " AGENT دیگه تا فعال شدن دکمه مونده · Collect unlocks at 1 AGENT";
+      hint.textContent = t("hintWait", { min: MIN_COLLECT, left: fmtAmount(Math.max(0, MIN_COLLECT - stored)) });
     }
     return { stored: stored, full: full, boosted: boosted };
   }
@@ -843,8 +1451,7 @@
     var stored = currentStored(now);
     var amount = Math.floor(stored);               // whole tokens only
     if (amount < MIN_COLLECT) {
-      $("msgLine").textContent = "⏳ حداقل برداشت " + MIN_COLLECT + " توکنه؛ هنوز " +
-        fmtAmount(Math.max(0, MIN_COLLECT - stored)) + " AGENT مونده · Minimum collect is 1 AGENT";
+      $("msgLine").textContent = t("collectTooLow", { min: MIN_COLLECT, left: fmtAmount(Math.max(0, MIN_COLLECT - stored)) });
       render();
       return;
     }
@@ -865,7 +1472,7 @@
     var payload = JSON.stringify({ type: "miner_collect", amount: amount });
     try {
       tg.sendData(payload);
-      $("msgLine").textContent = "✅ " + amount + " AGENT به بالانس ربات اضافه شد · Added to your bot balance";
+      $("msgLine").textContent = t("collectSuccess", { amount: amount });
     } catch (e) {
       /* Roll back so a failed send never eats the mined tokens. */
       state.stored += amount;
@@ -896,7 +1503,7 @@
       if (owned) {
         var div = document.createElement("div");
         div.className = "owned";
-        div.textContent = "✅ فعاله · Active";
+        div.textContent = t("active");
         card.appendChild(div);
       }
     });
@@ -906,11 +1513,11 @@
     if (tg && typeof tg.sendData === "function") {
       try {
         tg.sendData(payload);
-        $("shopSent").textContent = "✅ درخواست بسته به ربات ارسال شد؛ هش تراکنش رو در ربات بفرست تا بعد از تأیید فعال بشه. · Request sent — send your tx hash in the bot for verification.";
+        $("shopSent").textContent = t("packSent");
         return;
       } catch (e) {}
     }
-    $("shopSent").textContent = "ℹ️ ارسال درخواست به ربات انجام نشد؛ بازی رو داخل ربات تلگرام باز کن و دوباره تلاش کن. · Could not send the request — open the game inside the Telegram bot and try again.";
+    $("shopSent").textContent = t("packSendFail");
   }
 
   /* ---------- Bottom tabs: Home / Tasks / Shop / Invite / Wallet ---------- */
@@ -982,34 +1589,32 @@
       cell.className = "day-cell" +
         (day <= claimed ? " claimed" : "") +
         (available && day === today ? " today" : "");
-      cell.innerHTML = "<div class=\"d\">روز " + day + (day <= claimed ? " ✅" : "") + "</div>" +
+      cell.innerHTML = "<div class=\"d\">" + t("day", { day: day }) + (day <= claimed ? " ✅" : "") + "</div>" +
         "<div class=\"r\">+" + DAILY_REWARDS[day - 1] + "</div>" +
         "<div class=\"u\">AGENT</div>";
       grid.appendChild(cell);
     }
     var status = $("dailyStatus"), btn = $("dailyClaimBtn");
     if (claimed >= 30) {
-      status.textContent = "🏆 هر ۳۰ روز رو کامل کردی! آفرین · All 30 days claimed";
+      status.textContent = t("dailyAllDone");
       btn.disabled = true;
-      btn.textContent = "✅ کامل شد · Completed";
+      btn.textContent = t("dailyCompletedBtn");
     } else if (!available) {
-      status.textContent = "✅ جایزه‌ی امروز (روز " + claimed + " · +" + DAILY_REWARDS[claimed - 1] +
-        " AGENT) گرفته شد؛ فردا برای روز " + today + " برگرد · Come back tomorrow";
+      status.textContent = t("dailyClaimedToday", { claimed: claimed, reward: DAILY_REWARDS[claimed - 1], today: today });
       btn.disabled = true;
-      btn.textContent = "⏳ فردا دوباره بیا · Come back tomorrow";
+      btn.textContent = t("comeBackTomorrowBtn");
     } else {
-      status.textContent = "🎁 جایزه‌ی امروز: روز " + today + " · +" + DAILY_REWARDS[today - 1] +
-        " AGENT" + (today < 30 ? " · فردا +" + DAILY_REWARDS[today] + " AGENT" : "") +
-        " · Today's reward: +" + DAILY_REWARDS[today - 1] + " AGENT";
+      status.textContent = t("dailyTodayStatus", { today: today, reward: DAILY_REWARDS[today - 1] }) +
+        (today < 30 ? t("dailyTomorrow", { reward: DAILY_REWARDS[today] }) : "");
       btn.disabled = false;
-      btn.textContent = "🎁 دریافت +" + DAILY_REWARDS[today - 1] + " AGENT (روز " + today + ")";
+      btn.textContent = t("dailyClaimBtnText", { reward: DAILY_REWARDS[today - 1], today: today });
     }
     $("tasksDot").style.display = available ? "block" : "none";
     var done = state.tasksClaimed || [];
     Array.prototype.forEach.call(document.querySelectorAll(".claim-btn[data-task]"), function (b) {
       if (done.indexOf(b.getAttribute("data-task")) !== -1) {
         b.disabled = true;
-        b.textContent = "✅ ارسال شد";
+        b.textContent = t("sent");
       }
     });
   }
@@ -1024,8 +1629,7 @@
     state.dailyDate = todayStr();
     save();
     beep(880, 0.14, "triangle", 0.12, 1320);
-    $("dailyMsg").textContent = "✅ جایزه‌ی روز " + day + " (+" + DAILY_REWARDS[day - 1] +
-      " AGENT) به ربات ارسال شد · Daily reward sent to the bot";
+    $("dailyMsg").textContent = t("dailyClaimSent", { day: day, reward: DAILY_REWARDS[day - 1] });
     renderTasks();
   });
   Array.prototype.forEach.call(document.querySelectorAll(".claim-btn[data-task]"), function (b) {
@@ -1039,7 +1643,7 @@
       if (state.tasksClaimed.indexOf(task) === -1) state.tasksClaimed.push(task);
       save();
       beep(880, 0.14, "triangle", 0.12, 1320);
-      $("taskMsg").textContent = "✅ درخواست جایزه‌ی تسک به ربات ارسال شد · Task claim sent to the bot";
+      $("taskMsg").textContent = t("taskClaimSent");
       renderTasks();
     });
   });
@@ -1065,7 +1669,7 @@
   }
   $("copyInviteBtn").addEventListener("click", function () {
     var input = $("inviteLink"), link = input.value;
-    function done() { $("inviteMsg").textContent = "✅ لینک دعوت کپی شد · Invite link copied"; }
+    function done() { $("inviteMsg").textContent = t("inviteCopied"); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(link).then(done, function () {
         input.select(); try { document.execCommand("copy"); } catch (e) {} done();
@@ -1077,7 +1681,7 @@
   });
   $("shareInviteBtn").addEventListener("click", function () {
     var url = "https://t.me/share/url?url=" + encodeURIComponent(inviteLink()) +
-      "&text=" + encodeURIComponent("⛏️ با من AGENT ماین کن! ماینرت رو روشن کن و هر روز جایزه بگیر 👇");
+      "&text=" + encodeURIComponent(t("shareText"));
     if (tg && tg.openTelegramLink) { try { tg.openTelegramLink(url); return; } catch (e) {} }
     window.open(url, "_blank");
   });
@@ -1098,25 +1702,25 @@
   $("saveWalletBtn").addEventListener("click", function () {
     var addr = $("walletInput").value.replace(/\s+/g, "");
     if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr)) {
-      $("walletMsg").textContent = "⚠️ آدرس کیف پول سولانا معتبر نیست؛ دوباره بررسی کن · Invalid Solana wallet address";
+      $("walletMsg").textContent = t("invalidWallet");
       return;
     }
     state.wallet = addr;
     save();
     beep(990, 0.1, "triangle", 0.1, 1320);
-    $("walletMsg").textContent = "✅ کیف پول ذخیره شد · Wallet saved";
+    $("walletMsg").textContent = t("walletSaved");
     renderWallet();
   });
   $("removeWalletBtn").addEventListener("click", function () {
     state.wallet = "";
     $("walletInput").value = "";
     save();
-    $("walletMsg").textContent = "کیف پول حذف شد · Wallet removed";
+    $("walletMsg").textContent = t("walletRemoved");
     renderWallet();
   });
   $("withdrawBtn").addEventListener("click", function () {
     if (!state.wallet) {
-      $("walletMsg").textContent = "⚠️ اول آدرس کیف پول سولانات رو ذخیره کن · Save your Solana wallet first";
+      $("walletMsg").textContent = t("saveWalletFirst");
       $("walletInput").focus();
       return;
     }
@@ -1126,7 +1730,7 @@
       return;
     }
     beep(880, 0.14, "triangle", 0.12, 1320);
-    $("walletMsg").textContent = "✅ درخواست برداشت به ربات ارسال شد؛ بعد از تأیید واریز می‌شه · Withdrawal request sent to the bot";
+    $("walletMsg").textContent = t("withdrawSent");
   });
 
   renderTasks();
@@ -1290,7 +1894,7 @@
     ctx.fillStyle = full ? "#ffd23e" : "#3ef2b0";
     ctx.font = "900 " + Math.round(12.5 * s) + "px Vazirmatn, sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(full ? "FULL · پر" : "LV" + lv + " · " + rateAt(Date.now()) + "/h", x, scrY + 11 * s);
+    ctx.fillText(full ? t("canvasFull") : "LV" + lv + " · " + rateAt(Date.now()) + "/h", x, scrY + 11 * s);
 
     // LED strip along the bottom edge, chasing while mining
     for (var li = 0; li < 7; li++) {
