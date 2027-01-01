@@ -66,7 +66,15 @@ html[lang="en"] .en{display:none}
 .swap-row{display:flex;gap:8px;align-items:center}
 .token-sel{flex:none;display:flex;align-items:center;gap:6px;background:var(--panel3);border:1px solid var(--line2);border-radius:11px;padding:0 7px 0 4px}
 [dir=rtl] .token-sel{padding:0 4px 0 8px}
-.tok-ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#0a0a0c;flex:none}
+.tok-ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#0a0a0c;flex:none;overflow:hidden;position:relative}
+.tok-ic svg{width:100%;height:100%;display:block}
+.tok-ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.price-row .tok-ic{width:32px;height:32px}
+.alert-item .tok-ic{width:24px;height:24px}
+.net-ic{width:19px;height:19px;border-radius:50%;overflow:hidden;flex:none;display:inline-grid;place-items:center}
+.net-ic svg{width:100%;height:100%;display:block}
+.net-card .net-ic{width:22px;height:22px;vertical-align:-6px;margin-inline-end:7px}
+#chartCard h2{display:flex;align-items:center;gap:8px}
 .token-sel select{background:transparent;border:0;font-weight:900;font-size:14.5px;padding:0 2px;outline:none;direction:ltr}
 .token-sel select option{background:#17181d;color:var(--text)}
 .amount{flex:1;min-width:0;background:transparent;border:0;outline:none;font-size:21px;font-weight:900;text-align:left;direction:ltr;padding:0}
@@ -252,7 +260,7 @@ footer{margin:18px 0 8px;color:var(--faint);font-size:11.5px;line-height:1.85;te
     <section class="card" id="chartCard" style="margin-top:0">
       <div class="chart-head">
         <div>
-          <h2 id="chartTitle">SOL / USD</h2>
+          <h2><span class="tok-ic" id="chartIc" aria-hidden="true">S</span><span id="chartTitle">SOL / USD</span></h2>
           <div class="chart-price" id="chartPrice">—</div>
           <div class="chg" id="chartChg">—</div>
         </div>
@@ -968,20 +976,53 @@ function toast(msg){
   if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){} }
 }
 
+/* Token logos: inline SVG so they show everywhere, including the
+   downloaded single-file copy and the Telegram mini-app. */
+var TOKEN_ICONS = {
+  "solana": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle fill="#0b0b10" cx="16" cy="16" r="16"/><path d="M9.925 9.17a.59.59 0 01.415-.17h14.366c.261 0 .392.314.207.498l-2.838 2.815a.59.59 0 01-.415.17H7.294a.291.291 0 01-.207-.497L9.925 9.17z" fill="#a55eff"/><path d="M22.075 14.395a.59.59 0 00-.415-.17H7.294a.291.291 0 00-.207.498l2.838 2.815c.11.109.26.17.415.17h14.366a.291.291 0 00.207-.498l-2.838-2.815z" fill="#1fc7b9"/><path d="M9.925 19.687a.59.59 0 01.415-.17h14.366a.29.29 0 01.207.497l-2.838 2.815a.59.59 0 01-.415.171H7.294a.291.291 0 01-.207-.498l2.838-2.815z" fill="#14f195"/></svg>',
+  "usd-coin": '<svg viewBox="0 0 32 32"><g fill="none"><circle fill="#3E73C4" cx="16" cy="16" r="16"/><g fill="#FFF"><path d="M20.022 18.124c0-2.124-1.28-2.852-3.84-3.156-1.828-.243-2.193-.728-2.193-1.578 0-.85.61-1.396 1.828-1.396 1.097 0 1.707.364 2.011 1.275a.458.458 0 00.427.303h.975a.416.416 0 00.427-.425v-.06a3.04 3.04 0 00-2.743-2.489V9.142c0-.243-.183-.425-.487-.486h-.915c-.243 0-.426.182-.487.486v1.396c-1.829.242-2.986 1.456-2.986 2.974 0 2.002 1.218 2.791 3.778 3.095 1.707.303 2.255.668 2.255 1.639 0 .97-.853 1.638-2.011 1.638-1.585 0-2.133-.667-2.316-1.578-.06-.242-.244-.364-.427-.364h-1.036a.416.416 0 00-.426.425v.06c.243 1.518 1.219 2.61 3.23 2.914v1.457c0 .242.183.425.487.485h.915c.243 0 .426-.182.487-.485V21.34c1.829-.303 3.047-1.578 3.047-3.217z"/><path d="M12.892 24.497c-4.754-1.7-7.192-6.98-5.424-11.653.914-2.55 2.925-4.491 5.424-5.402.244-.121.365-.303.365-.607v-.85c0-.242-.121-.424-.365-.485-.061 0-.183 0-.244.06a10.895 10.895 0 00-7.13 13.717c1.096 3.4 3.717 6.01 7.13 7.102.244.121.488 0 .548-.243.061-.06.061-.122.061-.243v-.85c0-.182-.182-.424-.365-.546zm6.46-18.936c-.244-.122-.488 0-.548.242-.061.061-.061.122-.061.243v.85c0 .243.182.485.365.607 4.754 1.7 7.192 6.98 5.424 11.653-.914 2.55-2.925 4.491-5.424 5.402-.244.121-.365.303-.365.607v.85c0 .242.121.424.365.485.061 0 .183 0 .244-.06a10.895 10.895 0 007.13-13.717c-1.096-3.46-3.778-6.07-7.13-7.162z"/></g></g></svg>',
+  "tether": '<svg viewBox="0 0 32 32"><g fill="none" fill-rule="evenodd"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#FFF" d="M17.922 17.383v-.002c-.11.008-.677.042-1.942.042-1.01 0-1.721-.03-1.971-.042v.003c-3.888-.171-6.79-.848-6.79-1.658 0-.809 2.902-1.486 6.79-1.66v2.644c.254.018.982.061 1.988.061 1.207 0 1.812-.05 1.925-.06v-2.643c3.88.173 6.775.85 6.775 1.658 0 .81-2.895 1.485-6.775 1.657m0-3.59v-2.366h5.414V7.819H8.595v3.608h5.414v2.365c-4.4.202-7.709 1.074-7.709 2.118 0 1.044 3.309 1.915 7.709 2.118v7.582h3.913v-7.584c4.393-.202 7.694-1.073 7.694-2.116 0-1.043-3.301-1.914-7.694-2.117"/></g></svg>',
+  "jupiter-exchange-solana": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle fill="#101018" cx="16" cy="16" r="16"/><path d="M16 6a10 10 0 0 1 0 20 7.5 7.5 0 0 1 0-15 5 5 0 0 0 0 10" fill="none" stroke="#14f195" stroke-width="3.2" stroke-linecap="round"/><circle cx="21.5" cy="10.5" r="2.6" fill="#9945ff"/></svg>',
+  "bonk": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle fill="#f7b733" cx="16" cy="16" r="16"/><path d="M8 12 6.5 4.5 13 8zM24 12l1.5-7.5L19 8z" fill="#e07b24"/><ellipse cx="16" cy="17" rx="9" ry="8.5" fill="#f6c453"/><ellipse cx="16" cy="20.5" rx="5.2" ry="4" fill="#fff3d6"/><circle cx="12.4" cy="15.5" r="1.5" fill="#26221c"/><circle cx="19.6" cy="15.5" r="1.5" fill="#26221c"/><ellipse cx="16" cy="19" rx="1.9" ry="1.4" fill="#26221c"/><path d="M16 20.4v1.6M13.8 23.2c.7.8 3.7.8 4.4 0" stroke="#26221c" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>',
+  "ethereum": '<svg viewBox="0 0 32 32"><g fill="none" fill-rule="evenodd"><circle cx="16" cy="16" r="16" fill="#627EEA"/><g fill="#FFF" fill-rule="nonzero"><path fill-opacity=".602" d="M16.498 4v8.87l7.497 3.35z"/><path d="M16.498 4L9 16.22l7.498-3.35z"/><path fill-opacity=".602" d="M16.498 21.968v6.027L24 17.616z"/><path d="M16.498 27.995v-6.028L9 17.616z"/><path fill-opacity=".2" d="M16.498 20.573l7.497-4.353-7.497-3.348z"/><path fill-opacity=".602" d="M9 16.22l7.498 4.353v-7.701z"/></g></g></svg>',
+  "dai": '<svg viewBox="0 0 32 32"><g fill="none" fill-rule="evenodd"><circle fill="#F4B731" fill-rule="nonzero" cx="16" cy="16" r="16"/><path d="M9.277 8h6.552c3.985 0 7.006 2.116 8.13 5.194H26v1.861h-1.611c.031.294.047.594.047.898v.046c0 .342-.02.68-.06 1.01H26v1.86h-2.08C22.767 21.905 19.77 24 15.83 24H9.277v-5.131H7v-1.86h2.277v-1.954H7v-1.86h2.277V8zm1.831 10.869v3.462h4.72c2.914 0 5.078-1.387 6.085-3.462H11.108zm11.366-1.86H11.108v-1.954h11.37c.041.307.063.622.063.944v.045c0 .329-.023.65-.067.964zM15.83 9.665c2.926 0 5.097 1.424 6.098 3.528h-10.82V9.666h4.72z" fill="#FFF"/></g></svg>',
+  "chainlink": '<svg viewBox="0 0 32 32"><g fill="none"><circle fill="#2A5ADA" cx="16" cy="16" r="16"/><path d="M16 6l-1.799 1.055L9.3 9.945 7.5 11v10l1.799 1.055 4.947 2.89L16.045 26l1.799-1.055 4.857-2.89L24.5 21V11l-1.799-1.055-4.902-2.89L16 6zm-4.902 12.89v-5.78L16 10.22l4.902 2.89v5.78L16 21.78l-4.902-2.89z" fill="#FFF"/></g></svg>',
+  "uniswap": '<svg viewBox="0 0 32 32"><g fill="none" fill-rule="evenodd"><circle fill="#FF007A" fill-rule="nonzero" cx="16" cy="16" r="16"/><g fill="#FFF"><path d="M12.261 5.767c-.285-.044-.297-.05-.163-.07.257-.04.865.015 1.284.114.977.233 1.866.828 2.816 1.885l.252.28.36-.057c1.52-.245 3.067-.05 4.36.547.356.164.917.491.987.576.023.026.064.199.091.383.096.637.048 1.125-.146 1.49-.106.198-.112.26-.041.43a.416.416 0 00.372.236c.322 0 .668-.52.828-1.243l.064-.287.126.143c.692.784 1.235 1.853 1.328 2.613l.025.199-.117-.18c-.2-.31-.4-.522-.658-.693-.464-.307-.955-.411-2.255-.48-1.174-.062-1.839-.162-2.497-.377-1.121-.365-1.686-.852-3.018-2.599-.591-.776-.957-1.205-1.32-1.55-.827-.786-1.639-1.198-2.678-1.36z" fill-rule="nonzero"/><path d="M22.422 7.5c.03-.52.1-.863.242-1.176.056-.124.109-.226.117-.226a.773.773 0 01-.055.204c-.103.304-.12.72-.049 1.203.09.614.142.702.79 1.365.305.311.659.703.787.872l.233.306-.233-.219c-.285-.267-.941-.79-1.086-.864-.097-.05-.112-.049-.172.01-.055.056-.067.138-.074.529-.012.608-.095 1-.296 1.39-.108.21-.125.166-.027-.073.073-.178.08-.256.08-.845 0-1.184-.141-1.468-.966-1.956a9.046 9.046 0 00-.764-.396 2.916 2.916 0 01-.374-.182c.023-.023.827.211 1.15.336.482.185.561.209.62.186.039-.015.058-.129.077-.464zm-9.607 2.025c-.579-.797-.937-2.02-.86-2.934l.024-.283.132.024c.248.045.675.204.875.326.548.333.786.772 1.027 1.898.071.33.164.703.207.83.068.203.328.678.54.987.152.222.05.327-.286.297-.514-.047-1.21-.527-1.659-1.145zm8.905 5.935c-2.707-1.09-3.66-2.036-3.66-3.632 0-.235.008-.427.017-.427.01 0 .115.077.233.172.549.44 1.164.628 2.865.876 1.001.147 1.565.265 2.085.437 1.652.548 2.674 1.66 2.918 3.174.07.44.029 1.265-.086 1.7-.09.344-.367.963-.44.987-.02.006-.04-.071-.046-.178-.028-.568-.315-1.122-.798-1.537-.549-.471-1.286-.847-3.089-1.572zm-1.9.452a4.808 4.808 0 00-.131-.572l-.07-.206.129.144c.177.2.318.454.436.794.091.259.101.336.1.757 0 .414-.011.5-.095.734a2.32 2.32 0 01-.571.908c-.495.504-1.13.782-2.048.898-.16.02-.624.054-1.033.075-1.03.054-1.707.164-2.316.378a.488.488 0 01-.174.042c-.024-.025.39-.272.733-.437.483-.233.963-.36 2.04-.539.532-.089 1.082-.196 1.221-.239 1.318-.404 1.995-1.446 1.778-2.737z" fill-rule="nonzero"/><path d="M21.06 18.116c-.36-.773-.442-1.52-.245-2.216.021-.074.055-.135.075-.135a.73.73 0 01.189.102c.166.112.498.3 1.383.782 1.105.603 1.735 1.07 2.164 1.602.375.467.607.999.719 1.647.063.367.026 1.25-.068 1.62-.297 1.166-.988 2.082-1.972 2.616a2.53 2.53 0 01-.288.143c-.014 0 .038-.133.117-.297.33-.692.369-1.366.118-2.116-.153-.459-.466-1.02-1.097-1.966-.734-1.1-.914-1.394-1.095-1.782zm-10.167 4.171c1.005-.848 2.254-1.45 3.393-1.635.49-.08 1.308-.048 1.762.068.728.186 1.38.604 1.719 1.101.33.486.473.91.62 1.852.06.372.123.745.142.83.11.488.327.879.595 1.075.425.311 1.158.33 1.878.05a.981.981 0 01.236-.074c.026.026-.336.269-.592.397a2.014 2.014 0 01-.983.238c-.66 0-1.208-.335-1.665-1.02-.09-.135-.292-.538-.45-.897-.482-1.1-.72-1.436-1.28-1.803-.489-.32-1.118-.377-1.591-.145-.622.305-.795 1.1-.35 1.603.177.2.507.373.777.406a.83.83 0 00.939-.83c0-.332-.128-.52-.448-.665-.437-.197-.907.033-.905.444.001.175.077.285.253.365.113.05.115.055.023.036-.401-.084-.495-.567-.172-.888.387-.386 1.188-.216 1.463.31.116.221.129.662.028.928-.225.595-.883.907-1.55.737-.454-.116-.639-.241-1.186-.805-.951-.98-1.32-1.17-2.692-1.384l-.263-.041.3-.253z" fill-rule="nonzero"/><path d="M6.196 3.35l.096.117c3.708 4.54 5.624 6.896 5.746 7.064.2.278.125.527-.219.723-.191.109-.585.219-.781.219-.223 0-.474-.107-.657-.28-.129-.123-.65-.901-1.853-2.768a188.53 188.53 0 00-1.712-2.633c-.049-.046-.048-.045 1.618 2.936 1.046 1.872 1.4 2.533 1.4 2.622 0 .18-.05.274-.272.522-.37.413-.535.877-.655 1.837-.134 1.077-.51 1.837-1.554 3.138-.61.762-.71.902-.865 1.209-.194.386-.247.603-.269 1.091-.023.516.022.85.18 1.343.138.432.282.718.65 1.288.318.493.501.859.501 1.002 0 .114.022.114.515.003 1.179-.266 2.136-.735 2.675-1.309.333-.355.411-.551.414-1.038.001-.318-.01-.385-.096-.568-.14-.298-.395-.546-.957-.93-.737-.504-1.051-.91-1.138-1.467-.072-.457.011-.78.419-1.634.421-.884.526-1.26.597-2.151.045-.576.108-.803.274-.985.172-.19.328-.255.755-.313.696-.095 1.139-.275 1.503-.61.316-.292.448-.573.468-.995l.016-.32-.177-.206c-.254-.296-2.355-2.614-6.304-6.956l-.106-.115-.212.165zM7.91 19.732a.566.566 0 00-.174-.746c-.228-.152-.583-.08-.583.118 0 .06.033.104.108.143.127.065.136.139.037.288-.101.152-.093.286.023.377.186.146.45.065.59-.18zm5.524-7.176c-.327.1-.644.447-.743.81-.06.221-.026.61.064.73.145.194.286.245.666.242.744-.005 1.39-.324 1.466-.723.062-.327-.223-.78-.614-.98-.202-.102-.631-.143-.839-.079zm.87.68c.115-.163.064-.34-.13-.458-.372-.227-.934-.04-.934.312 0 .174.293.365.561.365.18 0 .424-.107.503-.219z"/></g></g></svg>',
+  "arbitrum": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle fill="#213147" cx="16" cy="16" r="16"/><path d="M9 24 16 8l7 16" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 18.5h7.6" stroke="#28a0f0" stroke-width="3" stroke-linecap="round"/></svg>',
+  "polygon-ecosystem-token": '<svg viewBox="0 0 32 32"><g fill="none"><circle fill="#8247e5" cx="16" cy="16" r="16"/><path d="M21.092 12.693c-.369-.215-.848-.215-1.254 0l-2.879 1.654-1.955 1.078-2.879 1.653c-.369.216-.848.216-1.254 0l-2.288-1.294c-.369-.215-.627-.61-.627-1.042V12.19c0-.431.221-.826.627-1.042l2.25-1.258c.37-.216.85-.216 1.256 0l2.25 1.258c.37.216.628.611.628 1.042v1.654l1.955-1.115v-1.653a1.16 1.16 0 00-.627-1.042l-4.17-2.372c-.369-.216-.848-.216-1.254 0l-4.244 2.372A1.16 1.16 0 006 11.076v4.78c0 .432.221.827.627 1.043l4.244 2.372c.369.215.849.215 1.254 0l2.879-1.618 1.955-1.114 2.879-1.617c.369-.216.848-.216 1.254 0l2.251 1.258c.37.215.627.61.627 1.042v2.552c0 .431-.22.826-.627 1.042l-2.25 1.294c-.37.216-.85.216-1.255 0l-2.251-1.258c-.37-.216-.628-.611-.628-1.042v-1.654l-1.955 1.115v1.653c0 .431.221.827.627 1.042l4.244 2.372c.369.216.848.216 1.254 0l4.244-2.372c.369-.215.627-.61.627-1.042v-4.78a1.16 1.16 0 00-.627-1.042l-4.28-2.409z" fill="#FFF"/></g></svg>',
+  "binancecoin": '<svg viewBox="0 0 32 32"><g fill="none"><circle cx="16" cy="16" r="16" fill="#F3BA2F"/><path fill="#FFF" d="M12.116 14.404L16 10.52l3.886 3.886 2.26-2.26L16 6l-6.144 6.144 2.26 2.26zM6 16l2.26-2.26L10.52 16l-2.26 2.26L6 16zm6.116 1.596L16 21.48l3.886-3.886 2.26 2.259L16 26l-6.144-6.144-.003-.003 2.263-2.257zM21.48 16l2.26-2.26L26 16l-2.26 2.26L21.48 16zm-3.188-.002h.002V16L16 18.294l-2.291-2.29-.004-.004.004-.003.401-.402.195-.195L16 13.706l2.293 2.293z"/></g></svg>',
+  "pancakeswap-token": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle fill="#1fc7d4" cx="16" cy="16" r="16"/><ellipse cx="11" cy="8" rx="2.6" ry="5.5" fill="#fff3d6" transform="rotate(-14 11 8)"/><ellipse cx="21" cy="8" rx="2.6" ry="5.5" fill="#fff3d6" transform="rotate(14 21 8)"/><ellipse cx="11" cy="8.5" rx="1.2" ry="3.4" fill="#ffb3c7" transform="rotate(-14 11 8.5)"/><ellipse cx="21" cy="8.5" rx="1.2" ry="3.4" fill="#ffb3c7" transform="rotate(14 21 8.5)"/><circle cx="16" cy="19" r="8" fill="#fff3d6"/><circle cx="13" cy="18" r="1.3" fill="#26221c"/><circle cx="19" cy="18" r="1.3" fill="#26221c"/><ellipse cx="16" cy="20.6" rx="1.5" ry="1.1" fill="#ff7ba9"/><circle cx="10.6" cy="20.8" r="1.5" fill="#ffb3c7"/><circle cx="21.4" cy="20.8" r="1.5" fill="#ffb3c7"/></svg>',
+  "tron": '<svg viewBox="0 0 32 32"><g fill="none"><circle fill="#EF0027" cx="16" cy="16" r="16"/><path d="M21.932 9.913L7.5 7.257l7.595 19.112 10.583-12.894-3.746-3.562zm-.232 1.17l2.208 2.099-6.038 1.093 3.83-3.192zm-5.142 2.973l-6.364-5.278 10.402 1.914-4.038 3.364zm-.453.934l-1.038 8.58L9.472 9.487l6.633 5.502zm.96.455l6.687-1.21-7.67 9.343.983-8.133z" fill="#FFF"/></g></svg>',
+  "usdd": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle fill="#2ebd85" cx="16" cy="16" r="16"/><path d="M20.022 18.124c0-2.124-1.28-2.852-3.84-3.156-1.828-.243-2.193-.728-2.193-1.578 0-.85.61-1.396 1.828-1.396 1.097 0 1.707.364 2.011 1.275a.458.458 0 00.427.303h.975a.416.416 0 00.427-.425v-.06a3.04 3.04 0 00-2.743-2.489V9.142c0-.243-.183-.425-.487-.486h-.915c-.243 0-.426.182-.487.486v1.396c-1.829.242-2.986 1.456-2.986 2.974 0 2.002 1.218 2.791 3.778 3.095 1.707.303 2.255.668 2.255 1.639 0 .97-.853 1.638-2.011 1.638-1.585 0-2.133-.667-2.316-1.578-.06-.242-.244-.364-.427-.364h-1.036a.416.416 0 00-.426.425v.06c.243 1.518 1.219 2.61 3.23 2.914v1.457c0 .242.183.425.487.485h.915c.243 0 .426-.182.487-.485V21.34c1.829-.303 3.047-1.578 3.047-3.217z" fill="#fff"/></svg>'
+};
+var NETWORK_ICONS = {solana:TOKEN_ICONS["solana"], ethereum:TOKEN_ICONS["ethereum"],
+  base:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle fill="#0052ff" cx="16" cy="16" r="16"/></svg>', arbitrum:TOKEN_ICONS["arbitrum"],
+  polygon:TOKEN_ICONS["polygon-ecosystem-token"], bnb:TOKEN_ICONS["binancecoin"], tron:TOKEN_ICONS["tron"]};
+function tokenIconHtml(tok){
+  if (tok.img) return '<img src="'+esc(tok.img)+'" alt="" onerror="this.remove()">'+esc(tok.sym.charAt(0));
+  return TOKEN_ICONS[tok.cg] || esc(tok.sym.charAt(0));
+}
+function setTokenIcon(el, tok){ el.innerHTML=tokenIconHtml(tok); el.style.background=tok.c; }
+function tokenByCg(cg){
+  for (var i=0;i<NETWORKS.length;i++) for (var j=0;j<NETWORKS[i].tokens.length;j++)
+    if (NETWORKS[i].tokens[j].cg===cg) return NETWORKS[i].tokens[j];
+  return null;
+}
+
 /* ---------- Networks UI ---------- */
 function renderNetworks(){
   var box=$("networks"); box.innerHTML="";
   NETWORKS.forEach(function(n){
     var b=document.createElement("button"); b.type="button";
     b.className="net-btn"+(n.id===state.net.id?" active":"");
-    b.innerHTML='<span class="nd" style="background:'+esc(n.color)+'"></span>'+esc(netName(n))+(netName(n)===n.en?'':' <small>'+esc(n.en)+'</small>');
+    b.innerHTML='<span class="net-ic" aria-hidden="true">'+(NETWORK_ICONS[n.id]||'')+'</span>'+esc(netName(n))+(netName(n)===n.en?'':' <small>'+esc(n.en)+'</small>');
     b.onclick=function(){ selectNetwork(n); };
     box.appendChild(b);
   });
   var grid=$("netGrid"); grid.innerHTML="";
   NETWORKS.forEach(function(n){
     var c=document.createElement("button"); c.type="button"; c.className="net-card";
-    c.innerHTML='<span class="nd" style="background:'+esc(n.color)+'"></span><b>'+esc(netName(n))+'</b>'+
+    c.innerHTML='<span class="net-ic" aria-hidden="true">'+(NETWORK_ICONS[n.id]||'')+'</span><b>'+esc(netName(n))+'</b>'+
       '<small><span class="num">'+esc(n.en)+' · '+n.tokens.map(function(t){return esc(t.sym);}).join(" · ")+'</span></small>'+
       '<small>'+esc(t("wallet"))+': '+esc(n.wallet)+'</small>';
     c.onclick=function(){ selectNetwork(n); document.getElementById("swap").scrollIntoView({behavior:"smooth"}); };
@@ -1013,8 +1054,7 @@ var jupTimer=null;
 function updateQuote(){
   var from=tokenOf(state.from), to=tokenOf(state.to);
   renderFeeConfig();
-  $("fromIc").textContent=from.sym.charAt(0); $("fromIc").style.background=from.c;
-  $("toIc").textContent=to.sym.charAt(0); $("toIc").style.background=to.c;
+  setTokenIcon($("fromIc"), from); setTokenIcon($("toIc"), to);
   var amt=parseFloat($("fromAmount").value);
   var pf=priceOf(from), pt=priceOf(to);
   $("fromUsd").textContent = (isFinite(amt)&&pf) ? "≈ "+fmtUsd(amt*pf) : "≈ $—";
@@ -1128,7 +1168,7 @@ function renderPrices(){
     var p=prices[r.t.cg];
     var b=document.createElement("button"); b.type="button"; b.className="price-row";
     var chg=p?p.chg:0;
-    b.innerHTML='<span class="tok-ic" style="background:'+esc(r.t.c)+'">'+esc(r.t.sym.charAt(0))+'</span>'+
+    b.innerHTML='<span class="tok-ic" style="background:'+esc(r.t.c)+'">'+tokenIconHtml(r.t)+'</span>'+
       '<span class="nm"><b>'+esc(r.t.sym)+'</b><small>'+esc(r.t.name)+' · '+esc(netName(r.net))+'</small></span>'+
       '<span class="pv"><b>'+(p?fmtUsd(p.usd):"—")+'</b><small class="'+(chg>=0?"up":"down")+'">'+(chg>=0?"+":"")+fmt(chg,2)+'%</small></span>';
     b.onclick=function(){
@@ -1147,6 +1187,7 @@ function renderPrices(){
 function updateChartHead(){
   var from=tokenOf(state.from), p=prices[from.cg];
   $("chartTitle").textContent=from.sym+" / USD";
+  setTokenIcon($("chartIc"), from);
   $("chartPrice").textContent=p?fmtUsd(p.usd):"—";
   if (p){ $("chartChg").textContent=(p.chg>=0?"+":"")+fmt(p.chg,2)+"% (24h)"; $("chartChg").className="chg "+(p.chg>=0?"up":"down"); }
 }
@@ -1723,10 +1764,11 @@ $("addCustom").onclick=function(){
     var key="custom:"+addr;
     var usd=parseFloat(pair.priceUsd);
     if (isBase && isFinite(usd)) prices[key]={usd:usd,chg:(pair.priceChange&&pair.priceChange.h24)||0};
+    var img=(pair.info&&pair.info.imageUrl)||null;
     var existing=state.net.tokens.filter(function(t){return t.sym===sym;})[0];
     if (!existing){
-      state.net.tokens.push({sym:sym,name:info.name||sym,cg:key,dec:6,mint:addr,contract:addr,c:"#14f195"});
-    } else { existing.cg=key; existing.mint=addr; existing.contract=addr; }
+      state.net.tokens.push({sym:sym,name:info.name||sym,cg:key,dec:6,mint:addr,contract:addr,c:"#14f195",img:img});
+    } else { existing.cg=key; existing.mint=addr; existing.contract=addr; if (img) existing.img=img; }
     state.to=sym; state.aggQuote=null;
     lookupTokenDecimals(addr);
     fillTokenSelect($("fromToken"),state.from); fillTokenSelect($("toToken"),state.to);
@@ -1787,7 +1829,9 @@ function renderAlerts(){
   state.alerts.forEach(function(a,idx){
     var p=prices[a.cg];
     var d=document.createElement("div"); d.className="alert-item"+(a.hit?" hit":"");
-    d.innerHTML='<span class="grow"><b class="num">'+esc(a.sym)+'</b> '+(a.cond==="above"?t("above"):t("below"))+
+    var atok=tokenByCg(a.cg);
+    d.innerHTML=(atok?'<span class="tok-ic" style="background:'+esc(atok.c)+'">'+tokenIconHtml(atok)+'</span>':'')+
+      '<span class="grow"><b class="num">'+esc(a.sym)+'</b> '+(a.cond==="above"?t("above"):t("below"))+
       ' <b class="num">'+fmtUsd(a.target)+'</b>'+(p?' · '+t("now")+' <span class="num">'+fmtUsd(p.usd)+'</span>':'')+
       (a.hit?' · <b style="color:var(--amber)">'+t("hit")+'</b>':'')+'</span>';
     var del=document.createElement("button"); del.type="button"; del.className="del"; del.textContent=t("del");
