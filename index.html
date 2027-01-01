@@ -566,8 +566,8 @@
   function layout() {
     var s = Math.max(0.62, Math.min(1.45, W / 470, H / 330));
     var groundY = H - Math.max(44, H * 0.15);
-    var minerX = W * 0.40, crystalX = minerX + 168 * s;
-    if (crystalX > W - 70 * s) { crystalX = W - 70 * s; minerX = crystalX - 168 * s; }
+    var minerX = W * 0.40, crystalX = minerX + 152 * s;
+    if (crystalX > W - 70 * s) { crystalX = W - 70 * s; minerX = crystalX - 152 * s; }
     return {
       s: s, groundY: groundY, minerX: minerX, crystalX: crystalX,
       cartX: Math.max(64 * s, W * 0.13), hitX: crystalX - 34 * s, hitY: groundY - 104 * s
@@ -828,114 +828,189 @@
     });
   }
 
-  /* Pickaxe swing angle for a phase in [0,1): wind up, strike, recover. */
+  /* Pickaxe swing angle for a phase in [0,1): wind up, strike the crystal, recover. */
   function swingAngle(p) {
     function easeOut(t) { return 1 - (1 - t) * (1 - t); }
     function easeIn(t) { return t * t; }
-    if (p < 0.55) return -0.15 + (-1.25 + 0.15) * easeOut(p / 0.55);
-    if (p < 0.70) return -1.25 + (0.62 + 1.25) * easeIn((p - 0.55) / 0.15);
-    return 0.62 + (-0.15 - 0.62) * easeOut((p - 0.70) / 0.30);
+    if (p < 0.55) return -0.55 + (-1.45 + 0.55) * easeOut(p / 0.55);
+    if (p < 0.70) return -1.45 + (-0.12 + 1.45) * easeIn((p - 0.55) / 0.15);
+    return -0.12 + (-0.55 + 0.12) * easeOut((p - 0.70) / 0.30);
   }
 
+  /* Original chibi human miner: red miner cap with headlamp, bushy
+     moustache + beard, mustard shirt under blue overalls, tool belt.
+     Platformer-cute proportions, but his own character. */
   function drawMiner(L, full, boosted) {
-    var s = L.s, r = 34 * s;
-    var bob = reducedMotion ? 0 : Math.sin(time * (full ? 1.6 : 3.2)) * (full ? 1.6 : 2.6) * s;
-    var x = L.minerX, y = L.groundY - r - 16 * s + bob;
+    var s = L.s;
+    var bob = reducedMotion ? 0 : Math.sin(time * (full ? 1.6 : 3.2)) * (full ? 1.2 : 2.2) * s;
+    var x = L.minerX, ground = L.groundY;
+    var headY = ground - 112 * s + bob;              // head centre
     // warm halo around the miner
-    var halo = ctx.createRadialGradient(x, y, 4, x, y, r * 2.7);
+    var halo = ctx.createRadialGradient(x, headY + 26 * s, 4, x, headY + 26 * s, 96 * s);
     halo.addColorStop(0, "rgba(255,205,110," + (reducedMotion ? 0.16 : 0.15 + 0.05 * Math.sin(time * 2.4)) + ")");
     halo.addColorStop(1, "rgba(255,205,110,0)");
-    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(x, y, r * 2.7, 0, 6.29); ctx.fill();
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(x, headY + 26 * s, 96 * s, 0, 6.29); ctx.fill();
     // shadow
     ctx.fillStyle = "rgba(0,0,0,.35)";
-    ctx.beginPath(); ctx.ellipse(x, L.groundY + 8 * s, r * 1.05, 6 * s, 0, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x + 4 * s, ground + 8 * s, 40 * s, 6 * s, 0, 0, 6.29); ctx.fill();
     // headlamp beam toward the crystal
     if (!full) {
-      var beam = ctx.createLinearGradient(x + r * 0.7, y - r * 0.9, L.crystalX, L.hitY);
+      var beam = ctx.createLinearGradient(x + 30 * s, headY - 22 * s, L.crystalX, L.hitY);
       beam.addColorStop(0, "rgba(255,230,160,.20)"); beam.addColorStop(1, "rgba(255,230,160,0)");
       ctx.fillStyle = beam;
       ctx.beginPath();
-      ctx.moveTo(x + r * 0.75, y - r * 0.95);
+      ctx.moveTo(x + 32 * s, headY - 24 * s);
       ctx.lineTo(L.crystalX - 10 * s, L.hitY - 56 * s);
       ctx.lineTo(L.crystalX - 6 * s, L.hitY + 52 * s);
       ctx.closePath(); ctx.fill();
     }
-    ctx.save(); ctx.translate(x, y);
-    var lean = full ? 0 : Math.sin(swingPhase * 6.283) * 0.07;
+
+    var angle = swingAngle(swingPhase) * (1 - restBlend) + 0.55 * restBlend;
+    var handX = x + 38 * s, handY = ground - 74 * s + bob;   // front hand on the handle
+    var hand2X = handX + Math.cos(angle) * 26 * s;           // back hand further up the handle
+    var hand2Y = handY + Math.sin(angle) * 26 * s;
+
+    ctx.save();
+    ctx.translate(x, ground + bob);
+    var lean = full ? 0 : Math.sin(swingPhase * 6.283) * 0.05;
     ctx.rotate(lean * (1 - restBlend));
-    // tail
-    ctx.fillStyle = "#f59e0b";
+
+    /* ---- legs: blue overall trousers + chunky work boots ---- */
+    ctx.fillStyle = "#2456c8";
+    roundRect(-24 * s, -46 * s, 20 * s, 38 * s, 7 * s); ctx.fill();   // back leg
+    ctx.fillStyle = "#2f6bf0";
+    roundRect(2 * s, -46 * s, 21 * s, 38 * s, 7 * s); ctx.fill();     // front leg
+    ctx.fillStyle = "rgba(255,255,255,.16)";
+    roundRect(5 * s, -44 * s, 6 * s, 34 * s, 3 * s); ctx.fill();
+    // boots (dark green-brown, not shiny)
+    ctx.fillStyle = "#4a3721";
+    roundRect(-28 * s, -13 * s, 27 * s, 12 * s, 5 * s); ctx.fill();
+    ctx.fillStyle = "#5d452a";
+    roundRect(-1 * s, -13 * s, 30 * s, 12 * s, 5 * s); ctx.fill();
+    ctx.fillStyle = "rgba(255,235,200,.25)";
+    roundRect(2 * s, -12 * s, 16 * s, 4 * s, 2 * s); ctx.fill();
+
+    /* ---- back arm (mustard sleeve) reaching to the handle ---- */
+    ctx.strokeStyle = "#d98a16"; ctx.lineWidth = 13 * s; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(-14 * s, -78 * s); ctx.lineTo(hand2X - x - 8 * s, hand2Y - ground - bob + 6 * s); ctx.stroke();
+
+    /* ---- torso: mustard shirt + blue overall bib ---- */
+    var shirt = ctx.createLinearGradient(0, -92 * s, 0, -40 * s);
+    shirt.addColorStop(0, "#f7b733"); shirt.addColorStop(1, "#e08e12");
+    ctx.fillStyle = shirt;
+    roundRect(-25 * s, -92 * s, 50 * s, 52 * s, 16 * s); ctx.fill();
+    var denim = ctx.createLinearGradient(0, -84 * s, 0, -38 * s);
+    denim.addColorStop(0, "#3570f2"); denim.addColorStop(1, "#2456c8");
+    ctx.fillStyle = denim;
+    roundRect(-19 * s, -80 * s, 38 * s, 42 * s, 9 * s); ctx.fill();    // bib
+    roundRect(-22 * s, -92 * s, 9 * s, 20 * s, 4 * s); ctx.fill();     // straps
+    roundRect(13 * s, -92 * s, 9 * s, 20 * s, 4 * s); ctx.fill();
+    ctx.fillStyle = "#ffd23e";                                        // brass buttons
+    ctx.beginPath(); ctx.arc(-17.5 * s, -76 * s, 3.4 * s, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.arc(17.5 * s, -76 * s, 3.4 * s, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1.6 * s;  // bib pocket stitch
+    roundRect(-10 * s, -66 * s, 20 * s, 16 * s, 4 * s); ctx.stroke();
+    // tool belt with a little pouch + gem
+    ctx.fillStyle = "#6b4423";
+    roundRect(-26 * s, -44 * s, 52 * s, 10 * s, 4 * s); ctx.fill();
+    ctx.fillStyle = "#8a5a2e";
+    roundRect(-24 * s, -42 * s, 15 * s, 15 * s, 4 * s); ctx.fill();
+    ctx.fillStyle = "#3ef2b0";
     ctx.beginPath();
-    ctx.moveTo(-r * 0.75, r * 0.3);
-    ctx.quadraticCurveTo(-r * 1.5, r * 0.15, -r * 1.62, -r * 0.4);
-    ctx.quadraticCurveTo(-r * 1.05, -r * 0.12, -r * 0.8, -r * 0.15);
+    ctx.moveTo(14 * s, -41 * s); ctx.lineTo(19 * s, -34 * s); ctx.lineTo(14 * s, -28 * s); ctx.lineTo(9 * s, -34 * s);
     ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#ef4444";
-    ctx.beginPath(); ctx.arc(-r * 1.6, -r * 0.44, 6 * s, 0, 6.29); ctx.fill();
-    // feet
-    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 6 * s; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(-8 * s, r * 0.8); ctx.lineTo(-13 * s, r * 1.18); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(10 * s, r * 0.8); ctx.lineTo(16 * s, r * 1.18); ctx.stroke();
-    // wing (back arm)
-    var flap = reducedMotion ? 0 : Math.sin(time * 5) * 0.12;
-    ctx.save(); ctx.translate(-r * 0.4, -r * 0.3); ctx.rotate(-0.45 - flap);
-    ctx.fillStyle = "#38bdf8";
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.quadraticCurveTo(-r * 1.0, -r * 0.7, -r * 1.18, -r * 0.05);
-    ctx.quadraticCurveTo(-r * 0.72, r * 0.08, -r * 0.68, r * 0.36);
-    ctx.quadraticCurveTo(-r * 0.3, r * 0.2, 0, r * 0.3);
-    ctx.closePath(); ctx.fill();
-    ctx.restore();
-    // body
-    var body = ctx.createRadialGradient(-8 * s, -12 * s, 6, 0, 0, r * 1.25);
-    body.addColorStop(0, "#fff3b0"); body.addColorStop(0.55, "#ffd23e"); body.addColorStop(1, "#f5a623");
-    ctx.fillStyle = body;
-    ctx.beginPath(); ctx.ellipse(0, 0, r * 1.02, r * 0.96, 0, 0, 6.29); ctx.fill();
-    ctx.fillStyle = "#fff7dd";
-    ctx.beginPath(); ctx.ellipse(r * 0.28, r * 0.4, r * 0.52, r * 0.45, -0.2, 0, 6.29); ctx.fill();
-    ctx.fillStyle = "rgba(255,120,120,.55)";
-    ctx.beginPath(); ctx.arc(r * 0.52, r * 0.1, 6 * s, 0, 6.29); ctx.fill();
-    // horns peeking beside the helmet
-    ctx.fillStyle = "#fff7dd";
-    ctx.beginPath(); ctx.moveTo(-r * 0.72, -r * 0.55); ctx.lineTo(-r * 1.02, -r * 0.95); ctx.lineTo(-r * 0.42, -r * 0.78); ctx.closePath(); ctx.fill();
-    // beak
-    ctx.fillStyle = "#fb923c";
-    ctx.beginPath();
-    ctx.moveTo(r * 0.6, -r * 0.06); ctx.lineTo(r * 1.24, r * 0.12); ctx.lineTo(r * 0.58, r * 0.32);
-    ctx.closePath(); ctx.fill();
-    // eye (sleepy when full)
+
+    /* ---- head ---- */
+    var hy = -112 * s;
+    ctx.fillStyle = "#e89a63";                                        // ear
+    ctx.beginPath(); ctx.arc(-27 * s, hy + 4 * s, 7 * s, 0, 6.29); ctx.fill();
+    var skin = ctx.createRadialGradient(-8 * s, hy - 12 * s, 6, 0, hy, 42 * s);
+    skin.addColorStop(0, "#ffc79b"); skin.addColorStop(0.6, "#f5ab72"); skin.addColorStop(1, "#e08a4e");
+    ctx.fillStyle = skin;
+    ctx.beginPath(); ctx.ellipse(0, hy, 30 * s, 29 * s, 0, 0, 6.29); ctx.fill();
+    // sideburns / hair at the back
+    ctx.fillStyle = "#5b3a1e";
+    ctx.beginPath(); ctx.ellipse(-25 * s, hy - 4 * s, 8 * s, 16 * s, 0.25, 0, 6.29); ctx.fill();
+    // nose
+    ctx.fillStyle = "#f0a068";
+    ctx.beginPath(); ctx.ellipse(26 * s, hy + 6 * s, 8 * s, 7 * s, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.35)";
+    ctx.beginPath(); ctx.ellipse(23 * s, hy + 3 * s, 3 * s, 2.4 * s, -0.5, 0, 6.29); ctx.fill();
+    // cheek
+    ctx.fillStyle = "rgba(255,110,90,.45)";
+    ctx.beginPath(); ctx.arc(10 * s, hy + 12 * s, 6 * s, 0, 6.29); ctx.fill();
+    // eye (sleepy when full) + brow
     if (full) {
-      ctx.strokeStyle = "#3a2400"; ctx.lineWidth = 3 * s;
-      ctx.beginPath(); ctx.arc(r * 0.42, -r * 0.3, 7 * s, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      ctx.strokeStyle = "#3a2400"; ctx.lineWidth = 3 * s; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(14 * s, hy - 4 * s, 6.5 * s, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
     } else {
       ctx.fillStyle = "#fff";
-      ctx.beginPath(); ctx.ellipse(r * 0.42, -r * 0.32, 9 * s, 10.5 * s, 0, 0, 6.29); ctx.fill();
-      ctx.fillStyle = "#1f2937";
-      ctx.beginPath(); ctx.arc(r * 0.5, -r * 0.3, 5 * s, 0, 6.29); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(15 * s, hy - 5 * s, 7.5 * s, 9 * s, 0, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "#26303c";
+      ctx.beginPath(); ctx.arc(18 * s, hy - 4 * s, 4.2 * s, 0, 6.29); ctx.fill();
       ctx.fillStyle = "#fff";
-      ctx.beginPath(); ctx.arc(r * 0.54, -r * 0.38, 1.9 * s, 0, 6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(19.5 * s, hy - 6.5 * s, 1.6 * s, 0, 6.29); ctx.fill();
     }
-    // miner helmet + headlamp
-    ctx.fillStyle = "#f97316";
-    ctx.beginPath(); ctx.arc(0, -r * 0.52, r * 0.86, Math.PI, 0); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#ea580c";
-    roundRect(-r * 1.0, -r * 0.62, r * 2.0, r * 0.2, r * 0.1); ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,.35)";
-    ctx.beginPath(); ctx.ellipse(-r * 0.34, -r * 1.05, r * 0.3, r * 0.14, -0.5, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = "#5b3a1e"; ctx.lineWidth = 4.5 * s; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(7 * s, hy - 16 * s); ctx.quadraticCurveTo(15 * s, hy - 19 * s, 23 * s, hy - 15 * s); ctx.stroke();
+    // bushy moustache sweeping out under the nose + short beard on the chin
+    ctx.fillStyle = "#5b3a1e";
+    ctx.beginPath();
+    ctx.moveTo(2 * s, hy + 13 * s);
+    ctx.quadraticCurveTo(16 * s, hy + 8 * s, 30 * s, hy + 13 * s);
+    ctx.quadraticCurveTo(38 * s, hy + 17 * s, 34 * s, hy + 23 * s);
+    ctx.quadraticCurveTo(22 * s, hy + 20 * s, 14 * s, hy + 22 * s);
+    ctx.quadraticCurveTo(4 * s, hy + 24 * s, -2 * s, hy + 19 * s);
+    ctx.quadraticCurveTo(-4 * s, hy + 14 * s, 2 * s, hy + 13 * s);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();                                                  // beard
+    ctx.moveTo(-16 * s, hy + 16 * s);
+    ctx.quadraticCurveTo(-8 * s, hy + 32 * s, 8 * s, hy + 31 * s);
+    ctx.quadraticCurveTo(20 * s, hy + 30 * s, 24 * s, hy + 22 * s);
+    ctx.quadraticCurveTo(10 * s, hy + 25 * s, -2 * s, hy + 24 * s);
+    ctx.quadraticCurveTo(-12 * s, hy + 23 * s, -16 * s, hy + 16 * s);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(255,220,180,.28)"; ctx.lineWidth = 2 * s;  // moustache shine
+    ctx.beginPath(); ctx.moveTo(6 * s, hy + 15 * s); ctx.quadraticCurveTo(18 * s, hy + 12 * s, 29 * s, hy + 16 * s); ctx.stroke();
+
+    /* ---- red miner cap: dome, forward brim, headlamp (no emblem) ---- */
+    var cap = ctx.createLinearGradient(0, hy - 42 * s, 0, hy - 12 * s);
+    cap.addColorStop(0, "#f0524a"); cap.addColorStop(1, "#c62f2a");
+    ctx.fillStyle = cap;
+    ctx.beginPath();
+    ctx.moveTo(-31 * s, hy - 12 * s);
+    ctx.quadraticCurveTo(-30 * s, hy - 40 * s, -2 * s, hy - 42 * s);
+    ctx.quadraticCurveTo(26 * s, hy - 40 * s, 29 * s, hy - 14 * s);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(120,10,10,.45)"; ctx.lineWidth = 2 * s;   // cap seams
+    ctx.beginPath(); ctx.moveTo(-2 * s, hy - 42 * s); ctx.quadraticCurveTo(-14 * s, hy - 28 * s, -16 * s, hy - 13 * s); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-2 * s, hy - 42 * s); ctx.quadraticCurveTo(10 * s, hy - 28 * s, 13 * s, hy - 13 * s); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.30)";
+    ctx.beginPath(); ctx.ellipse(-13 * s, hy - 33 * s, 11 * s, 5 * s, -0.45, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "#a82420";                                        // brim
+    ctx.beginPath(); ctx.ellipse(24 * s, hy - 13 * s, 21 * s, 6 * s, 0.10, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "#c62f2a";
+    ctx.beginPath(); ctx.ellipse(24 * s, hy - 15 * s, 21 * s, 6 * s, 0.10, 0, 6.29); ctx.fill();
+    // headlamp strapped on the cap front
     ctx.fillStyle = "#3a2a1c";
-    ctx.beginPath(); ctx.arc(r * 0.78, -r * 0.88, 8.5 * s, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.arc(27 * s, hy - 27 * s, 8.5 * s, 0, 6.29); ctx.fill();
     ctx.fillStyle = full ? "#c8ab84" : "#ffe9a8";
-    ctx.beginPath(); ctx.arc(r * 0.78, -r * 0.88, 5.5 * s, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.arc(27 * s, hy - 27 * s, 5.5 * s, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.8)";
+    ctx.beginPath(); ctx.arc(25 * s, hy - 29 * s, 1.8 * s, 0, 6.29); ctx.fill();
     ctx.restore();
 
-    // pickaxe, pivoting at the front wing/hand
-    var handX = x + r * 0.72, handY = y + r * 0.18;
-    var angle = swingAngle(swingPhase) * (1 - restBlend) + 0.95 * restBlend;
+    /* ---- front arm to the handle ---- */
+    ctx.strokeStyle = "#f0a41e"; ctx.lineWidth = 14 * s; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x + 20 * s, ground - 82 * s + bob); ctx.lineTo(handX, handY); ctx.stroke();
+
+    /* ---- pickaxe, pivoting at the front hand ---- */
     ctx.save(); ctx.translate(handX, handY); ctx.rotate(angle);
-    var handle = 74 * s;
+    var handle = 88 * s;
     ctx.strokeStyle = "#8a5a2e"; ctx.lineWidth = 7 * s; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(-14 * s, 0); ctx.lineTo(handle, 0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-16 * s, 0); ctx.lineTo(handle, 0); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,230,190,.35)"; ctx.lineWidth = 2 * s;
+    ctx.beginPath(); ctx.moveTo(-12 * s, -2 * s); ctx.lineTo(handle - 6 * s, -2 * s); ctx.stroke();
     // steel head: two curved prongs
     ctx.strokeStyle = "#c3ccd6"; ctx.lineWidth = 8 * s;
     ctx.beginPath();
@@ -949,21 +1024,24 @@
     ctx.fillStyle = "#8d99a8";
     ctx.beginPath(); ctx.arc(handle - 4 * s, -28 * s, 7 * s, 0, 6.29); ctx.fill();
     ctx.restore();
-    // front wing gripping the handle
-    ctx.fillStyle = "#38bdf8";
-    ctx.beginPath(); ctx.ellipse(handX, handY, 13 * s, 9 * s, angle, 0, 6.29); ctx.fill();
+    // gloved hands gripping the handle
+    ctx.fillStyle = "#f5e6cf";
+    ctx.beginPath(); ctx.ellipse(hand2X, hand2Y, 9 * s, 8 * s, angle, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(handX, handY, 10 * s, 8.5 * s, angle, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = "rgba(140,100,60,.5)"; ctx.lineWidth = 1.6 * s;
+    ctx.beginPath(); ctx.arc(handX, handY, 6 * s, 0.4, 2.4); ctx.stroke();
 
     if (full && !reducedMotion) {
       ctx.fillStyle = "rgba(245,234,217," + (0.55 + 0.45 * Math.sin(time * 2)) + ")";
       ctx.font = "900 " + Math.round(20 * s) + "px Vazirmatn, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("💤", x - r * 0.9, y - r * 1.5 + Math.sin(time * 1.8) * 4);
+      ctx.fillText("💤", x - 34 * s, headY - 44 * s + Math.sin(time * 1.8) * 4);
     }
     if (boosted && !full && !reducedMotion) {
       ctx.fillStyle = "rgba(62,242,176,.9)";
       ctx.font = "900 " + Math.round(19 * s) + "px Vazirmatn, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("⚡×" + state.speedMult, x, y - r * 1.85 + Math.sin(time * 4) * 3);
+      ctx.fillText("⚡×" + state.speedMult, x, headY - 58 * s + Math.sin(time * 4) * 3);
     }
   }
 
