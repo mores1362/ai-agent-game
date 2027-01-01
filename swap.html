@@ -58,15 +58,7 @@ html[lang="en"] .en{display:none}
 .top-nav{display:none;align-items:center;gap:2px;margin-inline-start:14px}
 .top-nav a{color:var(--muted);text-decoration:none;font-weight:800;font-size:13px;padding:7px 10px;border-radius:9px;white-space:nowrap}
 .top-nav a:hover{color:var(--text);background:var(--panel3)}
-/* hero (web only; hidden inside Telegram where space is tight) */
-.hero{padding:10px 0 0}
-.hero-web{display:none}
-html.web .hero-web{display:block;padding:26px 0 6px}
-.hero-web h1{margin:0;font-size:clamp(24px,4.2vw,40px);line-height:1.35;font-weight:900;max-width:22ch}
-.hero-web p{margin:10px 0 0;color:var(--muted);font-size:14.5px;line-height:1.9;max-width:68ch}
-.hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.hero-chips span{border:1px solid var(--line2);background:var(--panel);color:var(--text);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800}
-.hero-chips span b{color:var(--green)}
+.status-wrap{padding:10px 0 0}
 .ref-label{display:block;color:var(--muted);font-size:12px;font-weight:800;margin:12px 0 6px}
 .ref-label:first-of-type{margin-top:0}
 .status-line{display:flex;flex-wrap:wrap;gap:6px 13px;align-items:center;margin-top:0;color:var(--faint);font-size:11.5px}
@@ -142,6 +134,10 @@ canvas#chart{width:100%;height:180px;display:block;margin-top:10px;touch-action:
 .price-row .pv{text-align:left;direction:ltr}
 .price-row .pv b{display:block;font-size:14px}
 .price-row .pv small{font-size:11px;font-weight:800}
+@keyframes tickUp{0%{color:var(--green)}100%{color:var(--text)}}
+@keyframes tickDown{0%{color:var(--red)}100%{color:var(--text)}}
+.flash-up{animation:tickUp .8s ease-out}
+.flash-down{animation:tickDown .8s ease-out}
 /* forms */
 .field{display:grid;gap:5px;margin-bottom:9px}
 .field label{font-size:12px;font-weight:800;color:var(--muted)}
@@ -204,7 +200,7 @@ footer{margin:18px 0 8px;color:var(--faint);font-size:11.5px;line-height:1.85;te
   .price-list{grid-template-columns:1fr 1fr;column-gap:28px}
   .toast{bottom:26px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -235,19 +231,10 @@ footer{margin:18px 0 8px;color:var(--faint);font-size:11.5px;line-height:1.85;te
 </header>
 
 <main class="wrap">
-  <div class="hero">
-    <div class="hero-web">
-      <h1 data-i18n="heroTitle">سواپ روی ۷ شبکه، مستقیم از کیف پول خودت</h1>
-      <p data-i18n="heroSub">بدون ثبت‌نام و بدون نیاز به تلگرام — AgentSwap را در هر مرورگری باز کن، کیف پولت را وصل کن و سواپ کن.</p>
-      <div class="hero-chips">
-        <span data-i18n="heroChip1">۷ شبکه</span>
-        <span data-i18n="heroChip2">کارمزد ثابت ۱٪</span>
-        <span data-i18n="heroChip3">بدون نگهداری وجه</span>
-      </div>
-    </div>
+  <div class="status-wrap">
     <div class="status-line">
       <span><span class="dot-live"></span><span id="priceStatus">قیمت آغازین ذخیره‌شده · در حال دریافت قیمت زنده…</span></span>
-      <span data-i18n="priceSource">قیمت‌ها: CoinGecko · سولانا: Jupiter · شبکه‌های EVM: KyberSwap · ترون: SunSwap</span>
+      <span data-i18n="priceSource">قیمت‌ها: استریم زنده Binance (هر ثانیه) · CoinGecko · سولانا: Jupiter · شبکه‌های EVM: KyberSwap · ترون: SunSwap</span>
     </div>
   </div>
 
@@ -615,7 +602,7 @@ var NET_NAMES = {
 };
 var I18N = {
 en:{docTitle:"AgentSwap — Multi-chain Swap",subtitle:"Multi-chain Swap",fee:"Fee",connectWallet:"Connect wallet",langAria:"Language",
-priceLoading:"Stored opening prices · fetching live prices…",priceSource:"Prices: CoinGecko · Solana: Jupiter · EVM: KyberSwap · Tron: SunSwap",networksAria:"Choose network",
+priceLoading:"Stored opening prices · fetching live prices…",priceSource:"Prices: Binance live stream (every second) · CoinGecko · Solana: Jupiter · EVM: KyberSwap · Tron: SunSwap",networksAria:"Choose network",
 swap:"Swap",swapSub:"{net} network — route: {route} · wallet: {wallet}",youPay:"You pay",youReceive:"You receive",
 customLabel:"Any other token by contract address",add:"Add",
 customNote:"Paste the contract address of any token on this network; its name and price are fetched from DexScreener and added to the list.",
@@ -627,7 +614,7 @@ tf1:"24 hours",tf7:"7 days",tf30:"30 days",chartHint:"Move over the chart to see
 chartNote:"The chart uses CoinGecko historical data and changes with the token you pay with.",
 prices:"Prices",pricesLive:"Live prices",pricesStored:"Stored prices",
 pricesSubLoading:"Fetching live prices from CoinGecko… Tap any token to select it in the swap.",
-pricesSubLive:"Updates from CoinGecko every 60 seconds. Tap any token to select it in the swap.",
+pricesSubLive:"Updating every second (live stream). Tap any token to select it in the swap.",
 pricesSubStored:"Live connection failed; showing stored prices from 2027-01-01 20:21 UTC while we keep retrying.",
 priceStatusLive:"Live prices · updated {time}",
 priceStatusStored:"Stored opening prices (2027-01-01 20:21 UTC) · live connection failed, retrying",
@@ -640,9 +627,9 @@ refNoteNoId:"Open this page from inside the AgentSwap bot so your Telegram ID is
 step1:"<b>Share the link</b> — your friend opens AgentSwap on the web (or in the bot) through it and is registered as your invitee.",
 step2:"<b>They swap</b> — on any of the 7 networks, with their own wallet.",
 step3:"<b>You earn</b> — 5% of the 1% fee from their trades (0.05% of every trade) is paid on-chain to the wallet in your link, at no extra cost to them.",
-shareTg:"Share on Telegram",heroTitle:"Swap across 7 networks, straight from your own wallet",heroSub:"No sign-up and no Telegram needed — open AgentSwap in any browser, connect your wallet and swap. You sign every transaction yourself; nothing leaves your wallet until you approve it.",heroChip1:"7 networks",heroChip2:"1% flat fee",heroChip3:"Non-custodial",navNetworks:"Networks",webRefLabel:"Your web referral link",botRefLabel:"Telegram bot link",refNoteWallet:"Your connected wallet(s) are inside the link, so your 5% share of the fee is paid on-chain automatically.",refNoteWeb:"Connect your wallet (or open this page from the Telegram bot) and your personal link is built automatically.",refArrived:"You arrived via a referral link ({ref}) — your inviter earns 5% of the 1% fee, at no extra cost to you.",tDisconnected:"Wallet disconnected.",tOpenWalletApp:"Opening your wallet app — approve the connection there. You can also install the wallet extension in this browser.",networksTitle:"Supported networks",
+shareTg:"Share on Telegram",navNetworks:"Networks",webRefLabel:"Your web referral link",botRefLabel:"Telegram bot link",refNoteWallet:"Your connected wallet(s) are inside the link, so your 5% share of the fee is paid on-chain automatically.",refNoteWeb:"Connect your wallet (or open this page from the Telegram bot) and your personal link is built automatically.",refArrived:"You arrived via a referral link ({ref}) — your inviter earns 5% of the 1% fee, at no extra cost to you.",tDisconnected:"Wallet disconnected.",tOpenWalletApp:"Opening your wallet app — approve the connection there. You can also install the wallet extension in this browser.",networksTitle:"Supported networks",
 networksSub:"7 networks. To switch networks, change the network first, then pick your tokens.",wallet:"Wallet",
-footer:'AgentSwap · flat <span class="num">1%</span> fee on every swap · prices from CoinGecko, Solana via Jupiter, EVM via KyberSwap, Tron via SunSwap<br>Works in any browser on the web and as a Telegram mini-app; you can also download a copy and host it anywhere.',
+footer:'AgentSwap · flat <span class="num">1%</span> fee on every swap · prices from Binance + CoinGecko, Solana via Jupiter, EVM via KyberSwap, Tron via SunSwap<br>Works in any browser on the web and as a Telegram mini-app; you can also download a copy and host it anywhere.',
 download:"Download this page (HTML)",navSwap:"Swap",navPrices:"Prices",navAlerts:"Alerts",navReferral:"Invite",navAria:"Navigation",
 modalTitle:"Confirm swap",modalNote:"On confirm, your swap intent is sent to the AgentSwap bot and signing continues in your own wallet. No funds move without your signature.",
 cancel:"Cancel",confirmSend:"Confirm & send",mNetwork:"Network",mPay:"Pay",mReceive:"Estimated receive",mFee:"Fee (1%)",mMin:"Min. received",mRoute:"Route",mWallet:"Wallet",
@@ -681,7 +668,7 @@ tFeeAtaCreated:"Fee token account created \u2705 Now sign the swap.",tSwapSent:"
 refShare:"Referral share (5% of fee)",mReferral:"Referral share",refSplitNote:"A referrer wallet is set ({addr}): of the 1% fee, 95% goes to the fee wallet and 5% (0.05% of the trade) is paid to the referrer as a separate transfer you sign after the swap (plus network gas).",refInvalidNote:"The referrer wallet supplied for this network is not a valid address here, so no referral share is paid on this swap and the full 1% fee goes to the fee wallet.",modalRefNote:"The fee is split: 95% to the fee wallet inside the swap, and the referrer\u2019s 5% share (0.05% of the trade) as a separate transfer you sign right after the swap.",tRefTransfer:"Swap done \u2705 Now sign the referral share transfer (0.05%).",tRefSent:"Referral share paid \u2705",tRefNotSent:"Swap done, but the referral share transfer was not sent.",
 refBannerAlt:"AgentSwap referral banner",shareText:"Swap on 7 networks with AgentSwap 🔄\nSolana, Ethereum, Base, Arbitrum, Polygon, BNB and Tron — only 1% fee, safe and straight from your own wallet.\nJoin through my link 👇"},
 fa:{docTitle:"AgentSwap — سواپ چندشبکه‌ای",subtitle:"سواپ چندشبکه‌ای",fee:"کارمزد",connectWallet:"اتصال کیف پول",langAria:"زبان",
-priceLoading:"قیمت آغازین ذخیره‌شده · در حال دریافت قیمت زنده…",priceSource:"قیمت‌ها: CoinGecko · سولانا: Jupiter · شبکه‌های EVM: KyberSwap · ترون: SunSwap",networksAria:"انتخاب شبکه",
+priceLoading:"قیمت آغازین ذخیره‌شده · در حال دریافت قیمت زنده…",priceSource:"قیمت‌ها: استریم زنده Binance (هر ثانیه) · CoinGecko · سولانا: Jupiter · شبکه‌های EVM: KyberSwap · ترون: SunSwap",networksAria:"انتخاب شبکه",
 swap:"سواپ",swapSub:"شبکه‌ی {net} — مسیر: {route} · کیف پول: {wallet}",youPay:"پرداخت می‌کنی",youReceive:"دریافت می‌کنی",
 customLabel:"توکن دیگر با آدرس قرارداد",add:"افزودن",
 customNote:"آدرس قرارداد هر توکنی روی همین شبکه را بچسبان؛ نام و قیمتش از DexScreener گرفته و به فهرست اضافه می‌شود.",
@@ -693,7 +680,7 @@ tf1:"۲۴ ساعت",tf7:"۷ روز",tf30:"۳۰ روز",chartHint:"برای دی�
 chartNote:"نمودار از داده‌ی تاریخی CoinGecko رسم می‌شود و با تغییر توکن مبدأ عوض می‌شود.",
 prices:"قیمت‌ها",pricesLive:"قیمت‌های زنده",pricesStored:"قیمت‌های ذخیره‌شده",
 pricesSubLoading:"در حال دریافت قیمت زنده از CoinGecko… روی هر توکن بزن تا در سواپ انتخاب شود.",
-pricesSubLive:"هر ۶۰ ثانیه از CoinGecko به‌روز می‌شود. روی هر توکن بزن تا در سواپ انتخاب شود.",
+pricesSubLive:"هر ثانیه به‌روز می‌شود (استریم زنده). روی هر توکن بزن تا در سواپ انتخاب شود.",
 pricesSubStored:"اتصال زنده برقرار نشد؛ قیمت‌های ذخیره‌شده‌ی 2027-01-01 20:21 UTC نمایش داده می‌شود و تلاش برای اتصال ادامه دارد.",
 priceStatusLive:"قیمت زنده · آخرین به‌روزرسانی {time}",
 priceStatusStored:"قیمت آغازین ذخیره‌شده (2027-01-01 20:21 UTC) · اتصال زنده برقرار نشد، دوباره تلاش می‌شود",
@@ -706,9 +693,9 @@ refNoteNoId:"این صفحه را از داخل ربات AgentSwap باز کن �
 step1:"<b>لینک را به اشتراک بگذار</b> — دوستت با همین لینک در وب (یا در ربات) وارد AgentSwap می‌شود و به‌عنوان دعوت‌شده‌ی تو ثبت می‌شود.",
 step2:"<b>او سواپ می‌کند</b> — روی هرکدام از ۷ شبکه، با کیف پول خودش.",
 step3:"<b>تو سهم می‌گیری</b> — ۵٪ از کارمزد ۱٪ معامله‌های او (۰٫۰۵٪ هر معامله) روی زنجیره به کیف پول داخل لینکت پرداخت می‌شود؛ بدون اینکه از جیب کسی اضافه کم شود.",
-shareTg:"اشتراک‌گذاری در تلگرام",heroTitle:"سواپ روی ۷ شبکه، مستقیم از کیف پول خودت",heroSub:"بدون ثبت‌نام و بدون نیاز به تلگرام — AgentSwap را در هر مرورگری باز کن، کیف پولت را وصل کن و سواپ کن. هر تراکنش را خودت امضا می‌کنی و تا تأیید نکنی هیچ وجهی از کیف پولت خارج نمی‌شود.",heroChip1:"۷ شبکه",heroChip2:"کارمزد ثابت ۱٪",heroChip3:"بدون نگهداری وجه",navNetworks:"شبکه‌ها",webRefLabel:"لینک دعوت تحت وب تو",botRefLabel:"لینک ربات تلگرام",refNoteWallet:"کیف پول(های) وصل‌شده‌ات داخل لینک قرار گرفت تا سهم ۵٪ تو از کارمزد، خودکار روی زنجیره پرداخت شود.",refNoteWeb:"کیف پولت را وصل کن (یا این صفحه را از داخل ربات تلگرام باز کن) تا لینک اختصاصی‌ات خودکار ساخته شود.",refArrived:"با لینک دعوت وارد شدی ({ref}) — دعوت‌کننده‌ات ۵٪ از کارمزد ۱٪ را می‌گیرد، بدون هیچ هزینه‌ی اضافه‌ای برای تو.",tDisconnected:"کیف پول قطع شد.",tOpenWalletApp:"در حال باز کردن اپ کیف پول… اتصال را همان‌جا تأیید کن. افزونه‌ی کیف پول را هم می‌توانی در این مرورگر نصب کنی.",networksTitle:"شبکه‌های پشتیبانی‌شده",
+shareTg:"اشتراک‌گذاری در تلگرام",navNetworks:"شبکه‌ها",webRefLabel:"لینک دعوت تحت وب تو",botRefLabel:"لینک ربات تلگرام",refNoteWallet:"کیف پول(های) وصل‌شده‌ات داخل لینک قرار گرفت تا سهم ۵٪ تو از کارمزد، خودکار روی زنجیره پرداخت شود.",refNoteWeb:"کیف پولت را وصل کن (یا این صفحه را از داخل ربات تلگرام باز کن) تا لینک اختصاصی‌ات خودکار ساخته شود.",refArrived:"با لینک دعوت وارد شدی ({ref}) — دعوت‌کننده‌ات ۵٪ از کارمزد ۱٪ را می‌گیرد، بدون هیچ هزینه‌ی اضافه‌ای برای تو.",tDisconnected:"کیف پول قطع شد.",tOpenWalletApp:"در حال باز کردن اپ کیف پول… اتصال را همان‌جا تأیید کن. افزونه‌ی کیف پول را هم می‌توانی در این مرورگر نصب کنی.",networksTitle:"شبکه‌های پشتیبانی‌شده",
 networksSub:"۷ شبکه. برای جابه‌جایی بین شبکه‌ها اول شبکه را عوض کن، بعد توکن‌ها را انتخاب کن.",wallet:"کیف پول",
-footer:'AgentSwap · کارمزد ثابت <span class="num">1%</span> روی هر سواپ · قیمت‌ها از CoinGecko، سولانا از Jupiter، شبکه‌های EVM از KyberSwap و ترون از SunSwap<br>در وب با هر مرورگری و همچنین به‌صورت مینی‌اپ تلگرام کار می‌کند؛ نسخه‌اش را هم می‌توانی دانلود و هرجا میزبانی کنی.',
+footer:'AgentSwap · کارمزد ثابت <span class="num">1%</span> روی هر سواپ · قیمت‌ها از Binance + CoinGecko، سولانا از Jupiter، شبکه‌های EVM از KyberSwap و ترون از SunSwap<br>در وب با هر مرورگری و همچنین به‌صورت مینی‌اپ تلگرام کار می‌کند؛ نسخه‌اش را هم می‌توانی دانلود و هرجا میزبانی کنی.',
 download:"دانلود همین صفحه (HTML)",navSwap:"سواپ",navPrices:"قیمت‌ها",navAlerts:"هشدار",navReferral:"دعوت",navAria:"ناوبری",
 modalTitle:"تأیید سواپ",modalNote:"با تأیید، قصد سواپ به ربات AgentSwap فرستاده می‌شود و ادامه‌ی امضا در کیف پول خودت انجام می‌شود. هیچ وجهی بدون امضای تو جابه‌جا نمی‌شود.",
 cancel:"انصراف",confirmSend:"تأیید و ارسال",mNetwork:"شبکه",mPay:"پرداخت",mReceive:"دریافت تخمینی",mFee:"کارمزد (1%)",mMin:"حداقل دریافتی",mRoute:"مسیر",mWallet:"کیف پول",
@@ -747,7 +734,7 @@ tFeeAtaCreated:"حساب توکن کارمزد ساخته شد \u2705 حالا �
 refShare:"سهم دعوت‌کننده (۵٪ کارمزد)",mReferral:"سهم دعوت‌کننده",refSplitNote:"کیف پول دعوت‌کننده تنظیم شده ({addr}): از کارمزد ۱٪، ۹۵٪ به کیف پول کارمزد می‌رود و ۵٪ (۰٫۰۵٪ معامله) به‌صورت انتقال جداگانه‌ای که بعد از سواپ امضا می‌کنی به دعوت‌کننده پرداخت می‌شود (به‌علاوه‌ی هزینه‌ی شبکه).",refInvalidNote:"کیف پول دعوت‌کننده برای این شبکه آدرس معتبری نیست؛ پس در این سواپ سهم رفرال پرداخت نمی‌شود و کل کارمزد ۱٪ به کیف پول کارمزد می‌رود.",modalRefNote:"کارمزد تقسیم می‌شود: ۹۵٪ داخل خود سواپ به کیف پول کارمزد، و سهم ۵٪ دعوت‌کننده (۰٫۰۵٪ معامله) به‌صورت انتقال جداگانه‌ای که بلافاصله بعد از سواپ امضا می‌کنی.",tRefTransfer:"سواپ انجام شد \u2705 حالا انتقال سهم دعوت‌کننده (۰٫۰۵٪) را امضا کن.",tRefSent:"سهم دعوت‌کننده پرداخت شد \u2705",tRefNotSent:"سواپ انجام شد، اما انتقال سهم دعوت‌کننده ارسال نشد.",
 refBannerAlt:"بنر دعوت دوستان AgentSwap",shareText:"با AgentSwap روی ۷ شبکه سواپ کن 🔄\nسولانا، اتریوم، Base، آربیتروم، پالیگان، BNB و ترون — فقط ۱٪ کارمزد، امن و مستقیم از کیف پول خودت.\nاز لینک من وارد شو 👇"},
 ar:{docTitle:"AgentSwap — مبادلة متعددة الشبكات",subtitle:"مبادلة متعددة الشبكات",fee:"الرسوم",connectWallet:"ربط المحفظة",langAria:"اللغة",
-priceLoading:"أسعار الافتتاح المحفوظة · جارٍ جلب الأسعار الحية…",priceSource:"الأسعار: CoinGecko · سولانا: Jupiter · شبكات EVM: KyberSwap · ترون: SunSwap",networksAria:"اختيار الشبكة",
+priceLoading:"أسعار الافتتاح المحفوظة · جارٍ جلب الأسعار الحية…",priceSource:"الأسعار: بث Binance المباشر (كل ثانية) · CoinGecko · سولانا: Jupiter · شبكات EVM: KyberSwap · ترون: SunSwap",networksAria:"اختيار الشبكة",
 swap:"مبادلة",swapSub:"شبكة {net} — المسار: {route} · المحفظة: {wallet}",youPay:"تدفع",youReceive:"تستلم",
 customLabel:"أي رمز آخر عبر عنوان العقد",add:"إضافة",
 customNote:"الصق عنوان عقد أي رمز على هذه الشبكة؛ سيتم جلب اسمه وسعره من DexScreener وإضافته إلى القائمة.",
@@ -759,7 +746,7 @@ tf1:"24 ساعة",tf7:"7 أيام",tf30:"30 يومًا",chartHint:"حرّك فو
 chartNote:"يُرسَم الرسم البياني من بيانات CoinGecko التاريخية ويتغير مع رمز الدفع.",
 prices:"الأسعار",pricesLive:"الأسعار الحية",pricesStored:"الأسعار المحفوظة",
 pricesSubLoading:"جارٍ جلب الأسعار الحية من CoinGecko… اضغط أي رمز لاختياره في المبادلة.",
-pricesSubLive:"يُحدَّث من CoinGecko كل 60 ثانية. اضغط أي رمز لاختياره في المبادلة.",
+pricesSubLive:"يُحدَّث كل ثانية (بث مباشر). اضغط أي رمز لاختياره في المبادلة.",
 pricesSubStored:"فشل الاتصال الحي؛ تُعرَض الأسعار المحفوظة من 2027-01-01 20:21 UTC مع استمرار المحاولة.",
 priceStatusLive:"أسعار حية · آخر تحديث {time}",
 priceStatusStored:"أسعار الافتتاح المحفوظة (2027-01-01 20:21 UTC) · فشل الاتصال الحي، جارٍ إعادة المحاولة",
@@ -772,9 +759,9 @@ refNoteNoId:"افتح هذه الصفحة من داخل بوت AgentSwap ليُ�
 step1:"<b>شارك الرابط</b> — يفتح صديقك AgentSwap على الويب (أو في البوت) عبره ويُسجَّل كمدعوّ منك.",
 step2:"<b>يقوم بالمبادلة</b> — على أي من الشبكات السبع، بمحفظته الخاصة.",
 step3:"<b>تحصل على حصتك</b> — يُدفع على السلسلة إلى المحفظة داخل رابطك 5% من رسم 1% على صفقاته (0.05% من كل صفقة)، دون أي تكلفة إضافية عليه.",
-shareTg:"المشاركة في تيليجرام",heroTitle:"بادل عبر 7 شبكات، مباشرة من محفظتك",heroSub:"بدون تسجيل وبدون حاجة إلى تيليجرام — افتح AgentSwap في أي متصفح، اربط محفظتك وبادل. أنت توقّع كل معاملة بنفسك، ولا يغادر أي مبلغ محفظتك قبل موافقتك.",heroChip1:"7 شبكات",heroChip2:"رسم ثابت 1%",heroChip3:"بدون حفظ أموال",navNetworks:"الشبكات",webRefLabel:"رابط الدعوة الخاص بك على الويب",botRefLabel:"رابط بوت تيليجرام",refNoteWallet:"محفظتك المتصلة داخل الرابط، فيُدفع نصيبك 5% من الرسم على السلسلة تلقائيًا.",refNoteWeb:"اربط محفظتك (أو افتح هذه الصفحة من بوت تيليجرام) وسيُبنى رابطك الخاص تلقائيًا.",refArrived:"وصلت عبر رابط دعوة ({ref}) — يحصل من دعاك على 5% من رسم 1%، دون أي تكلفة إضافية عليك.",tDisconnected:"تم فصل المحفظة.",tOpenWalletApp:"جارٍ فتح تطبيق محفظتك — وافق على الاتصال هناك. يمكنك أيضًا تثبيت إضافة المحفظة في هذا المتصفح.",networksTitle:"الشبكات المدعومة",
+shareTg:"المشاركة في تيليجرام",navNetworks:"الشبكات",webRefLabel:"رابط الدعوة الخاص بك على الويب",botRefLabel:"رابط بوت تيليجرام",refNoteWallet:"محفظتك المتصلة داخل الرابط، فيُدفع نصيبك 5% من الرسم على السلسلة تلقائيًا.",refNoteWeb:"اربط محفظتك (أو افتح هذه الصفحة من بوت تيليجرام) وسيُبنى رابطك الخاص تلقائيًا.",refArrived:"وصلت عبر رابط دعوة ({ref}) — يحصل من دعاك على 5% من رسم 1%، دون أي تكلفة إضافية عليك.",tDisconnected:"تم فصل المحفظة.",tOpenWalletApp:"جارٍ فتح تطبيق محفظتك — وافق على الاتصال هناك. يمكنك أيضًا تثبيت إضافة المحفظة في هذا المتصفح.",networksTitle:"الشبكات المدعومة",
 networksSub:"7 شبكات. للتبديل بين الشبكات غيّر الشبكة أولًا ثم اختر الرموز.",wallet:"المحفظة",
-footer:'AgentSwap · رسم ثابت <span class="num">1%</span> على كل مبادلة · الأسعار من CoinGecko، سولانا عبر Jupiter، شبكات EVM عبر KyberSwap، ترون عبر SunSwap<br>يعمل في أي متصفح على الويب وكتطبيق مصغر في تيليجرام؛ يمكنك أيضًا تنزيل نسخة واستضافتها في أي مكان.',
+footer:'AgentSwap · رسم ثابت <span class="num">1%</span> على كل مبادلة · الأسعار من Binance + CoinGecko، سولانا عبر Jupiter، شبكات EVM عبر KyberSwap، ترون عبر SunSwap<br>يعمل في أي متصفح على الويب وكتطبيق مصغر في تيليجرام؛ يمكنك أيضًا تنزيل نسخة واستضافتها في أي مكان.',
 download:"تنزيل هذه الصفحة (HTML)",navSwap:"مبادلة",navPrices:"الأسعار",navAlerts:"تنبيه",navReferral:"دعوة",navAria:"التنقل",
 modalTitle:"تأكيد المبادلة",modalNote:"عند التأكيد تُرسَل نية المبادلة إلى بوت AgentSwap ويستمر التوقيع في محفظتك. لا تتحرك أي أموال دون توقيعك.",
 cancel:"إلغاء",confirmSend:"تأكيد وإرسال",mNetwork:"الشبكة",mPay:"الدفع",mReceive:"الاستلام التقديري",mFee:"الرسوم (1%)",mMin:"الحد الأدنى للاستلام",mRoute:"المسار",mWallet:"المحفظة",
@@ -813,7 +800,7 @@ tFeeAtaCreated:"تم إنشاء حساب رمز الرسوم \u2705 وقّع ا�
 refShare:"حصة الداعي (5% من الرسوم)",mReferral:"حصة الداعي",refSplitNote:"تم تعيين محفظة الداعي ({addr}): من رسم 1% يذهب 95% إلى محفظة الرسوم ويُدفع 5% (0.05% من الصفقة) إلى الداعي كتحويل منفصل توقّعه بعد المبادلة (إضافة إلى رسوم الشبكة).",refInvalidNote:"محفظة الداعي المُرسلة لهذه الشبكة ليست عنوانًا صالحًا هنا، لذا لا تُدفع حصة إحالة في هذه المبادلة ويذهب رسم 1% كاملًا إلى محفظة الرسوم.",modalRefNote:"يُقسَّم الرسم: 95% إلى محفظة الرسوم داخل المبادلة، وحصة الداعي 5% (0.05% من الصفقة) كتحويل منفصل توقّعه مباشرة بعد المبادلة.",tRefTransfer:"تمت المبادلة \u2705 وقّع الآن تحويل حصة الداعي (0.05%).",tRefSent:"تم دفع حصة الداعي \u2705",tRefNotSent:"تمت المبادلة، لكن لم يُرسَل تحويل حصة الداعي.",
 refBannerAlt:"بانر دعوة الأصدقاء في AgentSwap",shareText:"بادِل على 7 شبكات مع AgentSwap 🔄\nسولانا وإيثيريوم وBase وأربيتروم وبوليجون وBNB وترون — رسم 1% فقط، بأمان ومباشرة من محفظتك.\nادخل من رابطي 👇"},
 hi:{docTitle:"AgentSwap — मल्टी-चेन स्वैप",subtitle:"मल्टी-चेन स्वैप",fee:"शुल्क",connectWallet:"वॉलेट जोड़ें",langAria:"भाषा",
-priceLoading:"सहेजी गई शुरुआती कीमतें · लाइव कीमतें लाई जा रही हैं…",priceSource:"कीमतें: CoinGecko · सोलाना: Jupiter · EVM: KyberSwap · ट्रॉन: SunSwap",networksAria:"नेटवर्क चुनें",
+priceLoading:"सहेजी गई शुरुआती कीमतें · लाइव कीमतें लाई जा रही हैं…",priceSource:"कीमतें: Binance लाइव स्ट्रीम (हर सेकंड) · CoinGecko · सोलाना: Jupiter · EVM: KyberSwap · ट्रॉन: SunSwap",networksAria:"नेटवर्क चुनें",
 swap:"स्वैप",swapSub:"{net} नेटवर्क — रूट: {route} · वॉलेट: {wallet}",youPay:"आप देते हैं",youReceive:"आपको मिलता है",
 customLabel:"कॉन्ट्रैक्ट पते से कोई अन्य टोकन",add:"जोड़ें",
 customNote:"इस नेटवर्क के किसी भी टोकन का कॉन्ट्रैक्ट पता चिपकाएँ; उसका नाम और कीमत DexScreener से लेकर सूची में जोड़ दी जाएगी।",
@@ -825,7 +812,7 @@ tf1:"24 घंटे",tf7:"7 दिन",tf30:"30 दिन",chartHint:"हर �
 chartNote:"चार्ट CoinGecko के ऐतिहासिक डेटा से बनता है और भुगतान टोकन बदलने पर बदल जाता है।",
 prices:"कीमतें",pricesLive:"लाइव कीमतें",pricesStored:"सहेजी गई कीमतें",
 pricesSubLoading:"CoinGecko से लाइव कीमतें लाई जा रही हैं… स्वैप में चुनने के लिए किसी टोकन पर टैप करें।",
-pricesSubLive:"हर 60 सेकंड में CoinGecko से अपडेट होता है। स्वैप में चुनने के लिए किसी टोकन पर टैप करें।",
+pricesSubLive:"हर सेकंड अपडेट होता है (लाइव स्ट्रीम)। स्वैप में चुनने के लिए किसी टोकन पर टैप करें।",
 pricesSubStored:"लाइव कनेक्शन विफल; 2027-01-01 20:21 UTC की सहेजी कीमतें दिखाई जा रही हैं, प्रयास जारी है।",
 priceStatusLive:"लाइव कीमतें · अपडेट {time}",
 priceStatusStored:"सहेजी गई शुरुआती कीमतें (2027-01-01 20:21 UTC) · लाइव कनेक्शन विफल, पुनः प्रयास जारी",
@@ -838,9 +825,9 @@ refNoteNoId:"यह पेज AgentSwap बॉट के अंदर से ख
 step1:"<b>लिंक साझा करें</b> — आपका दोस्त उसी से वेब पर (या बॉट में) AgentSwap खोलता है और आपके आमंत्रित के रूप में दर्ज होता है।",
 step2:"<b>वे स्वैप करते हैं</b> — 7 नेटवर्कों में से किसी पर भी, अपने वॉलेट से।",
 step3:"<b>आप कमाते हैं</b> — उनके ट्रेड के 1% शुल्क का 5% (हर ट्रेड का 0.05%) ऑन-चेन आपके लिंक के वॉलेट में भुगतान होता है, उन पर कोई अतिरिक्त लागत नहीं।",
-shareTg:"Telegram पर साझा करें",heroTitle:"7 नेटवर्क पर स्वैप, सीधे अपने वॉलेट से",heroSub:"बिना साइन-अप और बिना Telegram — AgentSwap किसी भी ब्राउज़र में खोलें, वॉलेट जोड़ें और स्वैप करें। हर लेनदेन आप खुद साइन करते हैं; आपकी मंज़ूरी के बिना वॉलेट से कुछ नहीं निकलता।",heroChip1:"7 नेटवर्क",heroChip2:"1% स्थिर शुल्क",heroChip3:"नॉन-कस्टोडियल",navNetworks:"नेटवर्क",webRefLabel:"आपका वेब रेफरल लिंक",botRefLabel:"Telegram बॉट लिंक",refNoteWallet:"आपका जुड़ा वॉलेट लिंक के अंदर है, इसलिए शुल्क में आपका 5% हिस्सा ऑन-चेन अपने आप भुगतान होगा।",refNoteWeb:"अपना वॉलेट जोड़ें (या यह पेज Telegram बॉट से खोलें) और आपका निजी लिंक अपने आप बन जाएगा।",refArrived:"आप रेफरल लिंक ({ref}) से आए हैं — आपको बुलाने वाले को 1% शुल्क का 5% मिलेगा, आप पर कोई अतिरिक्त लागत नहीं।",tDisconnected:"वॉलेट डिस्कनेक्ट हो गया।",tOpenWalletApp:"आपका वॉलेट ऐप खुल रहा है — वहाँ कनेक्शन मंज़ूर करें। इस ब्राउज़र में वॉलेट एक्सटेंशन भी लगा सकते हैं।",networksTitle:"समर्थित नेटवर्क",
+shareTg:"Telegram पर साझा करें",navNetworks:"नेटवर्क",webRefLabel:"आपका वेब रेफरल लिंक",botRefLabel:"Telegram बॉट लिंक",refNoteWallet:"आपका जुड़ा वॉलेट लिंक के अंदर है, इसलिए शुल्क में आपका 5% हिस्सा ऑन-चेन अपने आप भुगतान होगा।",refNoteWeb:"अपना वॉलेट जोड़ें (या यह पेज Telegram बॉट से खोलें) और आपका निजी लिंक अपने आप बन जाएगा।",refArrived:"आप रेफरल लिंक ({ref}) से आए हैं — आपको बुलाने वाले को 1% शुल्क का 5% मिलेगा, आप पर कोई अतिरिक्त लागत नहीं।",tDisconnected:"वॉलेट डिस्कनेक्ट हो गया।",tOpenWalletApp:"आपका वॉलेट ऐप खुल रहा है — वहाँ कनेक्शन मंज़ूर करें। इस ब्राउज़र में वॉलेट एक्सटेंशन भी लगा सकते हैं।",networksTitle:"समर्थित नेटवर्क",
 networksSub:"7 नेटवर्क। नेटवर्क बदलने के लिए पहले नेटवर्क बदलें, फिर टोकन चुनें।",wallet:"वॉलेट",
-footer:'AgentSwap · हर स्वैप पर स्थिर <span class="num">1%</span> शुल्क · कीमतें CoinGecko से, सोलाना Jupiter से, EVM KyberSwap से, ट्रॉन SunSwap से<br>वेब पर किसी भी ब्राउज़र में और Telegram मिनी-ऐप के रूप में चलता है; आप प्रति डाउनलोड करके कहीं भी होस्ट कर सकते हैं।',
+footer:'AgentSwap · हर स्वैप पर स्थिर <span class="num">1%</span> शुल्क · कीमतें Binance + CoinGecko से, सोलाना Jupiter से, EVM KyberSwap से, ट्रॉन SunSwap से<br>वेब पर किसी भी ब्राउज़र में और Telegram मिनी-ऐप के रूप में चलता है; आप प्रति डाउनलोड करके कहीं भी होस्ट कर सकते हैं।',
 download:"यह पेज डाउनलोड करें (HTML)",navSwap:"स्वैप",navPrices:"कीमतें",navAlerts:"अलर्ट",navReferral:"आमंत्रण",navAria:"नेविगेशन",
 modalTitle:"स्वैप की पुष्टि करें",modalNote:"पुष्टि करने पर आपका स्वैप इरादा AgentSwap बॉट को भेजा जाता है और साइनिंग आपके अपने वॉलेट में जारी रहती है। आपके हस्ताक्षर के बिना कोई धन नहीं चलता।",
 cancel:"रद्द करें",confirmSend:"पुष्ट करें और भेजें",mNetwork:"नेटवर्क",mPay:"भुगतान",mReceive:"अनुमानित प्राप्ति",mFee:"शुल्क (1%)",mMin:"न्यूनतम प्राप्ति",mRoute:"रूट",mWallet:"वॉलेट",
@@ -879,7 +866,7 @@ tFeeAtaCreated:"शुल्क टोकन खाता बन गया \u270
 refShare:"रेफ़रर हिस्सेदारी (शुल्क का 5%)",mReferral:"रेफ़रर हिस्सेदारी",refSplitNote:"रेफ़रर वॉलेट सेट है ({addr}): 1% शुल्क का 95% शुल्क वॉलेट में जाता है और 5% (ट्रेड का 0.05%) स्वैप के बाद आपके हस्ताक्षर से अलग ट्रांसफ़र द्वारा रेफ़रर को भुगतान होता है (नेटवर्क गैस अतिरिक्त)।",refInvalidNote:"इस नेटवर्क के लिए दिया गया रेफ़रर वॉलेट यहाँ वैध पता नहीं है, इसलिए इस स्वैप पर रेफ़रल हिस्सेदारी नहीं दी जाएगी और पूरा 1% शुल्क शुल्क वॉलेट में जाएगा।",modalRefNote:"शुल्क बँटता है: 95% स्वैप के अंदर शुल्क वॉलेट को, और रेफ़रर की 5% हिस्सेदारी (ट्रेड का 0.05%) स्वैप के तुरंत बाद आपके हस्ताक्षर से अलग ट्रांसफ़र द्वारा।",tRefTransfer:"स्वैप हो गया \u2705 अब रेफ़रर हिस्सेदारी ट्रांसफ़र (0.05%) पर हस्ताक्षर करें।",tRefSent:"रेफ़रर हिस्सेदारी भुगतान हो गई \u2705",tRefNotSent:"स्वैप हो गया, लेकिन रेफ़रर हिस्सेदारी ट्रांसफ़र नहीं भेजा गया।",
 refBannerAlt:"AgentSwap रेफरल बैनर",shareText:"AgentSwap से 7 नेटवर्कों पर स्वैप करें 🔄\nसोलाना, एथेरियम, Base, आर्बिट्रम, पॉलीगॉन, BNB और ट्रॉन — सिर्फ़ 1% शुल्क, सुरक्षित और सीधे आपके अपने वॉलेट से।\nमेरे लिंक से जुड़ें 👇"},
 zh:{docTitle:"AgentSwap — 多链兑换",subtitle:"多链兑换",fee:"手续费",connectWallet:"连接钱包",langAria:"语言",
-priceLoading:"已保存的开盘价格 · 正在获取实时价格…",priceSource:"价格：CoinGecko · Solana：Jupiter · EVM：KyberSwap · Tron：SunSwap",networksAria:"选择网络",
+priceLoading:"已保存的开盘价格 · 正在获取实时价格…",priceSource:"价格：Binance 实时流（每秒）· CoinGecko · Solana：Jupiter · EVM：KyberSwap · Tron：SunSwap",networksAria:"选择网络",
 swap:"兑换",swapSub:"{net} 网络 — 路径：{route} · 钱包：{wallet}",youPay:"你支付",youReceive:"你收到",
 customLabel:"通过合约地址添加任意代币",add:"添加",
 customNote:"粘贴本网络上任意代币的合约地址；其名称和价格将从 DexScreener 获取并加入列表。",
@@ -891,7 +878,7 @@ tf1:"24 小时",tf7:"7 天",tf30:"30 天",chartHint:"在图表上移动以查看
 chartNote:"图表使用 CoinGecko 历史数据绘制，并随支付代币的变化而变化。",
 prices:"价格",pricesLive:"实时价格",pricesStored:"已保存价格",
 pricesSubLoading:"正在从 CoinGecko 获取实时价格…点击任意代币即可在兑换中选中。",
-pricesSubLive:"每 60 秒从 CoinGecko 更新。点击任意代币即可在兑换中选中。",
+pricesSubLive:"每秒更新（实时行情流）。点击任意代币即可在兑换中选中。",
 pricesSubStored:"实时连接失败；正在显示 2027-01-01 20:21 UTC 保存的价格，并持续重试。",
 priceStatusLive:"实时价格 · 更新于 {time}",
 priceStatusStored:"已保存的开盘价格（2027-01-01 20:21 UTC）· 实时连接失败，正在重试",
@@ -904,9 +891,9 @@ refNoteNoId:"请从 AgentSwap 机器人内打开此页面，以便自动将你�
 step1:"<b>分享链接</b>——你的朋友通过该链接在网页（或机器人）打开 AgentSwap，并登记为你的被邀请者。",
 step2:"<b>他们兑换</b> — 在 7 条网络中的任意一条上，用自己的钱包。",
 step3:"<b>你获得分成</b> — 其交易 1% 手续费的 5%（每笔交易的 0.05%）通过链上支付到你链接中的钱包，对方不承担额外费用。",
-shareTg:"分享到 Telegram",heroTitle:"在 7 条网络上兑换，直接使用你自己的钱包",heroSub:"无需注册，也无需 Telegram——在任何浏览器打开 AgentSwap，连接钱包即可兑换。每笔交易都由你亲自签名，未经你批准，资金不会离开你的钱包。",heroChip1:"7 条网络",heroChip2:"固定 1% 手续费",heroChip3:"非托管",navNetworks:"网络",webRefLabel:"你的网页邀请链接",botRefLabel:"Telegram 机器人链接",refNoteWallet:"你已连接的钱包已写入链接，你的 5% 手续费分成将自动通过链上支付。",refNoteWeb:"连接你的钱包（或从 Telegram 机器人打开本页），你的专属链接会自动生成。",refArrived:"你通过邀请链接（{ref}）进入——邀请人将获得 1% 手续费的 5%，你无需支付额外费用。",tDisconnected:"钱包已断开。",tOpenWalletApp:"正在打开你的钱包应用——请在那里批准连接。你也可以在此浏览器安装钱包扩展。",networksTitle:"支持的网络",
+shareTg:"分享到 Telegram",navNetworks:"网络",webRefLabel:"你的网页邀请链接",botRefLabel:"Telegram 机器人链接",refNoteWallet:"你已连接的钱包已写入链接，你的 5% 手续费分成将自动通过链上支付。",refNoteWeb:"连接你的钱包（或从 Telegram 机器人打开本页），你的专属链接会自动生成。",refArrived:"你通过邀请链接（{ref}）进入——邀请人将获得 1% 手续费的 5%，你无需支付额外费用。",tDisconnected:"钱包已断开。",tOpenWalletApp:"正在打开你的钱包应用——请在那里批准连接。你也可以在此浏览器安装钱包扩展。",networksTitle:"支持的网络",
 networksSub:"7 条网络。切换网络时请先更换网络，再选择代币。",wallet:"钱包",
-footer:'AgentSwap · 每笔兑换固定 <span class="num">1%</span> 手续费 · 价格来自 CoinGecko，Solana 经 Jupiter，EVM 经 KyberSwap，Tron 经 SunSwap<br>可在任何浏览器网页使用，也可作为 Telegram 小程序；你也可以下载副本并托管在任何地方。',
+footer:'AgentSwap · 每笔兑换固定 <span class="num">1%</span> 手续费 · 价格来自 Binance + CoinGecko，Solana 经 Jupiter，EVM 经 KyberSwap，Tron 经 SunSwap<br>可在任何浏览器网页使用，也可作为 Telegram 小程序；你也可以下载副本并托管在任何地方。',
 download:"下载本页（HTML）",navSwap:"兑换",navPrices:"价格",navAlerts:"提醒",navReferral:"邀请",navAria:"导航",
 modalTitle:"确认兑换",modalNote:"确认后，你的兑换意向将发送给 AgentSwap 机器人，签名在你自己的钱包中继续。没有你的签名，任何资金都不会移动。",
 cancel:"取消",confirmSend:"确认并发送",mNetwork:"网络",mPay:"支付",mReceive:"预计收到",mFee:"手续费（1%）",mMin:"最少收到",mRoute:"路径",mWallet:"钱包",
@@ -945,7 +932,7 @@ tFeeAtaCreated:"手续费代币账户已创建 \u2705 现在签署兑换。",tSw
 refShare:"推荐人分成（手续费的 5%）",mReferral:"推荐人分成",refSplitNote:"已设置推荐人钱包（{addr}）：1% 手续费的 95% 进入手续费钱包，5%（交易的 0.05%）在兑换后由你签署一笔单独转账支付给推荐人（另加网络 gas）。",refInvalidNote:"为本网络提供的推荐人钱包在此不是有效地址，因此本次兑换不支付推荐分成，1% 手续费全部进入手续费钱包。",modalRefNote:"手续费将拆分：95% 在兑换内进入手续费钱包，推荐人的 5% 分成（交易的 0.05%）在兑换后立即由你签署单独转账。",tRefTransfer:"兑换完成 \u2705 现在签署推荐人分成转账（0.05%）。",tRefSent:"推荐人分成已支付 \u2705",tRefNotSent:"兑换完成，但推荐人分成转账未发送。",
 refBannerAlt:"AgentSwap 邀请横幅",shareText:"用 AgentSwap 在 7 条网络上兑换 🔄\nSolana、以太坊、Base、Arbitrum、Polygon、BNB 和 Tron——仅 1% 手续费，安全且直接使用你自己的钱包。\n通过我的链接加入 👇"},
 es:{docTitle:"AgentSwap — Intercambio multichain",subtitle:"Intercambio multichain",fee:"Comisión",connectWallet:"Conectar billetera",langAria:"Idioma",
-priceLoading:"Precios iniciales guardados · obteniendo precios en vivo…",priceSource:"Precios: CoinGecko · Solana: Jupiter · EVM: KyberSwap · Tron: SunSwap",networksAria:"Elegir red",
+priceLoading:"Precios iniciales guardados · obteniendo precios en vivo…",priceSource:"Precios: Binance en vivo (cada segundo) · CoinGecko · Solana: Jupiter · EVM: KyberSwap · Tron: SunSwap",networksAria:"Elegir red",
 swap:"Intercambiar",swapSub:"Red {net} — ruta: {route} · billetera: {wallet}",youPay:"Pagas",youReceive:"Recibes",
 customLabel:"Otro token por dirección de contrato",add:"Añadir",
 customNote:"Pega la dirección de contrato de cualquier token de esta red; su nombre y precio se obtienen de DexScreener y se añade a la lista.",
@@ -957,7 +944,7 @@ tf1:"24 horas",tf7:"7 días",tf30:"30 días",chartHint:"Muévete sobre el gráfi
 chartNote:"El gráfico usa datos históricos de CoinGecko y cambia con el token que pagas.",
 prices:"Precios",pricesLive:"Precios en vivo",pricesStored:"Precios guardados",
 pricesSubLoading:"Obteniendo precios en vivo de CoinGecko… Toca un token para seleccionarlo en el intercambio.",
-pricesSubLive:"Se actualiza desde CoinGecko cada 60 segundos. Toca un token para seleccionarlo en el intercambio.",
+pricesSubLive:"Se actualiza cada segundo (transmisión en vivo). Toca un token para seleccionarlo en el intercambio.",
 pricesSubStored:"Falló la conexión en vivo; se muestran precios guardados del 2027-01-01 20:21 UTC mientras reintentamos.",
 priceStatusLive:"Precios en vivo · actualizado {time}",
 priceStatusStored:"Precios iniciales guardados (2027-01-01 20:21 UTC) · falló la conexión en vivo, reintentando",
@@ -970,9 +957,9 @@ refNoteNoId:"Abre esta página desde el bot AgentSwap para que tu ID de Telegram
 step1:"<b>Comparte el enlace</b>: tu amigo abre AgentSwap en la web (o en el bot) con él y queda registrado como tu invitado.",
 step2:"<b>Intercambia</b> — en cualquiera de las 7 redes, con su propia billetera.",
 step3:"<b>Ganas</b> — el 5% de la comisión del 1% de sus operaciones (0,05% de cada operación) se paga on-chain a la billetera de tu enlace, sin coste extra para ellos.",
-shareTg:"Compartir en Telegram",heroTitle:"Intercambia en 7 redes, directo desde tu billetera",heroSub:"Sin registro y sin Telegram: abre AgentSwap en cualquier navegador, conecta tu billetera e intercambia. Firmas cada transacción tú mismo; nada sale de tu billetera sin tu aprobación.",heroChip1:"7 redes",heroChip2:"Comisión fija del 1%",heroChip3:"Sin custodia",navNetworks:"Redes",webRefLabel:"Tu enlace de referido web",botRefLabel:"Enlace del bot de Telegram",refNoteWallet:"Tu billetera conectada va dentro del enlace, así tu 5% de la comisión se paga on-chain automáticamente.",refNoteWeb:"Conecta tu billetera (o abre esta página desde el bot de Telegram) y tu enlace personal se crea automáticamente.",refArrived:"Llegaste con un enlace de referido ({ref}): quien te invitó gana el 5% de la comisión del 1%, sin coste extra para ti.",tDisconnected:"Billetera desconectada.",tOpenWalletApp:"Abriendo tu app de billetera: aprueba la conexión allí. También puedes instalar la extensión en este navegador.",networksTitle:"Redes compatibles",
+shareTg:"Compartir en Telegram",navNetworks:"Redes",webRefLabel:"Tu enlace de referido web",botRefLabel:"Enlace del bot de Telegram",refNoteWallet:"Tu billetera conectada va dentro del enlace, así tu 5% de la comisión se paga on-chain automáticamente.",refNoteWeb:"Conecta tu billetera (o abre esta página desde el bot de Telegram) y tu enlace personal se crea automáticamente.",refArrived:"Llegaste con un enlace de referido ({ref}): quien te invitó gana el 5% de la comisión del 1%, sin coste extra para ti.",tDisconnected:"Billetera desconectada.",tOpenWalletApp:"Abriendo tu app de billetera: aprueba la conexión allí. También puedes instalar la extensión en este navegador.",networksTitle:"Redes compatibles",
 networksSub:"7 redes. Para cambiar de red, cambia primero la red y luego elige los tokens.",wallet:"Billetera",
-footer:'AgentSwap · comisión fija del <span class="num">1%</span> en cada intercambio · precios de CoinGecko, Solana vía Jupiter, EVM vía KyberSwap, Tron vía SunSwap<br>Funciona en cualquier navegador web y como miniapp de Telegram; también puedes descargar una copia y alojarla donde quieras.',
+footer:'AgentSwap · comisión fija del <span class="num">1%</span> en cada intercambio · precios de Binance + CoinGecko, Solana vía Jupiter, EVM vía KyberSwap, Tron vía SunSwap<br>Funciona en cualquier navegador web y como miniapp de Telegram; también puedes descargar una copia y alojarla donde quieras.',
 download:"Descargar esta página (HTML)",navSwap:"Intercambiar",navPrices:"Precios",navAlerts:"Alertas",navReferral:"Invitar",navAria:"Navegación",
 modalTitle:"Confirmar intercambio",modalNote:"Al confirmar, tu intención de intercambio se envía al bot AgentSwap y la firma continúa en tu billetera. Ningún fondo se mueve sin tu firma.",
 cancel:"Cancelar",confirmSend:"Confirmar y enviar",mNetwork:"Red",mPay:"Pagas",mReceive:"Recibes (estimado)",mFee:"Comisión (1%)",mMin:"Mínimo a recibir",mRoute:"Ruta",mWallet:"Billetera",
@@ -1011,7 +998,7 @@ tFeeAtaCreated:"Cuenta de comisiones creada \u2705 Ahora firma el intercambio.",
 refShare:"Parte del referente (5% de la comisión)",mReferral:"Parte del referente",refSplitNote:"Hay una billetera de referente ({addr}): de la comisión del 1%, el 95% va a la billetera de comisiones y el 5% (0,05% de la operación) se paga al referente como transferencia separada que firmas después del intercambio (más el gas de red).",refInvalidNote:"La billetera de referente indicada para esta red no es una dirección válida aquí, así que en este intercambio no se paga parte de referido y toda la comisión del 1% va a la billetera de comisiones.",modalRefNote:"La comisión se reparte: 95% a la billetera de comisiones dentro del intercambio y la parte del 5% del referente (0,05% de la operación) como transferencia separada que firmas justo después.",tRefTransfer:"Intercambio hecho \u2705 Ahora firma la transferencia de la parte del referente (0,05%).",tRefSent:"Parte del referente pagada \u2705",tRefNotSent:"Intercambio hecho, pero la transferencia de la parte del referente no se envió.",
 refBannerAlt:"Banner de invitación de AgentSwap",shareText:"Intercambia en 7 redes con AgentSwap 🔄\nSolana, Ethereum, Base, Arbitrum, Polygon, BNB y Tron: solo 1% de comisión, seguro y directo desde tu propia billetera.\nEntra con mi enlace 👇"},
 ru:{docTitle:"AgentSwap — мультичейн-обмен",subtitle:"Мультичейн-обмен",fee:"Комиссия",connectWallet:"Подключить кошелёк",langAria:"Язык",
-priceLoading:"Сохранённые цены открытия · получаем живые цены…",priceSource:"Цены: CoinGecko · Solana: Jupiter · EVM: KyberSwap · Tron: SunSwap",networksAria:"Выбор сети",
+priceLoading:"Сохранённые цены открытия · получаем живые цены…",priceSource:"Цены: живой поток Binance (каждую секунду) · CoinGecko · Solana: Jupiter · EVM: KyberSwap · Tron: SunSwap",networksAria:"Выбор сети",
 swap:"Обмен",swapSub:"Сеть {net} — маршрут: {route} · кошелёк: {wallet}",youPay:"Вы отдаёте",youReceive:"Вы получаете",
 customLabel:"Другой токен по адресу контракта",add:"Добавить",
 customNote:"Вставьте адрес контракта любого токена этой сети; его название и цена будут получены с DexScreener и добавлены в список.",
@@ -1023,7 +1010,7 @@ tf1:"24 часа",tf7:"7 дней",tf30:"30 дней",chartHint:"Проведи�
 chartNote:"График строится по историческим данным CoinGecko и меняется вместе с токеном оплаты.",
 prices:"Цены",pricesLive:"Живые цены",pricesStored:"Сохранённые цены",
 pricesSubLoading:"Получаем живые цены с CoinGecko… Нажмите токен, чтобы выбрать его в обмене.",
-pricesSubLive:"Обновляется с CoinGecko каждые 60 секунд. Нажмите токен, чтобы выбрать его в обмене.",
+pricesSubLive:"Обновляется каждую секунду (живой поток). Нажмите токен, чтобы выбрать его в обмене.",
 pricesSubStored:"Живое соединение не удалось; показываются сохранённые цены от 2027-01-01 20:21 UTC, попытки продолжаются.",
 priceStatusLive:"Живые цены · обновлено {time}",
 priceStatusStored:"Сохранённые цены открытия (2027-01-01 20:21 UTC) · живое соединение не удалось, повторяем",
@@ -1036,9 +1023,9 @@ refNoteNoId:"Откройте эту страницу из бота AgentSwap, �
 step1:"<b>Поделитесь ссылкой</b> — друг открывает AgentSwap в вебе (или в боте) по ней и регистрируется как ваш приглашённый.",
 step2:"<b>Он обменивает</b> — в любой из 7 сетей со своего кошелька.",
 step3:"<b>Вы зарабатываете</b> — 5% от комиссии 1% с его сделок (0,05% каждой сделки) выплачивается on-chain на кошелёк в вашей ссылке, без лишних затрат для него.",
-shareTg:"Поделиться в Telegram",heroTitle:"Обмен в 7 сетях, напрямую из вашего кошелька",heroSub:"Без регистрации и без Telegram — откройте AgentSwap в любом браузере, подключите кошелёк и обменивайте. Каждую транзакцию подписываете вы сами; без вашего одобрения средства кошелёк не покидают.",heroChip1:"7 сетей",heroChip2:"Фиксированная комиссия 1%",heroChip3:"Без хранения средств",navNetworks:"Сети",webRefLabel:"Ваша веб-ссылка для приглашений",botRefLabel:"Ссылка на Telegram-бота",refNoteWallet:"Ваш подключённый кошелёк внутри ссылки, поэтому ваши 5% комиссии выплачиваются on-chain автоматически.",refNoteWeb:"Подключите кошелёк (или откройте эту страницу из Telegram-бота) — и ваша личная ссылка создастся автоматически.",refArrived:"Вы пришли по реферальной ссылке ({ref}) — пригласивший получит 5% от комиссии 1%, без лишних затрат для вас.",tDisconnected:"Кошелёк отключён.",tOpenWalletApp:"Открываем приложение кошелька — подтвердите подключение там. Можно также установить расширение кошелька в этом браузере.",networksTitle:"Поддерживаемые сети",
+shareTg:"Поделиться в Telegram",navNetworks:"Сети",webRefLabel:"Ваша веб-ссылка для приглашений",botRefLabel:"Ссылка на Telegram-бота",refNoteWallet:"Ваш подключённый кошелёк внутри ссылки, поэтому ваши 5% комиссии выплачиваются on-chain автоматически.",refNoteWeb:"Подключите кошелёк (или откройте эту страницу из Telegram-бота) — и ваша личная ссылка создастся автоматически.",refArrived:"Вы пришли по реферальной ссылке ({ref}) — пригласивший получит 5% от комиссии 1%, без лишних затрат для вас.",tDisconnected:"Кошелёк отключён.",tOpenWalletApp:"Открываем приложение кошелька — подтвердите подключение там. Можно также установить расширение кошелька в этом браузере.",networksTitle:"Поддерживаемые сети",
 networksSub:"7 сетей. Чтобы сменить сеть, сначала смените сеть, затем выберите токены.",wallet:"Кошелёк",
-footer:'AgentSwap · фиксированная комиссия <span class="num">1%</span> на каждый обмен · цены с CoinGecko, Solana через Jupiter, EVM через KyberSwap, Tron через SunSwap<br>Работает в любом браузере и как Telegram-мини-приложение; можно также скачать копию и разместить её где угодно.',
+footer:'AgentSwap · фиксированная комиссия <span class="num">1%</span> на каждый обмен · цены с Binance + CoinGecko, Solana через Jupiter, EVM через KyberSwap, Tron через SunSwap<br>Работает в любом браузере и как Telegram-мини-приложение; можно также скачать копию и разместить её где угодно.',
 download:"Скачать эту страницу (HTML)",navSwap:"Обмен",navPrices:"Цены",navAlerts:"Оповещения",navReferral:"Пригласить",navAria:"Навигация",
 modalTitle:"Подтверждение обмена",modalNote:"При подтверждении ваше намерение обмена отправляется боту AgentSwap, а подписание продолжается в вашем кошельке. Без вашей подписи средства не движутся.",
 cancel:"Отмена",confirmSend:"Подтвердить и отправить",mNetwork:"Сеть",mPay:"Отдаёте",mReceive:"Получаете (оценка)",mFee:"Комиссия (1%)",mMin:"Минимум к получению",mRoute:"Маршрут",mWallet:"Кошелёк",
@@ -1146,7 +1133,12 @@ function tokenIconHtml(tok){
   if (tok.img) return '<img src="'+esc(tok.img)+'" alt="" onerror="this.remove()">'+esc(tok.sym.charAt(0));
   return TOKEN_ICONS[tok.cg] || esc(tok.sym.charAt(0));
 }
-function setTokenIcon(el, tok){ el.innerHTML=tokenIconHtml(tok); el.style.background=tok.c; }
+function setTokenIcon(el, tok){
+  var key=tok.cg+"|"+tok.sym+"|"+(tok.img||"");
+  if (el.dataset.iconKey===key) return;
+  el.dataset.iconKey=key;
+  el.innerHTML=tokenIconHtml(tok); el.style.background=tok.c;
+}
 function tokenByCg(cg){
   for (var i=0;i<NETWORKS.length;i++) for (var j=0;j<NETWORKS[i].tokens.length;j++)
     if (NETWORKS[i].tokens[j].cg===cg) return NETWORKS[i].tokens[j];
@@ -1195,7 +1187,7 @@ function selectNetwork(n){
 
 /* ---------- Quote ---------- */
 var jupTimer=null;
-function updateQuote(){
+function updateQuote(fromTick){
   var from=tokenOf(state.from), to=tokenOf(state.to);
   renderFeeConfig();
   setTokenIcon($("fromIc"), from); setTokenIcon($("toIc"), to);
@@ -1239,7 +1231,7 @@ function updateQuote(){
   $("minLine").textContent=fmt(minReceived)+" "+to.sym;
   $("impactLine").textContent=(impact===null||impact===undefined)?"—":fmt(impact,3)+"%";
   updateChartHead();
-  if (!(state.aggQuote && state.aggQuote.key===quoteKey(amt) && state.aggQuote.net===state.net.id)){
+  if (!fromTick && !(state.aggQuote && state.aggQuote.key===quoteKey(amt) && state.aggQuote.net===state.net.id)){
     if (state.net.type==="solana") scheduleJupiter(amt);
     else if (state.net.type==="evm") scheduleKyber(amt);
     else if (state.net.type==="tron") scheduleSunSwap(amt);
@@ -1297,21 +1289,118 @@ function allCgIds(){
   return ids;
 }
 function fetchPrices(){
+  /* CoinGecko base layer (every 60s): covers every token incl. USDT/DAI/USDD
+     and gives the USDT->USD rate used to convert the per-second stream. */
   var url="https://api.coingecko.com/api/v3/simple/price?ids="+allCgIds().join(",")+"&vs_currencies=usd&include_24hr_change=true";
   fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
   .then(function(d){
     var any=false;
     Object.keys(d).forEach(function(id){
-      if (d[id] && typeof d[id].usd==="number"){ prices[id]={usd:d[id].usd, chg:d[id].usd_24h_change||0}; any=true; }
+      if (d[id] && typeof d[id].usd==="number" && !streamFresh[id]){
+        prices[id]={usd:d[id].usd, chg:d[id].usd_24h_change||0}; any=true;
+      } else if (d[id] && typeof d[id].usd==="number"){ any=true; }
     });
-    if (any){
+    if (any && !streamLive){
       livePrices=true; state.priceState="live"; state.priceTime=new Date();
       renderPriceStatus();
-      renderPrices(); updateQuote(); checkAlerts();
+      renderPrices(); updateQuote(true); checkAlerts();
     }
   }).catch(function(){
-    if (!livePrices){ state.priceState="stored"; renderPriceStatus(); }
+    if (!livePrices && !streamLive){ state.priceState="stored"; renderPriceStatus(); }
   });
+}
+
+/* Per-second prices: Binance public market-data stream (24hr ticker pushes
+   every 1000ms). data-stream/data-api.binance.vision is Binance's public
+   data mirror (no account, no key, no geo block on market data). Tokens
+   without a live USDT pair there (USDT, DAI, USDD) keep the CoinGecko
+   base price. If the WebSocket cannot connect, the same data is polled
+   from the REST mirror once per second until the socket recovers. */
+var STREAM_PAIRS = { /* Binance symbol -> CoinGecko id used in `prices` */
+  "SOLUSDT":"solana", "ETHUSDT":"ethereum", "USDCUSDT":"usd-coin",
+  "LINKUSDT":"chainlink", "UNIUSDT":"uniswap", "ARBUSDT":"arbitrum",
+  "POLUSDT":"polygon-ecosystem-token", "BNBUSDT":"binancecoin",
+  "CAKEUSDT":"pancakeswap-token", "TRXUSDT":"tron",
+  "JUPUSDT":"jupiter-exchange-solana", "BONKUSDT":"bonk"
+};
+var streamLive=false, streamFresh={}, tickPending={}, priceWs=null,
+    wsRetryMs=2000, restTickTimer=null;
+function applyTick(cg, usdtPrice, chg){
+  if (!isFinite(usdtPrice) || usdtPrice<=0) return;
+  var usdtUsd=(prices["tether"] && prices["tether"].usd) || 1;
+  var usd=usdtPrice*usdtUsd;
+  var prev=prices[cg] ? prices[cg].usd : null;
+  prices[cg]={usd:usd, chg:(chg===null||chg===undefined||!isFinite(chg))
+    ? (prices[cg]?prices[cg].chg:0) : chg};
+  streamFresh[cg]=Date.now();
+  if (prev!==null && usd!==prev) tickPending[cg]=usd>prev?"up":"down";
+}
+function flushTicks(){
+  if (!Object.keys(tickPending).length && !streamLive) return;
+  var dirs=tickPending; tickPending={};
+  livePrices=true; state.priceState="live"; state.priceTime=new Date();
+  renderPriceStatus();
+  document.querySelectorAll(".price-row[data-cg]").forEach(function(row){
+    var cg=row.getAttribute("data-cg"), p=prices[cg];
+    if (!p) return;
+    var pv=row.querySelector(".pv"), val=pv.querySelector("b"), ch=pv.querySelector("small");
+    val.textContent=fmtUsd(p.usd);
+    ch.textContent=(p.chg>=0?"+":"")+fmt(p.chg,2)+"%";
+    ch.className=p.chg>=0?"up":"down";
+    if (dirs[cg]){
+      val.classList.remove("flash-up","flash-down");
+      void val.offsetWidth; /* restart the flash animation */
+      val.classList.add(dirs[cg]==="up"?"flash-up":"flash-down");
+    }
+  });
+  updateQuote(true); /* refresh rate/amounts; never re-quotes aggregators */
+  checkAlerts();
+}
+function restTick(){
+  var syms=Object.keys(STREAM_PAIRS);
+  var url="https://data-api.binance.vision/api/v3/ticker/price?symbols="+
+    encodeURIComponent(JSON.stringify(syms));
+  fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(d){
+    if (!Array.isArray(d)) return;
+    d.forEach(function(x){ if (STREAM_PAIRS[x.symbol]) applyTick(STREAM_PAIRS[x.symbol], parseFloat(x.price), null); });
+    if (!streamLive) flushTicks();
+  }).catch(function(){});
+}
+function startRestTicks(){
+  if (restTickTimer) return;
+  restTick();
+  restTickTimer=setInterval(restTick,1000);
+}
+function stopRestTicks(){
+  if (restTickTimer){ clearInterval(restTickTimer); restTickTimer=null; }
+}
+function startPriceStream(){
+  var streams=Object.keys(STREAM_PAIRS).map(function(x){ return x.toLowerCase()+"@ticker"; }).join("/");
+  var ws;
+  try { ws=new WebSocket("wss://data-stream.binance.vision/stream?streams="+streams); }
+  catch(e){ startRestTicks(); setTimeout(startPriceStream,wsRetryMs); return; }
+  priceWs=ws;
+  ws.onmessage=function(ev){
+    try {
+      var m=JSON.parse(ev.data), d=m.data||m;
+      var cg=STREAM_PAIRS[d.s];
+      if (!cg) return;
+      var close=parseFloat(d.c), open=parseFloat(d.o), pct=parseFloat(d.P);
+      applyTick(cg, close, isFinite(pct) ? pct : (open>0 ? (close-open)/open*100 : null));
+      if (!streamLive){ streamLive=true; wsRetryMs=2000; stopRestTicks(); }
+    } catch(e){}
+  };
+  ws.onclose=function(){
+    if (priceWs===ws) priceWs=null;
+    streamLive=false;
+    startRestTicks(); /* keep updating every second via REST */
+    setTimeout(startPriceStream,wsRetryMs);
+    wsRetryMs=Math.min(wsRetryMs*2,30000);
+  };
+  ws.onerror=function(){ try{ ws.close(); }catch(e){} };
+  /* If the socket connects but stays silent, fall back to REST ticks. */
+  setTimeout(function(){ if (!streamLive) startRestTicks(); },4000);
 }
 function renderPrices(){
   var seen={}, rows=[];
@@ -1319,7 +1408,7 @@ function renderPrices(){
   var box=$("priceList"); box.innerHTML="";
   rows.forEach(function(r){
     var p=prices[r.t.cg];
-    var b=document.createElement("button"); b.type="button"; b.className="price-row";
+    var b=document.createElement("button"); b.type="button"; b.className="price-row"; b.setAttribute("data-cg",r.t.cg);
     var chg=p?p.chg:0;
     b.innerHTML='<span class="tok-ic" style="background:'+esc(r.t.c)+'">'+tokenIconHtml(r.t)+'</span>'+
       '<span class="nm"><b>'+esc(r.t.sym)+'</b><small>'+esc(r.t.name)+' · '+esc(netName(r.net))+'</small></span>'+
@@ -2318,6 +2407,12 @@ applyLanguage(state.lang);
 silentReconnect();
 loadChart(); fetchPrices();
 setInterval(fetchPrices,60000);
+startPriceStream();
+setInterval(function(){
+  var now=Date.now();
+  Object.keys(streamFresh).forEach(function(k){ if (now-streamFresh[k]>90000) delete streamFresh[k]; });
+  flushTicks();
+},1000);
 </script>
 </body>
 </html>
