@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>AgentSwap — سواپ چندشبکه‌ای</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:#050506; --panel:#0d0e11; --panel2:#131419; --panel3:#1a1b21;
+  --line:#23242c; --line2:#2e2f3a; --text:#f4f4f6; --muted:#9a9ba6; --faint:#62636e;
+  --green:#14f195; --green-d:#0b3d28; --purple:#9945ff; --red:#ff5c6c; --amber:#ffb648;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button,input,select{min-height:44px}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(5,5,6,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:12px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logo-mark{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;background:#0f2018;border:1px solid #1d4a34}
+.logo b{font-size:19px;font-weight:900;letter-spacing:.2px;direction:ltr}
+.logo small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.hbar .sp{flex:1}
+.fee-badge{border:1px solid #1d4a34;background:#0a1a12;color:var(--green);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.wallet-btn{background:var(--green);color:#04150c;border:0;border-radius:12px;padding:0 16px;font-weight:900;font-size:14px}
+.wallet-btn.connected{background:var(--panel3);color:var(--text);border:1px solid var(--line2)}
+/* hero */
+.hero{padding:26px 0 6px}
+.hero h1{margin:0;font-size:clamp(26px,5.4vw,42px);font-weight:900;line-height:1.25}
+.hero h1 .g{color:var(--green)}
+.hero p{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.9;max-width:640px}
+.status-line{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:14px;color:var(--faint);font-size:12.5px}
+.dot-live{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-inline-end:6px;box-shadow:0 0 0 4px rgba(20,241,149,.14)}
+/* networks */
+.networks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+.net-btn{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 16px;font-weight:700;font-size:14px;color:var(--muted)}
+.net-btn .nd{width:9px;height:9px;border-radius:50%;flex:none}
+.net-btn small{font-size:11px;color:var(--faint);font-weight:500;direction:ltr}
+.net-btn.active{background:var(--panel3);color:var(--text);border-color:var(--green)}
+/* layout */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.card{min-width:0}
+@media(max-width:560px){.logo small{display:none}.fee-badge{display:none}.wallet-btn{padding:0 12px;font-size:13px;white-space:nowrap}.logo b{font-size:17px}}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h2{margin:0 0 4px;font-size:18px;font-weight:900}
+.card .sub{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 14px}
+.en{color:var(--faint);font-size:11.5px;font-weight:600;letter-spacing:.4px;direction:ltr}
+/* swap */
+.swap-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.swap-box label{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;font-weight:700;margin-bottom:8px}
+.swap-row{display:flex;gap:10px;align-items:center}
+.token-sel{flex:none;display:flex;align-items:center;gap:8px;background:var(--panel3);border:1px solid var(--line2);border-radius:12px;padding:0 8px 0 4px}
+[dir=rtl] .token-sel{padding:0 4px 0 8px}
+.tok-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:#0a0a0c;flex:none}
+.token-sel select{background:transparent;border:0;font-weight:900;font-size:16px;padding:0 2px;outline:none;direction:ltr}
+.token-sel select option{background:#17181d;color:var(--text)}
+.amount{flex:1;min-width:0;background:transparent;border:0;outline:none;font-size:26px;font-weight:900;text-align:left;direction:ltr;padding:0}
+.amount::placeholder{color:var(--faint)}
+.usd-eq{color:var(--faint);font-size:12.5px;margin-top:6px;text-align:left;direction:ltr}
+.flip-row{display:flex;justify-content:center;margin:-9px 0;position:relative;z-index:2}
+.flip-btn{width:40px;height:40px;min-height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--panel3);display:grid;place-items:center;font-size:18px;color:var(--green)}
+.details{margin-top:14px;border-top:1px dashed var(--line2);padding-top:12px;display:grid;gap:8px;font-size:13.5px}
+.details .row{display:flex;justify-content:space-between;gap:12px;color:var(--muted);flex-wrap:wrap}
+.details .row b{text-align:left;overflow-wrap:anywhere}
+.details .row b{color:var(--text);font-weight:800}
+.details .row b.green{color:var(--green)}
+.slip{display:flex;gap:6px}
+.slip button{background:var(--panel3);border:1px solid var(--line2);border-radius:9px;min-height:36px;padding:0 12px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.slip button.active{color:#04150c;background:var(--green);border-color:var(--green)}
+.cta{width:100%;margin-top:16px;background:var(--green);color:#04150c;border:0;border-radius:14px;font-size:17px;font-weight:900;padding:14px}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.cta.secondary{background:var(--panel3);color:var(--text);border:1px solid var(--line2)}
+.note{color:var(--faint);font-size:12px;line-height:1.9;margin:10px 0 0}
+.route-tag{display:inline-block;background:#17112a;border:1px solid #34235e;color:#c4a6ff;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:800;direction:ltr}
+/* chart */
+.chart-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chart-price{font-size:30px;font-weight:900;direction:ltr;text-align:left}
+.chg{font-weight:900;font-size:14px;direction:ltr}
+.up{color:var(--green)} .down{color:var(--red)}
+.tf{display:flex;gap:6px}
+.tf button{background:var(--panel3);border:1px solid var(--line2);color:var(--muted);border-radius:9px;min-height:36px;padding:0 13px;font-weight:800;font-size:12.5px}
+.tf button.active{background:var(--text);color:#0a0a0c;border-color:var(--text)}
+canvas#chart{width:100%;height:220px;display:block;margin-top:12px;touch-action:pan-y}
+.chart-meta{display:flex;justify-content:space-between;color:var(--faint);font-size:12px;margin-top:6px}
+/* prices */
+.price-list{display:grid;gap:2px}
+.price-row{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 4px;text-align:right}
+.price-row:last-child{border-bottom:0}
+.price-row:hover{background:var(--panel2)}
+.price-row .nm{flex:1;min-width:0}
+.price-row .nm b{display:block;font-size:15px;direction:ltr;text-align:right}
+.price-row .nm small{color:var(--faint);font-size:12px}
+.price-row .pv{text-align:left;direction:ltr}
+.price-row .pv b{display:block;font-size:15px}
+.price-row .pv small{font-size:12px;font-weight:800}
+/* forms */
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;font-weight:800;color:var(--muted)}
+.field input,.field select{background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:0 14px;font-size:15px;outline:none;width:100%}
+.field input:focus,.field select:focus{border-color:var(--green)}
+.field select option{background:#17181d}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.btn{background:var(--panel3);border:1px solid var(--line2);border-radius:12px;padding:0 18px;font-weight:900}
+.btn.green{background:var(--green);color:#04150c;border-color:var(--green)}
+.alert-item{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px;font-size:14px}
+.alert-item .grow{flex:1}
+.alert-item.hit{border-color:var(--amber)}
+.del{background:transparent;border:1px solid var(--line2);border-radius:9px;min-height:36px;min-width:40px;color:var(--red);font-weight:900}
+.empty{color:var(--faint);font-size:13.5px;border:1px dashed var(--line2);border-radius:12px;padding:16px;text-align:center;line-height:1.9}
+/* referral */
+.ref-box{display:flex;gap:8px}
+.ref-box input{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:0 14px;direction:ltr;text-align:left;font-size:13.5px;outline:none}
+.steps{display:grid;gap:10px;margin-top:16px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step .n{width:28px;height:28px;border-radius:9px;background:var(--green-d);color:var(--green);display:grid;place-items:center;font-weight:900;flex:none;font-size:14px}
+.step p{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.9}
+.step b{color:var(--text)}
+/* networks overview */
+.net-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.net-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:right;width:100%}
+.net-card .nd{width:11px;height:11px;border-radius:50%;display:inline-block;margin-inline-end:7px}
+.net-card b{font-size:15px}
+.net-card small{display:block;color:var(--faint);margin-top:5px;font-size:12px;line-height:1.8;direction:ltr;text-align:right}
+section{margin-top:14px}
+footer{margin:26px 0 10px;color:var(--faint);font-size:12.5px;line-height:2;text-align:center}
+/* bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,10,12,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottom-nav{width:100%}
+.bottom-nav .in{width:100%;max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.bottom-nav a{color:var(--muted);text-decoration:none;text-align:center;padding:9px 2px 7px;font-size:12px;font-weight:800;display:grid;gap:2px;justify-items:center;min-height:56px}
+.bottom-nav a svg{width:21px;height:21px}
+.bottom-nav a.active{color:var(--green)}
+/* toast + modal */
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;
+  background:#1c1d24;border:1px solid var(--line2);color:var(--text);border-radius:13px;padding:12px 18px;font-size:14px;font-weight:700;
+  opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:70;display:none;place-items:end center;padding:14px}
+.modal-bg.open{display:grid}
+.modal{background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:20px;width:100%;max-width:480px}
+.modal h3{margin:0 0 12px;font-size:18px;font-weight:900}
+.modal .details{border:0;padding:0;margin:0}
+.modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <div class="logo">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#14f195" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="m13 3 4 4-4 4"/><path d="M20 17H7"/><path d="m11 13-4 4 4 4"/></svg>
+      </span>
+      <span><b>AgentSwap</b><small>سواپ چندشبکه‌ای · Multi-chain Swap</small></span>
+    </div>
+    <div class="sp"></div>
+    <span class="fee-badge">کارمزد <span class="num">1%</span></span>
+    <button class="wallet-btn" id="walletBtn" type="button">اتصال کیف پول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>هر توکنی، روی <span class="g">۷ شبکه</span>،<br>مستقیم از کیف پول خودت.</h1>
+    <p>سولانا، اتریوم، Base، آربیتروم، پالیگان، BNB Chain و ترون — بدون بیت‌کوین، بدون سرمایه‌ی واسطه. معامله را خودت با کیف پولت تأیید و امضا می‌کنی؛ AgentSwap فقط مسیر سواپ را پیدا می‌کند و ۱٪ کارمزد می‌گیرد.</p>
+    <div class="status-line">
+      <span><span class="dot-live"></span><span id="priceStatus">قیمت آغازین ذخیره‌شده · در حال دریافت قیمت زنده…</span></span>
+      <span class="en">Prices: CoinGecko · Solana route: Jupiter</span>
+    </div>
+  </div>
+
+  <nav class="networks" id="networks" aria-label="انتخاب شبکه"></nav>
+
+  <div class="grid">
+    <!-- SWAP -->
+    <section class="card" id="swap" style="margin-top:0">
+      <h2>سواپ <span class="en">SWAP</span></h2>
+      <p class="sub" id="swapSub">شبکه‌ی سولانا — بهترین مسیر از Jupiter</p>
+
+      <div class="swap-box">
+        <label><span>پرداخت می‌کنی · You pay</span><span class="num" id="fromBal"></span></label>
+        <div class="swap-row">
+          <div class="token-sel"><span class="tok-ic" id="fromIc">S</span><select id="fromToken" aria-label="توکن مبدأ"></select></div>
+          <input class="amount" id="fromAmount" inputmode="decimal" placeholder="0.0" value="1" aria-label="مقدار پرداختی">
+        </div>
+        <div class="usd-eq" id="fromUsd">≈ $—</div>
+      </div>
+
+      <div class="flip-row"><button class="flip-btn" id="flipBtn" type="button" aria-label="جابه‌جایی توکن‌ها">⇅</button></div>
+
+      <div class="swap-box">
+        <label><span>دریافت می‌کنی · You receive</span><span class="route-tag" id="routeTag">Jupiter</span></label>
+        <div class="swap-row">
+          <div class="token-sel"><span class="tok-ic" id="toIc">$</span><select id="toToken" aria-label="توکن مقصد"></select></div>
+          <input class="amount" id="toAmount" placeholder="0.0" readonly aria-label="مقدار دریافتی تخمینی">
+        </div>
+        <div class="usd-eq" id="toUsd">≈ $—</div>
+      </div>
+
+      <div style="margin-top:14px">
+        <div class="field" style="margin:0"><label for="customAddr">توکن دیگر با آدرس قرارداد · Any token by contract address</label>
+          <div class="ref-box"><input id="customAddr" placeholder="Mint / Contract address" aria-label="آدرس قرارداد توکن">
+          <button class="btn" id="addCustom" type="button">افزودن</button></div>
+        </div>
+        <p class="note">آدرس قرارداد هر توکنی روی همین شبکه را بچسبان؛ نام و قیمتش از DexScreener گرفته و به فهرست اضافه می‌شود.</p>
+      </div>
+
+      <div class="details">
+        <div class="row"><span>نرخ تبدیل · Rate</span><b class="num" id="rateLine">—</b></div>
+        <div class="row"><span>کارمزد AgentSwap (<span class="num">1%</span>)</span><b class="num" id="feeLine">—</b></div>
+        <div class="row"><span>حداقل دریافتی · Min. received</span><b class="num" id="minLine">—</b></div>
+        <div class="row"><span>اثر قیمتی · Price impact</span><b class="num" id="impactLine">—</b></div>
+        <div class="row" style="align-items:center"><span>لغزش مجاز · Slippage</span>
+          <span class="slip" id="slipBox">
+            <button type="button" data-slip="0.5" class="active">0.5%</button>
+            <button type="button" data-slip="1">1%</button>
+            <button type="button" data-slip="3">3%</button>
+          </span>
+        </div>
+      </div>
+
+      <button class="cta" id="swapBtn" type="button">بررسی و تأیید سواپ</button>
+      <button class="cta secondary" id="connectBtn2" type="button">اتصال کیف پول این شبکه</button>
+      <p class="note" id="walletNote">برای سولانا: Phantom · برای شبکه‌های EVM: کیف پول تزریق‌شده (MetaMask و مشابه) · برای ترون: TronLink. هر تراکنش را خودت در کیف پولت امضا می‌کنی.</p>
+      <p class="note" style="color:var(--amber)">🔒 هرگز عبارت بازیابی (Seed Phrase) یا کلید خصوصی‌ات را اینجا یا هیچ‌جای دیگر وارد نکن؛ AgentSwap هیچ‌وقت آن را نمی‌خواهد.</p>
+    </section>
+
+    <!-- CHART -->
+    <section class="card" id="chartCard" style="margin-top:0">
+      <div class="chart-head">
+        <div>
+          <h2 id="chartTitle">SOL / USD</h2>
+          <div class="chart-price" id="chartPrice">—</div>
+          <div class="chg" id="chartChg">—</div>
+        </div>
+        <div class="tf" id="tfBox">
+          <button type="button" data-days="1">۲۴ ساعت</button>
+          <button type="button" data-days="7" class="active">۷ روز</button>
+          <button type="button" data-days="30">۳۰ روز</button>
+        </div>
+      </div>
+      <canvas id="chart" aria-label="نمودار قیمت"></canvas>
+      <div class="chart-meta"><span class="num" id="chartMin">—</span><span id="chartHover">برای دیدن قیمت هر نقطه، روی نمودار حرکت کن</span><span class="num" id="chartMax">—</span></div>
+      <p class="note">نمودار از داده‌ی تاریخی CoinGecko رسم می‌شود و با تغییر توکن مبدأ عوض می‌شود.</p>
+    </section>
+  </div>
+
+  <!-- PRICES -->
+  <section class="card" id="prices">
+    <h2 id="pricesTitle">قیمت‌ها <span class="en">PRICES</span></h2>
+    <p class="sub" id="pricesSub">در حال دریافت قیمت زنده از CoinGecko… روی هر توکن بزن تا در سواپ انتخاب شود.</p>
+    <div class="price-list" id="priceList"></div>
+  </section>
+
+  <div class="grid" style="margin-top:14px">
+    <!-- ALERTS -->
+    <section class="card" id="alerts" style="margin-top:0">
+      <h2>هشدار قیمت <span class="en">PRICE ALERTS</span></h2>
+      <p class="sub">وقتی قیمت به هدف رسید، همین‌جا خبرت می‌کنیم. هشدارها در همین نشست فعال‌اند.</p>
+      <div class="two">
+        <div class="field"><label for="alertToken">توکن</label><select id="alertToken"></select></div>
+        <div class="field"><label for="alertCond">شرط</label>
+          <select id="alertCond"><option value="above">بالاتر از · Above</option><option value="below">پایین‌تر از · Below</option></select>
+        </div>
+      </div>
+      <div class="field"><label for="alertPrice">قیمت هدف (دلار) · Target price (USD)</label>
+        <input id="alertPrice" inputmode="decimal" placeholder="مثلاً 200" style="direction:ltr;text-align:left">
+      </div>
+      <button class="btn green" id="addAlert" type="button" style="width:100%">افزودن هشدار</button>
+      <div id="alertList" style="margin-top:14px"></div>
+    </section>
+
+    <!-- REFERRAL -->
+    <section class="card" id="referral" style="margin-top:0">
+      <h2>دعوت دوستان <span class="en">REFERRAL</span></h2>
+      <p class="sub">لینک اختصاصی‌ات را بفرست؛ از کارمزد هر معامله‌ی دعوت‌شده‌ها سهم می‌گیری. رفرال یک‌سطحی است.</p>
+      <div class="ref-box">
+        <input id="refLink" readonly aria-label="لینک دعوت">
+        <button class="btn green" id="copyRef" type="button">کپی</button>
+      </div>
+      <p class="note" id="refNote"></p>
+      <div class="steps">
+        <div class="step"><span class="n num">1</span><p><b>لینک را به اشتراک بگذار</b> — دوستت با همین لینک وارد ربات می‌شود و به‌عنوان دعوت‌شده‌ی تو ثبت می‌شود.</p></div>
+        <div class="step"><span class="n num">2</span><p><b>او سواپ می‌کند</b> — روی هرکدام از ۷ شبکه، با کیف پول خودش.</p></div>
+        <div class="step"><span class="n num">3</span><p><b>تو سهم می‌گیری</b> — بخشی از کارمزد ۱٪ هر معامله‌اش به تو می‌رسد؛ بدون اینکه از جیب کسی اضافه کم شود.</p></div>
+      </div>
+      <a class="btn" id="shareRef" href="#" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;margin-top:16px">اشتراک‌گذاری در تلگرام</a>
+    </section>
+  </div>
+
+  <!-- NETWORKS OVERVIEW -->
+  <section class="card" id="networksCard">
+    <h2>شبکه‌های پشتیبانی‌شده <span class="en">NETWORKS</span></h2>
+    <p class="sub">۷ شبکه، بدون بیت‌کوین. برای جابه‌جایی بین شبکه‌ها اول شبکه را عوض کن، بعد توکن‌ها را انتخاب کن.</p>
+    <div class="net-grid" id="netGrid"></div>
+  </section>
+
+  <footer>
+    AgentSwap · کارمزد ثابت <span class="num">1%</span> روی هر سواپ · قیمت‌ها از CoinGecko و مسیر سولانا از Jupiter<br>
+    این صفحه یک مینی‌اپ تک‌فایل HTML است؛ می‌توانی نسخه‌اش را دانلود و هرجا میزبانی کنی.
+    <div style="margin-top:10px"><button class="btn" id="downloadBtn" type="button">دانلود همین صفحه (HTML)</button></div>
+  </footer>
+</main>
+
+<nav class="bottom-nav" aria-label="ناوبری">
+  <div class="in">
+    <a href="#swap" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="m13 3 4 4-4 4"/><path d="M20 17H7"/><path d="m11 13-4 4 4 4"/></svg>سواپ</a>
+    <a href="#prices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M15 6h6v6"/></svg>قیمت‌ها</a>
+    <a href="#alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>هشدار</a>
+    <a href="#referral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M18 5v6M15 8h6"/></svg>دعوت</a>
+  </div>
+</nav>
+
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">تأیید سواپ · Confirm swap</h3>
+    <div class="details" id="modalBody"></div>
+    <p class="note">با تأیید، قصد سواپ به ربات AgentSwap فرستاده می‌شود و ادامه‌ی امضا در کیف پول خودت انجام می‌شود. هیچ وجهی بدون امضای تو جابه‌جا نمی‌شود.</p>
+    <div class="modal-btns">
+      <button class="btn" id="modalCancel" type="button">انصراف</button>
+      <button class="btn green" id="modalConfirm" type="button">تأیید و ارسال</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------- Telegram WebApp ---------- */
+var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+var tgUser = null;
+if (tg) {
+  try { tg.ready(); tg.expand(); } catch (e) {}
+  if (tg.initDataUnsafe && tg.initDataUnsafe.user) tgUser = tg.initDataUnsafe.user;
+  try { if (tg.setHeaderColor) tg.setHeaderColor("#050506"); if (tg.setBackgroundColor) tg.setBackgroundColor("#050506"); } catch (e) {}
+}
+
+/* ---------- Data ---------- */
+var NETWORKS = [
+  {id:"solana",  fa:"سولانا",   en:"Solana",    color:"#14f195", type:"solana", route:"Jupiter",   wallet:"Phantom",  tokens:[
+    {sym:"SOL",  name:"Solana",  cg:"solana", dec:9,  mint:"So11111111111111111111111111111111111111112", c:"#14f195"},
+    {sym:"USDC", name:"USD Coin",cg:"usd-coin",dec:6, mint:"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", c:"#5b8cff"},
+    {sym:"USDT", name:"Tether",  cg:"tether", dec:6,  mint:"Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", c:"#26a17b"},
+    {sym:"JUP",  name:"Jupiter", cg:"jupiter-exchange-solana", dec:6, mint:"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN", c:"#c4a6ff"},
+    {sym:"BONK", name:"Bonk",    cg:"bonk",   dec:5,  mint:"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", c:"#ffb648"}
+  ]},
+  {id:"ethereum",fa:"اتریوم",   en:"Ethereum",  color:"#8a9cff", type:"evm", chainId:"0x1",    route:"Aggregator", wallet:"MetaMask / EVM", tokens:[
+    {sym:"ETH", name:"Ethereum", cg:"ethereum", dec:18, c:"#8a9cff"},
+    {sym:"USDC",name:"USD Coin", cg:"usd-coin", dec:6,  c:"#5b8cff"},
+    {sym:"USDT",name:"Tether",   cg:"tether",   dec:6,  c:"#26a17b"},
+    {sym:"DAI", name:"Dai",      cg:"dai",      dec:18, c:"#f5ac37"},
+    {sym:"LINK",name:"Chainlink",cg:"chainlink",dec:18, c:"#4a7dff"},
+    {sym:"UNI", name:"Uniswap",  cg:"uniswap",  dec:18, c:"#ff5ca8"}
+  ]},
+  {id:"base",    fa:"بیس",      en:"Base",      color:"#4a7dff", type:"evm", chainId:"0x2105", route:"Aggregator", wallet:"MetaMask / EVM", tokens:[
+    {sym:"ETH", name:"Ethereum", cg:"ethereum", dec:18, c:"#8a9cff"},
+    {sym:"USDC",name:"USD Coin", cg:"usd-coin", dec:6,  c:"#5b8cff"},
+    {sym:"DAI", name:"Dai",      cg:"dai",      dec:18, c:"#f5ac37"},
+    {sym:"LINK",name:"Chainlink",cg:"chainlink",dec:18, c:"#4a7dff"}
+  ]},
+  {id:"arbitrum",fa:"آربیتروم", en:"Arbitrum",  color:"#5cc8ff", type:"evm", chainId:"0xa4b1", route:"Aggregator", wallet:"MetaMask / EVM", tokens:[
+    {sym:"ETH", name:"Ethereum", cg:"ethereum", dec:18, c:"#8a9cff"},
+    {sym:"USDC",name:"USD Coin", cg:"usd-coin", dec:6,  c:"#5b8cff"},
+    {sym:"USDT",name:"Tether",   cg:"tether",   dec:6,  c:"#26a17b"},
+    {sym:"ARB", name:"Arbitrum", cg:"arbitrum", dec:18, c:"#5cc8ff"},
+    {sym:"LINK",name:"Chainlink",cg:"chainlink",dec:18, c:"#4a7dff"}
+  ]},
+  {id:"polygon", fa:"پالیگان",  en:"Polygon",   color:"#b18cff", type:"evm", chainId:"0x89",   route:"Aggregator", wallet:"MetaMask / EVM", tokens:[
+    {sym:"POL", name:"Polygon",  cg:"polygon-ecosystem-token", dec:18, c:"#b18cff"},
+    {sym:"USDC",name:"USD Coin", cg:"usd-coin", dec:6,  c:"#5b8cff"},
+    {sym:"USDT",name:"Tether",   cg:"tether",   dec:6,  c:"#26a17b"},
+    {sym:"DAI", name:"Dai",      cg:"dai",      dec:18, c:"#f5ac37"},
+    {sym:"LINK",name:"Chainlink",cg:"chainlink",dec:18, c:"#4a7dff"}
+  ]},
+  {id:"bnb",     fa:"BNB چین",  en:"BNB Chain", color:"#f0b90b", type:"evm", chainId:"0x38",   route:"Aggregator", wallet:"MetaMask / EVM", tokens:[
+    {sym:"BNB", name:"BNB",       cg:"binancecoin", dec:18, c:"#f0b90b"},
+    {sym:"USDT",name:"Tether",    cg:"tether",      dec:18, c:"#26a17b"},
+    {sym:"USDC",name:"USD Coin",  cg:"usd-coin",    dec:18, c:"#5b8cff"},
+    {sym:"CAKE",name:"PancakeSwap",cg:"pancakeswap-token", dec:18, c:"#ff9ecf"}
+  ]},
+  {id:"tron",    fa:"ترون",     en:"Tron",      color:"#ff5c6c", type:"tron", route:"Aggregator", wallet:"TronLink", tokens:[
+    {sym:"TRX", name:"Tron",     cg:"tron",   dec:6, c:"#ff5c6c"},
+    {sym:"USDT",name:"Tether TRC20", cg:"tether", dec:6, c:"#26a17b"},
+    {sym:"USDD",name:"USDD",     cg:"usdd",   dec:18, c:"#7dd8c3"}
+  ]}
+];
+var FEE = 0.01;
+/* Snapshot from CoinGecko at build time (2027-01-01 20:21 UTC); replaced by live data on load. */
+var prices = {
+  "solana":{usd:60.64,chg:2.09},"ethereum":{usd:1609.04,chg:1.42},"usd-coin":{usd:0.9998,chg:0.01},
+  "tether":{usd:0.9993,chg:0.02},"bonk":{usd:0.0000019,chg:0.32},"jupiter-exchange-solana":{usd:0.1952,chg:3.95},
+  "dai":{usd:1,chg:0.02},"chainlink":{usd:7.51,chg:1.58},"uniswap":{usd:4.8,chg:0.07},
+  "arbitrum":{usd:0.09442,chg:-0.22},"polygon-ecosystem-token":{usd:0.0552,chg:-0.5},
+  "binancecoin":{usd:463.33,chg:0.65},"pancakeswap-token":{usd:1.47,chg:-1.15},
+  "tron":{usd:0.28683,chg:0.06},"usdd":{usd:0.99847,chg:-0.05}
+};
+var livePrices = false;
+var state = { net: NETWORKS[0], from: "SOL", to: "USDC", slip: 0.5, days: 7,
+              wallets: {}, jupQuote: null, alerts: [], chartPts: [] };
+
+function $(id){ return document.getElementById(id); }
+function tokenOf(sym){ for (var i=0;i<state.net.tokens.length;i++) if (state.net.tokens[i].sym===sym) return state.net.tokens[i]; return state.net.tokens[0]; }
+function priceOf(tok){ var p = prices[tok.cg]; return p ? p.usd : null; }
+function fmt(n, maxFrac){
+  if (n===null || n===undefined || !isFinite(n)) return "—";
+  if (n!==0 && Math.abs(n)<0.0001) return n.toPrecision(3);
+  return n.toLocaleString("en-US",{maximumFractionDigits:(maxFrac===undefined?6:maxFrac), minimumFractionDigits:0});
+}
+function fmtUsd(n){
+  if (n===null || !isFinite(n)) return "—";
+  if (n!==0 && Math.abs(n)<0.01) return "$"+n.toPrecision(3);
+  return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+var toastTimer=null;
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},3400);
+  if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.notificationOccurred("success"); }catch(e){} }
+}
+
+/* ---------- Networks UI ---------- */
+function renderNetworks(){
+  var box=$("networks"); box.innerHTML="";
+  NETWORKS.forEach(function(n){
+    var b=document.createElement("button"); b.type="button";
+    b.className="net-btn"+(n.id===state.net.id?" active":"");
+    b.innerHTML='<span class="nd" style="background:'+n.color+'"></span>'+n.fa+' <small>'+n.en+'</small>';
+    b.onclick=function(){ selectNetwork(n); };
+    box.appendChild(b);
+  });
+  var grid=$("netGrid"); grid.innerHTML="";
+  NETWORKS.forEach(function(n){
+    var c=document.createElement("button"); c.type="button"; c.className="net-card";
+    c.innerHTML='<span class="nd" style="background:'+n.color+'"></span><b>'+n.fa+'</b>'+
+      '<small>'+n.en+' · '+n.tokens.map(function(t){return t.sym;}).join(" · ")+'</small>'+
+      '<small>Wallet: '+n.wallet+'</small>';
+    c.onclick=function(){ selectNetwork(n); document.getElementById("swap").scrollIntoView({behavior:"smooth"}); };
+    grid.appendChild(c);
+  });
+}
+function fillTokenSelect(sel, selected){
+  sel.innerHTML="";
+  state.net.tokens.forEach(function(t){
+    var o=document.createElement("option"); o.value=t.sym; o.textContent=t.sym;
+    if (t.sym===selected) o.selected=true;
+    sel.appendChild(o);
+  });
+}
+function selectNetwork(n){
+  state.net=n; state.jupQuote=null;
+  state.from=n.tokens[0].sym;
+  state.to=(n.tokens[1]||n.tokens[0]).sym;
+  renderNetworks();
+  fillTokenSelect($("fromToken"),state.from);
+  fillTokenSelect($("toToken"),state.to);
+  $("swapSub").textContent="شبکه‌ی "+n.fa+" ("+n.en+") — مسیر: "+n.route+" · کیف پول: "+n.wallet;
+  $("routeTag").textContent=n.route;
+  updateWalletBtn(); updateQuote(); loadChart();
+}
+
+/* ---------- Quote ---------- */
+var jupTimer=null;
+function updateQuote(){
+  var from=tokenOf(state.from), to=tokenOf(state.to);
+  $("fromIc").textContent=from.sym.charAt(0); $("fromIc").style.background=from.c;
+  $("toIc").textContent=to.sym.charAt(0); $("toIc").style.background=to.c;
+  var amt=parseFloat($("fromAmount").value);
+  var pf=priceOf(from), pt=priceOf(to);
+  $("fromUsd").textContent = (isFinite(amt)&&pf) ? "≈ "+fmtUsd(amt*pf) : "≈ $—";
+  if (!isFinite(amt)||amt<=0||!pf||!pt||from.sym===to.sym){
+    $("toAmount").value=""; $("toUsd").textContent="≈ $—";
+    $("rateLine").textContent = (pf&&pt&&from.sym!==to.sym) ? "1 "+from.sym+" ≈ "+fmt(pf/pt)+" "+to.sym : "—";
+    $("feeLine").textContent="—"; $("minLine").textContent="—"; $("impactLine").textContent="—";
+    $("swapBtn").disabled = !(isFinite(amt)&&amt>0&&from.sym!==to.sym);
+    if (from.sym===to.sym) $("rateLine").textContent="دو توکن متفاوت انتخاب کن";
+    updateChartHead(); return;
+  }
+  $("swapBtn").disabled=false;
+  var gross, impact=null, source="estimate";
+  if (state.net.type==="solana" && state.jupQuote && state.jupQuote.key===quoteKey(amt)){
+    gross=state.jupQuote.out; impact=state.jupQuote.impact; source="Jupiter";
+  } else {
+    gross=amt*pf/pt;
+  }
+  var feeAmt=gross*FEE, received=gross-feeAmt;
+  var minReceived=received*(1-state.slip/100);
+  $("toAmount").value=fmt(received);
+  $("toUsd").textContent="≈ "+fmtUsd(received*pt)+(source==="Jupiter"?" · Jupiter quote":" · تخمینی");
+  $("rateLine").textContent="1 "+from.sym+" ≈ "+fmt(pf/pt)+" "+to.sym;
+  $("feeLine").textContent=fmt(feeAmt)+" "+to.sym+" ("+fmtUsd(feeAmt*pt)+")";
+  $("minLine").textContent=fmt(minReceived)+" "+to.sym;
+  $("impactLine").textContent=(impact===null||impact===undefined)?"—":fmt(impact,3)+"%";
+  updateChartHead();
+  if (state.net.type==="solana") scheduleJupiter(amt);
+}
+function quoteKey(amt){ return state.from+">"+state.to+":"+amt+":"+state.slip; }
+function scheduleJupiter(amt){
+  clearTimeout(jupTimer);
+  jupTimer=setTimeout(function(){ fetchJupiter(amt); },450);
+}
+function fetchJupiter(amt){
+  var from=tokenOf(state.from), to=tokenOf(state.to);
+  if (!from.mint||!to.mint) return;
+  var amountRaw=Math.round(amt*Math.pow(10,from.dec));
+  if (amountRaw<=0) return;
+  var qs="inputMint="+from.mint+"&outputMint="+to.mint+"&amount="+amountRaw+"&slippageBps="+Math.round(state.slip*100);
+  var urls=["https://lite-api.jup.ag/swap/v1/quote?"+qs, "https://quote-api.jup.ag/v6/quote?"+qs];
+  var key=quoteKey(amt);
+  (function tryUrl(i){
+    if (i>=urls.length) return;
+    fetch(urls[i]).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){
+      if (!d || !d.outAmount) throw new Error("no quote");
+      state.jupQuote={key:key, out:parseFloat(d.outAmount)/Math.pow(10,to.dec),
+                      impact:(d.priceImpactPct!==undefined?parseFloat(d.priceImpactPct)*100:null)};
+      if (quoteKey(parseFloat($("fromAmount").value))===key) updateQuoteNoFetch();
+    }).catch(function(){ tryUrl(i+1); });
+  })(0);
+}
+function updateQuoteNoFetch(){ var q=state.jupQuote; updateQuote(); state.jupQuote=q; }
+
+/* ---------- Live prices ---------- */
+function allCgIds(){
+  var seen={}, ids=[];
+  NETWORKS.forEach(function(n){ n.tokens.forEach(function(t){ if(!seen[t.cg]){seen[t.cg]=1;ids.push(t.cg);} }); });
+  return ids;
+}
+function fetchPrices(){
+  var url="https://api.coingecko.com/api/v3/simple/price?ids="+allCgIds().join(",")+"&vs_currencies=usd&include_24hr_change=true";
+  fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(d){
+    var any=false;
+    Object.keys(d).forEach(function(id){
+      if (d[id] && typeof d[id].usd==="number"){ prices[id]={usd:d[id].usd, chg:d[id].usd_24h_change||0}; any=true; }
+    });
+    if (any){
+      livePrices=true;
+      var now=new Date();
+      $("priceStatus").textContent="قیمت زنده · آخرین به‌روزرسانی "+now.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+      $("pricesTitle").innerHTML='قیمت‌های زنده <span class="en">LIVE PRICES</span>';
+      $("pricesSub").textContent="هر ۶۰ ثانیه از CoinGecko به‌روز می‌شود. روی هر توکن بزن تا در سواپ انتخاب شود.";
+      renderPrices(); updateQuote(); checkAlerts();
+    }
+  }).catch(function(){
+    if (!livePrices){ $("priceStatus").textContent="قیمت آغازین ذخیره‌شده (2027-01-01 20:21 UTC) · اتصال زنده برقرار نشد، دوباره تلاش می‌شود";
+      $("pricesTitle").innerHTML='قیمت‌های ذخیره‌شده <span class="en">STORED PRICES</span>';
+      $("pricesSub").textContent="اتصال زنده برقرار نشد؛ قیمت‌های ذخیره‌شده‌ی 2027-01-01 20:21 UTC نمایش داده می‌شود و تلاش برای اتصال ادامه دارد."; }
+  });
+}
+function renderPrices(){
+  var seen={}, rows=[];
+  NETWORKS.forEach(function(n){ n.tokens.forEach(function(t){ if(!seen[t.sym+t.cg]){seen[t.sym+t.cg]=1;rows.push({t:t,net:n});} }); });
+  var box=$("priceList"); box.innerHTML="";
+  rows.forEach(function(r){
+    var p=prices[r.t.cg];
+    var b=document.createElement("button"); b.type="button"; b.className="price-row";
+    var chg=p?p.chg:0;
+    b.innerHTML='<span class="tok-ic" style="background:'+r.t.c+'">'+r.t.sym.charAt(0)+'</span>'+
+      '<span class="nm"><b>'+r.t.sym+'</b><small>'+r.t.name+' · '+r.net.fa+'</small></span>'+
+      '<span class="pv"><b>'+(p?fmtUsd(p.usd):"—")+'</b><small class="'+(chg>=0?"up":"down")+'">'+(chg>=0?"+":"")+fmt(chg,2)+'%</small></span>';
+    b.onclick=function(){
+      if (state.net.id!==r.net.id) selectNetwork(r.net);
+      state.from=r.t.sym;
+      if (state.to===state.from) state.to=(state.net.tokens.filter(function(x){return x.sym!==state.from;})[0]||state.net.tokens[0]).sym;
+      fillTokenSelect($("fromToken"),state.from); fillTokenSelect($("toToken"),state.to);
+      state.jupQuote=null; updateQuote(); loadChart();
+      document.getElementById("swap").scrollIntoView({behavior:"smooth"});
+    };
+    box.appendChild(b);
+  });
+}
+
+/* ---------- Chart ---------- */
+function updateChartHead(){
+  var from=tokenOf(state.from), p=prices[from.cg];
+  $("chartTitle").textContent=from.sym+" / USD";
+  $("chartPrice").textContent=p?fmtUsd(p.usd):"—";
+  if (p){ $("chartChg").textContent=(p.chg>=0?"+":"")+fmt(p.chg,2)+"% (24h)"; $("chartChg").className="chg "+(p.chg>=0?"up":"down"); }
+}
+function loadChart(){
+  var from=tokenOf(state.from);
+  updateChartHead();
+  var url="https://api.coingecko.com/api/v3/coins/"+from.cg+"/market_chart?vs_currency=usd&days="+state.days;
+  fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(d){
+    if (!d.prices || !d.prices.length) throw new Error("empty");
+    state.chartPts=d.prices.map(function(x){ return {t:x[0], v:x[1]}; });
+    drawChart(null);
+  }).catch(function(){
+    state.chartPts=[]; drawChart(null);
+    $("chartHover").textContent="داده‌ی نمودار فعلاً در دسترس نیست";
+  });
+}
+function drawChart(hoverIdx){
+  var cv=$("chart"), dpr=window.devicePixelRatio||1;
+  var w=cv.clientWidth, h=cv.clientHeight;
+  if (!w) return;
+  cv.width=w*dpr; cv.height=h*dpr;
+  var ctx=cv.getContext("2d"); ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+  var pts=state.chartPts;
+  if (!pts.length){
+    ctx.fillStyle="#62636e"; ctx.font="14px Vazirmatn,Tahoma"; ctx.textAlign="center";
+    ctx.fillText("نمودار در حال بارگذاری…", w/2, h/2); return;
+  }
+  var min=Infinity,max=-Infinity;
+  pts.forEach(function(p){ if(p.v<min)min=p.v; if(p.v>max)max=p.v; });
+  var pad=(max-min)*0.08||max*0.01||1; min-=pad; max+=pad;
+  var X=function(i){ return 6+(w-12)*i/(pts.length-1); };
+  var Y=function(v){ return 10+(h-24)*(1-(v-min)/(max-min)); };
+  ctx.strokeStyle="#23242c"; ctx.lineWidth=1;
+  for (var g=0;g<4;g++){ var y=10+(h-24)*g/3; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+  var rising=pts[pts.length-1].v>=pts[0].v;
+  var col=rising?"#14f195":"#ff5c6c";
+  ctx.beginPath();
+  pts.forEach(function(p,i){ if(i===0)ctx.moveTo(X(i),Y(p.v)); else ctx.lineTo(X(i),Y(p.v)); });
+  ctx.strokeStyle=col; ctx.lineWidth=2.2; ctx.lineJoin="round"; ctx.stroke();
+  ctx.lineTo(X(pts.length-1),h); ctx.lineTo(X(0),h); ctx.closePath();
+  ctx.fillStyle=rising?"rgba(20,241,149,.10)":"rgba(255,92,108,.10)"; ctx.fill();
+  if (hoverIdx!==null && pts[hoverIdx]){
+    var p=pts[hoverIdx];
+    ctx.strokeStyle="#3a3b47"; ctx.beginPath(); ctx.moveTo(X(hoverIdx),0); ctx.lineTo(X(hoverIdx),h); ctx.stroke();
+    ctx.fillStyle=col; ctx.beginPath(); ctx.arc(X(hoverIdx),Y(p.v),4.5,0,Math.PI*2); ctx.fill();
+    $("chartHover").textContent=fmtUsd(p.v)+" · "+new Date(p.t).toLocaleString("fa-IR",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  }
+  $("chartMin").textContent="کمینه "+fmtUsd(min+pad);
+  $("chartMax").textContent="بیشینه "+fmtUsd(max-pad);
+}
+$("chart").addEventListener("pointermove",function(e){
+  if (!state.chartPts.length) return;
+  var r=e.target.getBoundingClientRect();
+  var i=Math.round((e.clientX-r.left-6)/(r.width-12)*(state.chartPts.length-1));
+  i=Math.max(0,Math.min(state.chartPts.length-1,i));
+  drawChart(i);
+});
+window.addEventListener("resize",function(){ drawChart(null); });
+
+/* ---------- Wallets ---------- */
+function shortAddr(a){ return a ? a.slice(0,4)+"…"+a.slice(-4) : ""; }
+function currentWallet(){ return state.wallets[state.net.type]||null; }
+function updateWalletBtn(){
+  var w=currentWallet(), b=$("walletBtn");
+  if (w){ b.textContent=shortAddr(w); b.classList.add("connected"); }
+  else { b.textContent="اتصال کیف پول"; b.classList.remove("connected"); }
+  $("connectBtn2").textContent=w ? ("متصل: "+shortAddr(w)+" · "+state.net.wallet) : ("اتصال "+state.net.wallet);
+}
+function connectWallet(){
+  var type=state.net.type;
+  if (type==="solana"){
+    var provider=(window.phantom&&window.phantom.solana)||window.solana;
+    if (!provider || !provider.isPhantom){
+      toast("Phantom پیدا نشد؛ این صفحه را در مرورگر Phantom یا با افزونه‌ی آن باز کن.");
+      window.open("https://phantom.app/","_blank"); return;
+    }
+    provider.connect().then(function(res){
+      state.wallets.solana=res.publicKey.toString();
+      updateWalletBtn(); toast("کیف پول سولانا وصل شد: "+shortAddr(state.wallets.solana));
+    }).catch(function(){ toast("اتصال لغو شد."); });
+  } else if (type==="evm"){
+    if (!window.ethereum){ toast("کیف پول EVM پیدا نشد؛ MetaMask یا مشابه آن را نصب کن."); window.open("https://metamask.io/","_blank"); return; }
+    window.ethereum.request({method:"eth_requestAccounts"}).then(function(accs){
+      state.wallets.evm=accs[0]; updateWalletBtn();
+      toast("کیف پول وصل شد: "+shortAddr(accs[0]));
+      if (state.net.chainId){
+        window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:state.net.chainId}]})
+        .catch(function(){ toast("شبکه را در کیف پولت دستی به "+state.net.en+" عوض کن."); });
+      }
+    }).catch(function(){ toast("اتصال لغو شد."); });
+  } else if (type==="tron"){
+    if (!window.tronLink){ toast("TronLink پیدا نشد؛ افزونه‌ی TronLink را نصب کن."); window.open("https://www.tronlink.org/","_blank"); return; }
+    window.tronLink.request({method:"tron_requestAccounts"}).then(function(){
+      var addr=window.tronWeb && window.tronWeb.defaultAddress && window.tronWeb.defaultAddress.base58;
+      if (addr){ state.wallets.tron=addr; updateWalletBtn(); toast("TronLink وصل شد: "+shortAddr(addr)); }
+      else toast("در TronLink حساب را تأیید کن و دوباره بزن.");
+    }).catch(function(){ toast("اتصال لغو شد."); });
+  }
+}
+$("walletBtn").onclick=connectWallet;
+$("connectBtn2").onclick=connectWallet;
+
+/* ---------- Swap confirm / sendData ---------- */
+function swapIntent(){
+  var amt=parseFloat($("fromAmount").value);
+  return {
+    type:"agentswap_swap_intent", version:1,
+    network:state.net.id, network_name:state.net.en,
+    from_token:state.from, to_token:state.to,
+    from_contract:tokenOf(state.from).contract||tokenOf(state.from).mint||null,
+    to_contract:tokenOf(state.to).contract||tokenOf(state.to).mint||null,
+    amount_in:amt, estimated_out:parseFloat($("toAmount").value)||null,
+    fee_percent:1, slippage_percent:state.slip,
+    route:state.net.route,
+    wallet:currentWallet(),
+    telegram_user_id: tgUser ? tgUser.id : null,
+    referrer: (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || null,
+    ts:Date.now()
+  };
+}
+$("swapBtn").onclick=function(){
+  var amt=parseFloat($("fromAmount").value);
+  if (!isFinite(amt)||amt<=0){ toast("اول مقدار را وارد کن."); return; }
+  if (state.from===state.to){ toast("دو توکن متفاوت انتخاب کن."); return; }
+  var intent=swapIntent();
+  var rows=[
+    ["شبکه · Network", state.net.fa+" ("+state.net.en+")"],
+    ["پرداخت · Pay", fmt(amt)+" "+state.from],
+    ["دریافت تخمینی · Receive", $("toAmount").value+" "+state.to],
+    ["کارمزد · Fee (1%)", $("feeLine").textContent],
+    ["حداقل دریافتی · Min.", $("minLine").textContent],
+    ["مسیر · Route", state.net.route],
+    ["کیف پول · Wallet", currentWallet()?shortAddr(currentWallet()):"هنوز وصل نشده"]
+  ];
+  $("modalBody").innerHTML=rows.map(function(r){
+    return '<div class="row"><span>'+r[0]+'</span><b class="num">'+r[1]+'</b></div>';
+  }).join("");
+  $("modalBg").classList.add("open");
+  $("modalConfirm").onclick=function(){
+    $("modalBg").classList.remove("open");
+    if (!currentWallet()){ toast("اول کیف پول "+state.net.wallet+" را وصل کن تا خودت امضا کنی."); connectWallet(); return; }
+    if (tg && tg.sendData){
+      try { tg.sendData(JSON.stringify(intent)); toast("قصد سواپ به ربات فرستاده شد ✅"); return; }
+      catch(e){}
+    }
+    copyText(JSON.stringify(intent,null,2));
+    toast("قصد سواپ کپی شد؛ در ربات AgentSwap پیستش کن تا ادامه دهیم.");
+  };
+};
+$("modalCancel").onclick=function(){ $("modalBg").classList.remove("open"); };
+$("modalBg").addEventListener("click",function(e){ if(e.target===this) this.classList.remove("open"); });
+
+/* ---------- Controls ---------- */
+$("fromToken").onchange=function(){ state.from=this.value; state.jupQuote=null; updateQuote(); loadChart(); };
+$("toToken").onchange=function(){ state.to=this.value; state.jupQuote=null; updateQuote(); };
+$("fromAmount").addEventListener("input",function(){ updateQuote(); });
+$("flipBtn").onclick=function(){
+  var t=state.from; state.from=state.to; state.to=t; state.jupQuote=null;
+  fillTokenSelect($("fromToken"),state.from); fillTokenSelect($("toToken"),state.to);
+  updateQuote(); loadChart();
+};
+$("slipBox").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  state.slip=parseFloat(b.dataset.slip); state.jupQuote=null;
+  Array.prototype.forEach.call(this.children,function(x){ x.classList.toggle("active",x===b); });
+  updateQuote();
+});
+$("tfBox").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  state.days=parseInt(b.dataset.days,10);
+  Array.prototype.forEach.call(this.children,function(x){ x.classList.toggle("active",x===b); });
+  loadChart();
+});
+
+/* ---------- Custom token by contract (DexScreener) ---------- */
+var DEX_CHAIN={solana:"solana",ethereum:"ethereum",base:"base",arbitrum:"arbitrum",polygon:"polygon",bnb:"bsc",tron:"tron"};
+$("addCustom").onclick=function(){
+  var addr=$("customAddr").value.trim();
+  if (addr.length<20){ toast("آدرس قرارداد معتبر وارد کن."); return; }
+  toast("در حال پیدا کردن توکن…");
+  fetch("https://api.dexscreener.com/latest/dex/tokens/"+encodeURIComponent(addr))
+  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(d){
+    var pairs=(d.pairs||[]).filter(function(x){ return x.chainId===DEX_CHAIN[state.net.id]; });
+    if (!pairs.length) pairs=d.pairs||[];
+    if (!pairs.length) throw new Error("not found");
+    pairs.sort(function(a,b){ return ((b.liquidity&&b.liquidity.usd)||0)-((a.liquidity&&a.liquidity.usd)||0); });
+    var pair=pairs[0], base=pair.baseToken||{};
+    var isBase=(base.address||"").toLowerCase()===addr.toLowerCase();
+    var info=isBase?base:(pair.quoteToken||base);
+    var sym=(info.symbol||"TOKEN").toUpperCase().slice(0,12);
+    var key="custom:"+addr;
+    var usd=parseFloat(pair.priceUsd);
+    if (isBase && isFinite(usd)) prices[key]={usd:usd,chg:(pair.priceChange&&pair.priceChange.h24)||0};
+    var existing=state.net.tokens.filter(function(t){return t.sym===sym;})[0];
+    if (!existing){
+      state.net.tokens.push({sym:sym,name:info.name||sym,cg:key,dec:6,mint:addr,contract:addr,c:"#14f195"});
+    } else { existing.cg=key; existing.mint=addr; existing.contract=addr; }
+    state.to=sym; state.jupQuote=null;
+    fillTokenSelect($("fromToken"),state.from); fillTokenSelect($("toToken"),state.to);
+    $("customAddr").value=""; updateQuote(); renderPrices();
+    toast("توکن "+sym+" اضافه شد ✅");
+  }).catch(function(){ toast("توکن با این آدرس روی شبکه‌ی "+state.net.fa+" پیدا نشد."); });
+};
+
+/* ---------- Alerts (in-session) ---------- */
+function fillAlertTokens(){
+  var seen={}, sel=$("alertToken"); sel.innerHTML="";
+  NETWORKS.forEach(function(n){ n.tokens.forEach(function(t){
+    if (seen[t.cg]) return; seen[t.cg]=1;
+    var o=document.createElement("option"); o.value=t.cg; o.textContent=t.sym+" — "+t.name; o.dataset.sym=t.sym;
+    sel.appendChild(o);
+  }); });
+}
+function renderAlerts(){
+  var box=$("alertList");
+  if (!state.alerts.length){
+    box.innerHTML='<div class="empty">هنوز هشداری نداری.<br>مثلاً: SOL بالاتر از 200 دلار</div>'; return;
+  }
+  box.innerHTML="";
+  state.alerts.forEach(function(a,idx){
+    var p=prices[a.cg];
+    var d=document.createElement("div"); d.className="alert-item"+(a.hit?" hit":"");
+    d.innerHTML='<span class="grow"><b class="num">'+a.sym+'</b> '+(a.cond==="above"?"بالاتر از":"پایین‌تر از")+
+      ' <b class="num">'+fmtUsd(a.target)+'</b>'+(p?' · الان <span class="num">'+fmtUsd(p.usd)+'</span>':'')+
+      (a.hit?' · <b style="color:var(--amber)">رسید! 🎯</b>':'')+'</span>';
+    var del=document.createElement("button"); del.type="button"; del.className="del"; del.textContent="حذف";
+    del.onclick=function(){ state.alerts.splice(idx,1); renderAlerts(); };
+    d.appendChild(del); box.appendChild(d);
+  });
+}
+function checkAlerts(){
+  var changed=false;
+  state.alerts.forEach(function(a){
+    var p=prices[a.cg]; if(!p||a.hit) return;
+    if ((a.cond==="above"&&p.usd>=a.target)||(a.cond==="below"&&p.usd<=a.target)){
+      a.hit=true; changed=true;
+      toast("🎯 هشدار قیمت: "+a.sym+" به "+fmtUsd(p.usd)+" رسید");
+      if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.notificationOccurred("warning"); }catch(e){} }
+    }
+  });
+  if (changed) renderAlerts(); else if (state.alerts.length) renderAlerts();
+}
+$("addAlert").onclick=function(){
+  var sel=$("alertToken"), target=parseFloat($("alertPrice").value);
+  if (!isFinite(target)||target<=0){ toast("قیمت هدف معتبر وارد کن."); return; }
+  state.alerts.push({cg:sel.value, sym:sel.options[sel.selectedIndex].dataset.sym,
+                     cond:$("alertCond").value, target:target, hit:false});
+  $("alertPrice").value=""; renderAlerts(); checkAlerts();
+  toast("هشدار ثبت شد 🔔");
+};
+
+/* ---------- Referral ---------- */
+function setupReferral(){
+  var uid=tgUser ? tgUser.id : null;
+  var link="https://t.me/agentswapbot?start=ref_"+(uid||"YOUR_ID");
+  $("refLink").value=link;
+  $("refNote").textContent=uid
+    ? ("آیدی تلگرام تو: "+uid+" — لینک اختصاصی‌ات آماده است.")
+    : "این صفحه را از داخل ربات AgentSwap باز کن تا آیدی تلگرامت خودکار در لینک قرار بگیرد.";
+  $("shareRef").href="https://t.me/share/url?url="+encodeURIComponent(link)+
+    "&text="+encodeURIComponent("با AgentSwap روی ۷ شبکه سواپ کن — سولانا، اتریوم، Base، آربیتروم، پالیگان، BNB و ترون 👇");
+}
+function copyText(txt){
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt);
+  var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta);
+  ta.select(); try{document.execCommand("copy");}catch(e){} ta.remove();
+  return Promise.resolve();
+}
+$("copyRef").onclick=function(){ copyText($("refLink").value).then(function(){ toast("لینک دعوت کپی شد ✅"); }); };
+
+/* ---------- Download single-file HTML ---------- */
+$("downloadBtn").onclick=function(){
+  var blob=new Blob(["<!doctype html>\n"+document.documentElement.outerHTML],{type:"text/html"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="agentswap.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+  toast("فایل agentswap.html دانلود شد.");
+};
+
+/* ---------- Bottom nav active state ---------- */
+var navLinks=document.querySelectorAll(".bottom-nav a");
+navLinks.forEach(function(a){ a.addEventListener("click",function(){
+  navLinks.forEach(function(x){ x.classList.remove("active"); }); a.classList.add("active");
+}); });
+
+/* ---------- Init ---------- */
+renderNetworks();
+fillTokenSelect($("fromToken"),state.from);
+fillTokenSelect($("toToken"),state.to);
+fillAlertTokens();
+renderPrices(); renderAlerts(); setupReferral();
+updateWalletBtn(); updateQuote(); loadChart(); fetchPrices();
+setInterval(fetchPrices,60000);
+</script>
+</body>
+</html>
