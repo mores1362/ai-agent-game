@@ -261,7 +261,7 @@
 
   <div id="hud" dir="rtl">
     <div class="stat mined"><div class="v" id="hudMined">0.00</div><div class="k">⛏️ ماین‌شده</div></div>
-    <div class="stat rate"><div class="v" id="hudRate">25/h</div><div class="k">سرعت ماین</div></div>
+    <div class="stat rate"><div class="v" id="hudRate">5/h</div><div class="k">سرعت ماین</div></div>
     <div class="stat"><div class="v" id="hudCap">4h</div><div class="k">ظرفیت معدن</div></div>
     <div class="stat"><div class="v" id="hudFull">4:00:00</div><div class="k">تا پر شدن</div></div>
     <button class="icon-btn" id="soundBtn" aria-label="صدا / Sound">🔊</button>
@@ -270,7 +270,7 @@
   <div id="panel" dir="rtl">
     <div id="panelTop">
       <span>🗄️ ظرفیت معدن <span class="en">Storage</span></span>
-      <span id="capText"><b>0.00</b> / 100 AGENT</span>
+      <span id="capText"><b>0.00</b> / 20 AGENT</span>
     </div>
     <div id="capBar"><div id="capFill"></div></div>
     <div id="boostLine"></div>
@@ -284,8 +284,8 @@
   <div id="msgLine" dir="rtl"></div>
 
   <footer dir="rtl">
-    معدنچی خودکار ماین می‌کنه (پایه: ۲۵ AGENT در ساعت)؛ وقتی ظرفیت پر بشه ماین می‌ایسته تا جمع‌آوری کنی. این بازی سود یا برگشت پول را تضمین نمی‌کند؛ ارزش توکن به بازار بستگی دارد.
-    <span class="en">Your miner works automatically (base 25 AGENT/hour); when storage is full, mining stops until you collect. No guaranteed returns — token value depends on the market.</span>
+    معدنچی خودکار ماین می‌کنه (پایه: ۵ AGENT در ساعت)؛ وقتی ظرفیت پر بشه ماین می‌ایسته تا جمع‌آوری کنی. این بازی سود یا برگشت پول را تضمین نمی‌کند؛ ارزش توکن به بازار بستگی دارد.
+    <span class="en">Your miner works automatically (base 5 AGENT/hour); when storage is full, mining stops until you collect. No guaranteed returns — token value depends on the market.</span>
   </footer>
 </div>
 
@@ -312,11 +312,11 @@
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Mining model ----------
-     Base rate 25 AGENT/hour. Storage holds 25 × capacityHours AGENT
-     (100 / 200 / 300), so at base speed it fills in 4 / 8 / 12 hours;
+     Base rate 5 AGENT/hour. Storage holds 5 × capacityHours AGENT
+     (20 / 40 / 60), so at base speed it fills in 4 / 8 / 12 hours;
      a speed boost fills it sooner. Accrual is timestamp-based, so it
      keeps mining while the app is closed, up to the capacity cap. */
-  var BASE_RATE = 25;                 // AGENT per hour
+  var BASE_RATE = 5;                 // AGENT per hour
   var MIN_COLLECT = 1;                // AGENT
   var KEY = "aiAgentMinerV1";
   var state = {
