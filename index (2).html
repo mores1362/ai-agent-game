@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>AI Agent Miner — معدنچی AGENT</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    background:
+      radial-gradient(120% 70% at 50% -10%, rgba(255,170,60,.17), rgba(255,170,60,0) 55%),
+      radial-gradient(90% 60% at 50% 115%, rgba(124,92,240,.15), rgba(124,92,240,0) 60%),
+      linear-gradient(180deg, #1e150e, #130e09 55%, #0d0a07);
+    color: #f5ead9;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    user-select: none; -webkit-user-select: none;
+  }
+  #app { height: 100%; display: flex; flex-direction: column; max-width: 980px; margin: 0 auto; }
+
+  /* ---------- HUD ---------- */
+  #hud { display: flex; align-items: stretch; gap: 8px; padding: 10px 12px 0; }
+  .stat {
+    flex: 1; min-width: 0; overflow: hidden; text-align: center;
+    background: linear-gradient(180deg, rgba(255,226,180,.11), rgba(255,226,180,.04));
+    border: 1px solid rgba(255,226,180,.17); border-radius: 16px; padding: 8px 4px 9px;
+    box-shadow: inset 0 1px 0 rgba(255,240,210,.14), 0 8px 20px rgba(0,0,0,.35);
+  }
+  .stat .v { font-size: clamp(15px, 4.4vw, 23px); font-weight: 900; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .stat .k { font-size: 11px; color: #c8ab84; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat.mined .v { color: #ffd23e; text-shadow: 0 0 16px rgba(255,210,62,.5); }
+  .stat.rate .v { color: #3ef2b0; text-shadow: 0 0 16px rgba(62,242,176,.45); }
+  .icon-btn {
+    flex: 0 0 48px; border-radius: 16px; border: 1px solid rgba(255,226,180,.18);
+    background: linear-gradient(180deg, rgba(255,226,180,.12), rgba(255,226,180,.04));
+    color: #f5ead9; font-size: 19px; cursor: pointer;
+    display: grid; place-items: center; min-height: 48px; font-family: inherit;
+    box-shadow: inset 0 1px 0 rgba(255,240,210,.14), 0 8px 20px rgba(0,0,0,.35);
+  }
+  .icon-btn:active { background: rgba(255,226,180,.16); }
+  @media (max-width: 560px) {
+    #hud { gap: 5px; padding: 8px 8px 0; }
+    .icon-btn { flex-basis: 40px; min-height: 44px; font-size: 16px; }
+    .stat .k { font-size: 10.5px; }
+    #stage { margin: 8px 8px 0; }
+    #panel { margin: 8px 8px 0; }
+    #controls { padding: 10px 8px; }
+  }
+
+  /* ---------- Stage ---------- */
+  #stage { position: relative; flex: 1; min-height: 240px; margin: 12px 12px 0; border-radius: 26px; overflow: hidden;
+    border: 1px solid rgba(255,210,62,.30); background: #241a12;
+    box-shadow: 0 26px 60px rgba(0,0,0,.55), 0 0 46px rgba(255,170,60,.15), inset 0 1px 0 rgba(255,240,210,.18); }
+  #stage::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+    box-shadow: inset 0 0 90px rgba(0,0,0,.5), inset 0 -34px 54px rgba(0,0,0,.4), inset 0 18px 34px rgba(255,205,130,.07); }
+  canvas { display: block; width: 100%; height: 100%; }
+  #fullBanner {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    background: rgba(20,14,8,.82); border: 1px solid #ffd23e; color: #ffd23e;
+    font-weight: 900; font-size: clamp(13px, 3.8vw, 17px); padding: 8px 18px; border-radius: 999px;
+    white-space: nowrap; display: none; pointer-events: none; z-index: 3;
+    box-shadow: 0 0 26px rgba(255,210,62,.45), 0 10px 26px rgba(0,0,0,.45); backdrop-filter: blur(3px);
+  }
+  #fullBanner.show { display: block; }
+
+  /* ---------- Capacity panel ---------- */
+  #panel {
+    margin: 10px 12px 0; padding: 12px 14px 13px; border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255,226,180,.10), rgba(255,226,180,.04));
+    border: 1px solid rgba(255,226,180,.16);
+    box-shadow: inset 0 1px 0 rgba(255,240,210,.13), 0 10px 24px rgba(0,0,0,.35);
+  }
+  #panelTop { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; font-weight: 700; color: #e8d5b5; }
+  #panelTop .en { color: #a98d68; font-size: 11px; font-weight: 600; }
+  #capText { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #capText b { color: #ffd23e; }
+  #capBar { margin-top: 9px; height: 19px; border-radius: 999px; background: rgba(0,0,0,.5);
+    border: 1px solid rgba(255,226,180,.2); overflow: hidden;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.65), inset 0 -1px 0 rgba(255,240,210,.1); }
+  #capFill { height: 100%; width: 0%; border-radius: 999px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.20) 0 12px, rgba(255,255,255,0) 12px 24px),
+      linear-gradient(90deg, #f5a623, #ffd23e 70%, #ffe98a);
+    background-size: 24px 100%, 100% 100%;
+    box-shadow: 0 0 18px rgba(255,210,62,.55), inset 0 2px 0 rgba(255,255,255,.55);
+    transition: width .4s ease; animation: capFlow 1.1s linear infinite; }
+  #capFill.full {
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 12px, rgba(255,255,255,0) 12px 24px),
+      linear-gradient(90deg, #12b981, #3ef2b0);
+    background-size: 24px 100%, 100% 100%;
+    box-shadow: 0 0 18px rgba(62,242,176,.6), inset 0 2px 0 rgba(255,255,255,.55); }
+  @keyframes capFlow { from { background-position: 0 0, 0 0; } to { background-position: 24px 0, 0 0; } }
+  #boostLine { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #c8ab84; line-height: 1.7; }
+  #boostLine b { color: #3ef2b0; }
+  #boostLine .en { color: #a98d68; font-size: 11px; font-weight: 600; }
+
+  /* ---------- Controls ---------- */
+  #controls { display: flex; gap: 10px; padding: 12px; align-items: stretch; }
+  #collectBtn {
+    position: relative; overflow: hidden;
+    flex: 1; border: 0; cursor: pointer; font-family: inherit; border-radius: 22px;
+    background: linear-gradient(180deg, #ffe98a, #ffd23e 45%, #f5a623); color: #3a2400;
+    font-size: clamp(18px, 5.2vw, 25px); font-weight: 900; min-height: 72px;
+    box-shadow: 0 14px 34px rgba(245,166,35,.42), inset 0 2px 0 rgba(255,255,255,.65), inset 0 -4px 0 rgba(146,84,0,.35);
+    font-variant-numeric: tabular-nums;
+  }
+  #collectBtn.ready::after { content: ""; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%;
+    background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0));
+    transform: skewX(-18deg); pointer-events: none; animation: btnShine 2.4s ease-in-out infinite; }
+  @keyframes btnShine { 0% { left: -70%; } 55%, 100% { left: 130%; } }
+  #collectBtn small { display: block; font-size: 12px; font-weight: 700; color: rgba(58,36,0,.65); margin-top: 2px; }
+  #collectBtn:active:not(:disabled) { transform: translateY(2px); }
+  #collectBtn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  #collectBtn.ready { animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 12px 30px rgba(245,166,35,.35), inset 0 2px 0 rgba(255,255,255,.6); }
+    50% { box-shadow: 0 12px 44px rgba(255,210,62,.75), inset 0 2px 0 rgba(255,255,255,.6); }
+  }
+  @media (prefers-reduced-motion: reduce) { #collectBtn.ready, #collectBtn.ready::after, #capFill { animation: none; } }
+  #shopBtn {
+    flex: 0 0 118px; border: 0; cursor: pointer; font-family: inherit; border-radius: 20px;
+    background: linear-gradient(180deg, #c4b5fd, #8b6cf0 50%, #6d45e0); color: #fff;
+    font-size: 17px; font-weight: 900; min-height: 72px;
+    box-shadow: 0 14px 34px rgba(124,92,240,.48), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -4px 0 rgba(46,16,101,.4);
+    text-shadow: 0 1px 8px rgba(46,16,101,.45);
+  }
+  #shopBtn small { display: block; font-size: 11px; font-weight: 700; color: rgba(255,255,255,.75); margin-top: 2px; }
+  #shopBtn:active { transform: translateY(2px); }
+  #collectHint { padding: 0 16px 2px; text-align: center; color: #c8ab84; font-weight: 700; font-size: 12.5px; line-height: 1.8; font-variant-numeric: tabular-nums; }
+  #collectHint.warn { color: #ffb454; }
+  #msgLine { padding: 0 16px; text-align: center; color: #3ef2b0; font-weight: 700; font-size: 13.5px; line-height: 1.8; min-height: 0; }
+  #msgLine:not(:empty) { padding-bottom: 6px; }
+
+  footer { padding: 0 16px 10px; text-align: center; color: #8a7355; font-size: 11.5px; line-height: 1.8; }
+  footer .en { direction: ltr; display: block; }
+  @media (max-height: 700px) { footer { display: none; } #collectBtn, #shopBtn { min-height: 60px; } }
+
+  /* ---------- Shop ---------- */
+  .overlay {
+    position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column;
+    align-items: center; text-align: center; overflow-y: auto;
+    padding: 22px 16px calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background: rgba(16,11,7,.94); backdrop-filter: blur(3px);
+  }
+  .overlay.hidden { display: none; }
+  .overlay h1 { margin: 0 0 4px; font-size: clamp(24px, 6.5vw, 38px); font-weight: 900; line-height: 1.3;
+    background: linear-gradient(180deg, #ffe98a, #ffd23e 55%, #f5a623);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .overlay h1 .en { display: block; font-size: clamp(12px, 3.2vw, 16px); font-weight: 600; color: #c8ab84; -webkit-text-fill-color: #c8ab84; letter-spacing: .14em; text-transform: uppercase; margin-top: 2px; }
+  .overlay p { margin: 8px 0 0; color: #e8d5b5; font-size: clamp(13.5px, 3.8vw, 16px); line-height: 1.9; max-width: 560px; }
+  .overlay p .en { display: block; color: #a98d68; font-size: .86em; direction: ltr; }
+  .shop-group { width: 100%; max-width: 560px; margin-top: 18px; text-align: right; }
+  .shop-group h2 { margin: 0 2px 10px; font-size: 17px; font-weight: 900; color: #ffd23e; }
+  .shop-group h2 .en { color: #a98d68; font-size: 12px; font-weight: 600; }
+  .pack-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pack {
+    flex: 1 1 200px; text-align: center; padding: 16px 14px 14px; border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255,226,180,.12), rgba(255,226,180,.04));
+    border: 1px solid rgba(255,210,62,.38);
+    box-shadow: inset 0 1px 0 rgba(255,240,210,.15), 0 14px 30px rgba(0,0,0,.4), 0 0 24px rgba(255,190,80,.08);
+  }
+  .pack .name { font-size: 21px; font-weight: 900; line-height: 1.4; }
+  .pack .desc { font-size: 12.5px; color: #c8ab84; font-weight: 600; line-height: 1.8; min-height: 44px; }
+  .pack .price { font-size: 22px; font-weight: 900; color: #ffd23e; margin-top: 4px; font-variant-numeric: tabular-nums; text-shadow: 0 0 16px rgba(255,210,62,.5); }
+  .pack .sol { font-size: 12px; color: #a98d68; font-weight: 600; direction: ltr; font-variant-numeric: tabular-nums; }
+  .pack a.pay {
+    display: block; margin-top: 12px; text-decoration: none; border-radius: 999px;
+    background: linear-gradient(180deg, #ab9ff2, #7c5cf0); color: #fff;
+    font-size: 16px; font-weight: 900; padding: 12px 10px; min-height: 48px;
+    box-shadow: 0 8px 22px rgba(124,92,240,.45), inset 0 2px 0 rgba(255,255,255,.45);
+  }
+  .pack a.pay:active { transform: translateY(2px); }
+  .pack button.confirm {
+    width: 100%; margin-top: 8px; cursor: pointer; font-family: inherit; border-radius: 999px;
+    background: rgba(255,226,180,.10); color: #f5ead9; border: 1px solid rgba(255,226,180,.28);
+    font-size: 13.5px; font-weight: 800; padding: 10px; min-height: 44px;
+  }
+  .pack button.confirm:active { background: rgba(255,226,180,.2); }
+  .pack .owned { margin-top: 12px; color: #3ef2b0; font-weight: 900; font-size: 14.5px; min-height: 48px;
+    display: flex; align-items: center; justify-content: center; }
+  #shopSent { margin-top: 14px; color: #3ef2b0; font-weight: 700; font-size: 14px; line-height: 1.9; max-width: 560px; }
+  .ghost-btn {
+    margin-top: 16px; cursor: pointer; font-family: inherit;
+    background: rgba(255,226,180,.10); color: #f5ead9; border: 1px solid rgba(255,226,180,.28);
+    font-size: 16px; font-weight: 800; padding: 12px 30px; border-radius: 999px; min-height: 50px;
+  }
+  .ghost-btn:active { background: rgba(255,226,180,.2); }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="game"></canvas>
+    <div id="fullBanner" dir="rtl">🏆 ظرفیت معدن پر شد! جمع‌آوری کن · Storage full!</div>
+
+    <div class="overlay hidden" id="shopOverlay" dir="rtl">
+      <h1>🛒 بسته‌های معدن<span class="en">Miner Packs</span></h1>
+      <p>سرعت ماین رو بیشتر کن یا ظرفیت معدن رو بالا ببر تا دیرتر پر بشه. پرداخت با SOL به کیف پول پروژه می‌ره.
+        <span class="en">Boost your mining speed or expand storage so it fills later. Payment in SOL goes to the project wallet.</span>
+      </p>
+
+      <div class="shop-group">
+        <h2>⚡ افزایش سرعت ماین <span class="en">· Speed boost</span></h2>
+        <div class="pack-row">
+          <div class="pack" data-pack-card="speed2">
+            <div class="name">سرعت ×۲</div>
+            <div class="desc">ماین دوبرابر سریع‌تر، به مدت ۷ روز<br><span dir="ltr">2× mining for 7 days</span></div>
+            <div class="price">$0.5</div>
+            <div class="sol">≈ 0.00820 SOL</div>
+            <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.00820&amp;cluster=mainnet-beta" target="_blank" rel="noopener">👻 پرداخت با Phantom</a>
+            <button class="confirm" data-pack="speed2">✅ پرداخت کردم، در ربات ثبت کن</button>
+          </div>
+          <div class="pack" data-pack-card="speed3">
+            <div class="name">سرعت ×۳</div>
+            <div class="desc">ماین سه‌برابر سریع‌تر، به مدت ۳۰ روز<br><span dir="ltr">3× mining for 30 days</span></div>
+            <div class="price">$1.5</div>
+            <div class="sol">≈ 0.02459 SOL</div>
+            <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.02459&amp;cluster=mainnet-beta" target="_blank" rel="noopener">👻 پرداخت با Phantom</a>
+            <button class="confirm" data-pack="speed3">✅ پرداخت کردم، در ربات ثبت کن</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="shop-group">
+        <h2>🗄️ افزایش ساعت ماین (دائمی) <span class="en">· Storage, permanent</span></h2>
+        <div class="pack-row">
+          <div class="pack" data-pack-card="cap8">
+            <div class="name">ظرفیت ۸ ساعت</div>
+            <div class="desc">معدن تا ۸ ساعت ماین می‌کنه؛ دائمی<br><span dir="ltr">8h storage · permanent</span></div>
+            <div class="price">$0.3</div>
+            <div class="sol">≈ 0.00492 SOL</div>
+            <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.00492&amp;cluster=mainnet-beta" target="_blank" rel="noopener">👻 پرداخت با Phantom</a>
+            <button class="confirm" data-pack="cap8">✅ پرداخت کردم، در ربات ثبت کن</button>
+          </div>
+          <div class="pack" data-pack-card="cap12">
+            <div class="name">ظرفیت ۱۲ ساعت</div>
+            <div class="desc">معدن تا ۱۲ ساعت ماین می‌کنه؛ دائمی<br><span dir="ltr">12h storage · permanent</span></div>
+            <div class="price">$0.5</div>
+            <div class="sol">≈ 0.00820 SOL</div>
+            <a class="pay" href="https://phantom.app/ul/v1/transfer?recipient=6YsByBVrP3fPCxVCA35PpRGVribyV3owZVbbkZuV2zdZ&amp;amount=0.00820&amp;cluster=mainnet-beta" target="_blank" rel="noopener">👻 پرداخت با Phantom</a>
+            <button class="confirm" data-pack="cap12">✅ پرداخت کردم، در ربات ثبت کن</button>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size:.9em">بعد از پرداخت، دکمه‌ی «پرداخت کردم» رو بزن و هش تراکنش رو در ربات بفرست تا بسته بعد از تأیید فعال بشه.
+        <span class="en">After paying, tap “I paid” and send the transaction hash in the bot — the pack activates after verification.</span>
+      </p>
+      <div id="shopSent"></div>
+      <button class="ghost-btn" id="shopCloseBtn">✖ بستن · Close</button>
+    </div>
+  </div>
+
+  <div id="hud" dir="rtl">
+    <div class="stat mined"><div class="v" id="hudMined">0.00</div><div class="k">⛏️ ماین‌شده</div></div>
+    <div class="stat rate"><div class="v" id="hudRate">5/h</div><div class="k">سرعت ماین</div></div>
+    <div class="stat"><div class="v" id="hudCap">4h</div><div class="k">ظرفیت معدن</div></div>
+    <div class="stat"><div class="v" id="hudFull">4:00:00</div><div class="k">تا پر شدن</div></div>
+    <button class="icon-btn" id="soundBtn" aria-label="صدا / Sound">🔊</button>
+  </div>
+
+  <div id="panel" dir="rtl">
+    <div id="panelTop">
+      <span>🗄️ ظرفیت معدن <span class="en">Storage</span></span>
+      <span id="capText"><b>0.00</b> / 20 AGENT</span>
+    </div>
+    <div id="capBar"><div id="capFill"></div></div>
+    <div id="boostLine"></div>
+  </div>
+
+  <div id="controls" dir="rtl">
+    <button id="collectBtn" disabled>⛏️ جمع‌آوری<small>Collect</small></button>
+    <button id="shopBtn">🛒 فروشگاه<small>Shop · بسته‌ها</small></button>
+  </div>
+  <div id="collectHint" dir="rtl"></div>
+  <div id="msgLine" dir="rtl"></div>
+
+  <footer dir="rtl">
+    معدنچی خودکار ماین می‌کنه (پایه: ۵ AGENT در ساعت)؛ وقتی ظرفیت پر بشه ماین می‌ایسته تا جمع‌آوری کنی. این بازی سود یا برگشت پول را تضمین نمی‌کند؛ ارزش توکن به بازار بستگی دارد.
+    <span class="en">Your miner works automatically (base 5 AGENT/hour); when storage is full, mining stops until you collect. No guaranteed returns — token value depends on the market.</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Telegram WebApp ---------- */
+  var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+  if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
+  /* sendData only reaches the bot when the Mini App was launched from the
+     bot's reply-keyboard button. Outside Telegram initData is empty, and a
+     launch from an inline/menu button carries a query_id instead — in both
+     cases sendData is silently dropped, so we must not deduct tokens then. */
+  function canSendData() {
+    return !!(tg && typeof tg.sendData === "function" && tg.initData &&
+      !(tg.initDataUnsafe && tg.initDataUnsafe.query_id));
+  }
+  var OPEN_FROM_BOT_MSG = "⚠️ برای اضافه شدن به بالانس ربات، بازی رو از دکمه‌ی «⛏ Open Mine & Earn AGENT» پایین صفحه‌ی ربات باز کن (نه دکمه‌ی داخل پیام). توکن‌هات سر جاشونن. · Open the game from the bot's keyboard button below the chat so the collect reaches your bot balance.";
+
+  /* ---------- DOM ---------- */
+  function $(id) { return document.getElementById(id); }
+  var stage = $("stage"), canvas = $("game"), ctx = canvas.getContext("2d");
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Mining model ----------
+     Base rate 5 AGENT/hour. Storage holds 5 × capacityHours AGENT
+     (20 / 40 / 60), so at base speed it fills in 4 / 8 / 12 hours;
+     a speed boost fills it sooner. Accrual is timestamp-based, so it
+     keeps mining while the app is closed, up to the capacity cap. */
+  var BASE_RATE = 5;                 // AGENT per hour
+  var MIN_COLLECT = 1;                // AGENT
+  var KEY = "aiAgentMinerV1";
+  var state = {
+    stored: 0,                        // AGENT banked at anchorTs
+    anchorTs: Date.now(),
+    capacityHours: 4,                 // 4 | 8 | 12 (permanent packs)
+    speedMult: 1,                     // 1 | 2 | 3
+    speedUntil: 0,                    // epoch ms the boost ends
+    totalCollected: 0
+  };
+  var memStore = null;
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (raw) { var d = JSON.parse(raw); if (d && typeof d.anchorTs === "number") state = d; }
+    } catch (e) { if (memStore) state = memStore; }
+  }
+  function save() {
+    memStore = state;
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  load();
+
+  /* Bot-verified state can be handed in via URL params after a purchase:
+     ?cap=8|12 &speed=2|3 &speedUntil=<epoch ms>. ?reset=1 clears local state. */
+  (function applyParams() {
+    var q = {};
+    location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function (m, k, v) { q[k] = decodeURIComponent(v); });
+    if (q.reset === "1") {
+      state = { stored: 0, anchorTs: Date.now(), capacityHours: 4, speedMult: 1, speedUntil: 0, totalCollected: 0 };
+    }
+    if (q.cap === "8" || q.cap === "12") state.capacityHours = parseInt(q.cap, 10);
+    if (q.speed === "2" || q.speed === "3") {
+      state.speedMult = parseInt(q.speed, 10);
+      state.speedUntil = q.speedUntil ? parseInt(q.speedUntil, 10)
+        : Date.now() + (state.speedMult === 3 ? 30 : 7) * 24 * 3600 * 1000;
+    }
+    save();
+  })();
+
+  function capAmount() { return BASE_RATE * state.capacityHours; }
+  function boostActive(now) { return state.speedMult > 1 && now < state.speedUntil; }
+  function rateAt(now) { return BASE_RATE * (boostActive(now) ? state.speedMult : 1); }
+
+  /* AGENT accrued between two timestamps, splitting at boost expiry. */
+  function accrued(from, to) {
+    if (to <= from) return 0;
+    var total = 0, cursor = from;
+    if (state.speedMult > 1 && state.speedUntil > from && state.speedUntil < to) {
+      total += BASE_RATE * state.speedMult * (state.speedUntil - cursor) / 3600000;
+      cursor = state.speedUntil;
+    }
+    total += rateAt(cursor) * (to - cursor) / 3600000;
+    return total;
+  }
+  /* Current stored amount; also banks accrual so rate changes apply cleanly. */
+  function currentStored(now) {
+    var s = Math.min(capAmount(), state.stored + accrued(state.anchorTs, now));
+    state.stored = s;
+    state.anchorTs = now;
+    return s;
+  }
+  function isFull(now) { return currentStored(now) >= capAmount() - 1e-9; }
+  function msToFull(now) {
+    var s = currentStored(now), cap = capAmount();
+    if (s >= cap) return 0;
+    var remaining = cap - s, cursor = now;
+    if (boostActive(now)) {
+      var boostedGain = BASE_RATE * state.speedMult * (state.speedUntil - now) / 3600000;
+      if (boostedGain >= remaining) return remaining / (BASE_RATE * state.speedMult) * 3600000;
+      remaining -= boostedGain; cursor = state.speedUntil;
+    }
+    return (cursor - now) + remaining / BASE_RATE * 3600000;
+  }
+
+  /* ---------- Formatting ---------- */
+  function fmtAmount(n) { return n.toFixed(2); }
+  function fmtClock(ms) {
+    var s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    function p(x) { return (x < 10 ? "0" : "") + x; }
+    return h + ":" + p(m) + ":" + p(sec);
+  }
+  function fmtBoostLeft(ms) {
+    var h = Math.floor(ms / 3600000), d = Math.floor(h / 24);
+    if (d >= 1) return d + " روز و " + (h % 24) + " ساعت";
+    var m = Math.floor((ms % 3600000) / 60000);
+    return h + " ساعت و " + m + " دقیقه";
+  }
+
+  /* ---------- Sound (tiny WebAudio clinks, after first tap) ---------- */
+  var audio = null, soundOn = true, audioArmed = false;
+  function beep(freq, dur, type, vol, slideTo) {
+    if (!soundOn || !audioArmed) return;
+    try {
+      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === "suspended") audio.resume();
+      var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+      o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+      g.gain.setValueAtTime(vol || 0.1, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + dur);
+    } catch (e) {}
+  }
+  document.addEventListener("pointerdown", function () { audioArmed = true; }, { once: true });
+
+  /* ---------- HUD / panel ---------- */
+  var lastSave = 0;
+  function render() {
+    var now = Date.now();
+    var stored = currentStored(now), cap = capAmount(), full = stored >= cap - 1e-9;
+    var rate = rateAt(now), boosted = boostActive(now);
+    if (now - lastSave > 5000) { save(); lastSave = now; }
+
+    $("hudMined").textContent = fmtAmount(stored);
+    $("hudRate").textContent = rate + "/h" + (boosted ? " ⚡" : "");
+    $("hudCap").textContent = state.capacityHours + "h";
+    $("hudFull").textContent = full ? "پر! Full" : fmtClock(msToFull(now));
+    $("capText").innerHTML = "<b>" + fmtAmount(stored) + "</b> / " + cap + " AGENT";
+    var fill = $("capFill");
+    fill.style.width = Math.min(100, stored / cap * 100) + "%";
+    fill.className = full ? "full" : "";
+    $("fullBanner").className = full ? "show" : "";
+
+    var boost = $("boostLine");
+    if (boosted) {
+      boost.innerHTML = "⚡ بوست سرعت <b>×" + state.speedMult + "</b> فعاله · " + fmtBoostLeft(state.speedUntil - now) + " مونده" +
+        " <span class=\"en\">· " + state.speedMult + "× speed boost active</span>" +
+        (state.totalCollected > 0 ? " · مجموع جمع‌آوری: <b>" + fmtAmount(state.totalCollected) + " AGENT</b>" : "");
+    } else {
+      boost.innerHTML = "سرعت پایه " + BASE_RATE + " AGENT در ساعت · ظرفیت " + state.capacityHours + " ساعته (" + cap + " AGENT)" +
+        " <span class=\"en\">· base speed, " + state.capacityHours + "h storage</span>" +
+        (state.totalCollected > 0 ? " · مجموع جمع‌آوری: <b>" + fmtAmount(state.totalCollected) + " AGENT</b>" : "");
+    }
+
+    var btn = $("collectBtn"), hint = $("collectHint");
+    var whole = Math.floor(stored);
+    if (whole >= MIN_COLLECT) {
+      btn.disabled = false;
+      btn.className = full ? "ready" : "";
+      btn.innerHTML = "⛏️ جمع‌آوری " + whole + " AGENT<small>Collect to bot balance</small>";
+      if (canSendData()) {
+        hint.className = "";
+        hint.textContent = "✅ " + whole + " توکن کامل به بالانس ربات اضافه می‌شه" +
+          (stored - whole > 0.005 ? " · " + fmtAmount(stored - whole) + " AGENT باقی‌مانده تو معدن می‌مونه" : "") +
+          " · Minimum collect: 1 AGENT";
+      } else {
+        hint.className = "warn";
+        hint.textContent = OPEN_FROM_BOT_MSG;
+      }
+    } else {
+      btn.disabled = true;
+      btn.className = "";
+      btn.innerHTML = "⛏️ در حال ماین…<small>حداقل جمع‌آوری " + MIN_COLLECT + " AGENT · Mining…</small>";
+      hint.className = "";
+      hint.textContent = "⏳ حداقل برداشت " + MIN_COLLECT + " توکنه · " + fmtAmount(Math.max(0, MIN_COLLECT - stored)) +
+        " AGENT دیگه تا فعال شدن دکمه مونده · Collect unlocks at 1 AGENT";
+    }
+    return { stored: stored, full: full, boosted: boosted };
+  }
+
+  /* ---------- Collect ---------- */
+  function collect() {
+    var now = Date.now();
+    var stored = currentStored(now);
+    var amount = Math.floor(stored);               // whole tokens only
+    if (amount < MIN_COLLECT) {
+      $("msgLine").textContent = "⏳ حداقل برداشت " + MIN_COLLECT + " توکنه؛ هنوز " +
+        fmtAmount(Math.max(0, MIN_COLLECT - stored)) + " AGENT مونده · Minimum collect is 1 AGENT";
+      render();
+      return;
+    }
+    if (!canSendData()) {
+      /* sendData would be dropped here — keep the tokens in the mine
+         instead of deducting them without crediting the bot balance. */
+      save();
+      $("msgLine").textContent = OPEN_FROM_BOT_MSG;
+      render();
+      return;
+    }
+    state.stored = Math.max(0, stored - amount);   // keep the fractional remainder
+    state.anchorTs = now;
+    state.totalCollected += amount;
+    save();                                        // persist before sendData closes the app
+    beep(880, 0.14, "triangle", 0.12, 1320);
+    setTimeout(function () { beep(1320, 0.2, "triangle", 0.12, 1760); }, 110);
+    if (tg.HapticFeedback) { try { tg.HapticFeedback.notificationOccurred("success"); } catch (e) {} }
+    coinBurst(26);
+    var payload = JSON.stringify({ type: "miner_collect", amount: amount });
+    try {
+      tg.sendData(payload);
+      $("msgLine").textContent = "✅ " + amount + " AGENT به بالانس ربات اضافه شد · Added to your bot balance";
+    } catch (e) {
+      /* Roll back so a failed send never eats the mined tokens. */
+      state.stored += amount;
+      state.totalCollected -= amount;
+      save();
+      $("msgLine").textContent = OPEN_FROM_BOT_MSG;
+    }
+    render();
+  }
+
+  /* ---------- Shop ---------- */
+  function openShop() {
+    $("shopSent").textContent = "";
+    markOwned();
+    $("shopOverlay").classList.remove("hidden");
+    beep(740, 0.12, "triangle", 0.1, 990);
+  }
+  function closeShop() { $("shopOverlay").classList.add("hidden"); render(); }
+  function markOwned() {
+    var now = Date.now();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pack-card]"), function (card) {
+      var pack = card.getAttribute("data-pack-card");
+      var owned = (pack === "cap8" && state.capacityHours >= 8) ||
+                  (pack === "cap12" && state.capacityHours >= 12) ||
+                  (pack === "speed2" && boostActive(now) && state.speedMult >= 2) ||
+                  (pack === "speed3" && boostActive(now) && state.speedMult >= 3);
+      var old = card.querySelector(".owned");
+      if (old) old.parentNode.removeChild(old);
+      var pay = card.querySelector("a.pay"), confirm = card.querySelector("button.confirm");
+      pay.style.display = owned ? "none" : "";
+      confirm.style.display = owned ? "none" : "";
+      if (owned) {
+        var div = document.createElement("div");
+        div.className = "owned";
+        div.textContent = "✅ فعاله · Active";
+        card.appendChild(div);
+      }
+    });
+  }
+  function requestPack(pack) {
+    var payload = JSON.stringify({ type: "buy_pack", pack: pack });
+    if (canSendData()) {
+      try {
+        tg.sendData(payload);
+        $("shopSent").textContent = "✅ درخواست بسته به ربات ارسال شد؛ هش تراکنش رو در ربات بفرست تا بعد از تأیید فعال بشه. · Request sent — send your tx hash in the bot for verification.";
+        return;
+      } catch (e) {}
+    }
+    $("shopSent").textContent = "ℹ️ ثبت خرید فقط وقتی ممکنه که بازی از دکمه‌ی کیبورد پایین صفحه‌ی ربات باز شده باشه؛ بعد از پرداخت از اون دکمه وارد شو و هش تراکنش رو بفرست. · Open the game from the bot's keyboard button to confirm your purchase.";
+  }
+
+  /* ---------- Canvas scene ---------- */
+  var W = 800, H = 420;
+  function resize() {
+    var r = stage.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(300, r.width); H = Math.max(220, r.height);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+
+  var particles = [], flyingCoins = [], rocks = [], sparkles = [];
+  var time = 0, swingPhase = 0, lastPhase = 0, restBlend = 0;
+  for (var i = 0; i < 26; i++) rocks.push({ x: Math.random(), y: Math.random(), r: 6 + Math.random() * 26, shade: Math.random() });
+  for (i = 0; i < 34; i++) sparkles.push({ x: Math.random(), y: Math.random(), p: Math.random() * 6.28 });
+
+  function layout() {
+    var s = Math.max(0.62, Math.min(1.45, W / 470, H / 330));
+    var groundY = H - Math.max(44, H * 0.15);
+    var minerX = W * 0.40, crystalX = minerX + 168 * s;
+    if (crystalX > W - 70 * s) { crystalX = W - 70 * s; minerX = crystalX - 168 * s; }
+    return {
+      s: s, groundY: groundY, minerX: minerX, crystalX: crystalX,
+      cartX: Math.max(64 * s, W * 0.13), hitX: crystalX - 34 * s, hitY: groundY - 104 * s
+    };
+  }
+
+  function burst(x, y, color, n, speed) {
+    if (reducedMotion) return;
+    for (var j = 0; j < n; j++) {
+      var a = Math.random() * 6.28, v = (speed || 160) * (0.35 + Math.random() * 0.85);
+      particles.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90,
+        life: 0.45 + Math.random() * 0.4, t: 0, color: color, r: 1.8 + Math.random() * 3.2 });
+    }
+  }
+  function coinBurst(n) {
+    var L = layout();
+    burst(L.cartX, L.groundY - 56 * L.s, "#ffd23e", n, 240);
+    burst(L.crystalX, L.hitY, "#3ef2b0", Math.floor(n / 2), 200);
+  }
+  function flyCoin(L) {
+    if (reducedMotion) return;
+    flyingCoins.push({ t: 0, dur: 0.85 + Math.random() * 0.25,
+      x0: L.hitX, y0: L.hitY, x1: L.cartX, y1: L.groundY - 58 * L.s,
+      lift: 90 + Math.random() * 70, phase: Math.random() * 6.28 });
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawBackground(L) {
+    var wall = ctx.createLinearGradient(0, 0, 0, H);
+    wall.addColorStop(0, "#241811"); wall.addColorStop(0.45, "#3d2b1b"); wall.addColorStop(0.8, "#2e2013"); wall.addColorStop(1, "#1f150d");
+    ctx.fillStyle = wall; ctx.fillRect(0, 0, W, H);
+    // deep tunnel arch behind the scene
+    var archW = Math.min(W * 0.78, 660), archCx = W * 0.5;
+    ctx.beginPath();
+    ctx.moveTo(archCx - archW / 2, L.groundY);
+    ctx.lineTo(archCx - archW / 2, 170);
+    ctx.quadraticCurveTo(archCx - archW / 2, 42, archCx, 42);
+    ctx.quadraticCurveTo(archCx + archW / 2, 42, archCx + archW / 2, 170);
+    ctx.lineTo(archCx + archW / 2, L.groundY);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(0,0,0,.30)"; ctx.fill();
+    ctx.strokeStyle = "rgba(255,205,140,.13)"; ctx.lineWidth = 13; ctx.stroke();
+    ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = 3; ctx.stroke();
+    // glowing gold veins in the rock
+    var veins = [
+      [[.03,.64],[.11,.56],[.16,.61],[.24,.51]],
+      [[.97,.60],[.89,.52],[.84,.58],[.76,.48]],
+      [[.29,.26],[.35,.33],[.42,.29]],
+      [[.60,.22],[.66,.29],[.72,.25]]
+    ];
+    veins.forEach(function (vein) {
+      [7, 2.2].forEach(function (lw, vi) {
+        ctx.strokeStyle = vi ? "rgba(255,210,62,.30)" : "rgba(255,170,60,.10)";
+        ctx.lineWidth = lw; ctx.lineJoin = "round"; ctx.beginPath();
+        vein.forEach(function (pt, pi) {
+          var vx = pt[0] * W, vy = pt[1] * L.groundY;
+          if (pi === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+        });
+        ctx.stroke();
+      });
+      vein.forEach(function (pt) {
+        ctx.fillStyle = "rgba(255,226,138,.85)";
+        ctx.beginPath(); ctx.arc(pt[0] * W, pt[1] * L.groundY, 2.4, 0, 6.29); ctx.fill();
+      });
+    });
+    // small glowing crystal clusters in the background
+    [[0.29, "#3ef2b0", 0.5], [0.67, "#c084fc", 0.42], [0.905, "#38bdf8", 0.55]].forEach(function (cl) {
+      var bx = cl[0] * W, bs = L.s * cl[2];
+      var cg = ctx.createRadialGradient(bx, L.groundY - 34 * bs, 2, bx, L.groundY - 34 * bs, 74 * bs);
+      cg.addColorStop(0, cl[1]); cg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.globalAlpha = 0.20; ctx.fillStyle = cg;
+      ctx.beginPath(); ctx.arc(bx, L.groundY - 34 * bs, 74 * bs, 0, 6.29); ctx.fill();
+      ctx.globalAlpha = 0.6; ctx.fillStyle = cl[1];
+      [[-20, 44, 15], [0, 68, 19], [19, 38, 13]].forEach(function (sh) {
+        ctx.beginPath();
+        ctx.moveTo(bx + (sh[0] - sh[2] / 2) * bs, L.groundY);
+        ctx.lineTo(bx + sh[0] * bs, L.groundY - sh[1] * bs);
+        ctx.lineTo(bx + (sh[0] + sh[2] / 2) * bs, L.groundY);
+        ctx.closePath(); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    });
+    // stalactites hanging from the ceiling
+    for (var sx = 26; sx < W; sx += 62) {
+      var sl = 30 + Math.abs(Math.sin(sx * 1.7)) * 44, sw = 15 + Math.abs(Math.cos(sx)) * 9;
+      ctx.fillStyle = "#2c1e12";
+      ctx.beginPath();
+      ctx.moveTo(sx - sw, 30); ctx.lineTo(sx + sw, 30); ctx.lineTo(sx + sw * 0.16, 30 + sl);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(255,220,180,.13)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(sx - sw * 0.45, 32); ctx.lineTo(sx + sw * 0.1, 30 + sl - 5); ctx.stroke();
+    }
+    // rock texture
+    rocks.forEach(function (r) {
+      var x = r.x * W, y = r.y * L.groundY * 0.92;
+      ctx.fillStyle = r.shade > 0.5 ? "rgba(255,220,180,.05)" : "rgba(0,0,0,.16)";
+      ctx.beginPath(); ctx.ellipse(x, y, r.r, r.r * 0.62, r.shade * 3, 0, 6.29); ctx.fill();
+    });
+    // strata lines
+    ctx.strokeStyle = "rgba(0,0,0,.22)"; ctx.lineWidth = 3;
+    for (var j = 1; j <= 3; j++) {
+      ctx.beginPath();
+      var y0 = L.groundY * j / 4;
+      ctx.moveTo(0, y0);
+      for (var x = 0; x <= W; x += 40) ctx.lineTo(x, y0 + Math.sin(x / 90 + j * 2) * 7);
+      ctx.stroke();
+    }
+    // timber supports
+    ctx.fillStyle = "#5d3d22";
+    [W * 0.06, W * 0.94].forEach(function (x) {
+      ctx.fillRect(x - 9, 26, 18, L.groundY - 26);
+      ctx.fillStyle = "rgba(255,220,180,.12)"; ctx.fillRect(x - 9, 26, 5, L.groundY - 26);
+      ctx.fillStyle = "#5d3d22";
+    });
+    ctx.fillRect(0, 14, W, 20);
+    ctx.fillStyle = "rgba(255,220,180,.10)"; ctx.fillRect(0, 14, W, 5);
+    // hanging lanterns
+    [W * 0.22, W * 0.78].forEach(function (x, idx) {
+      var sway = reducedMotion ? 0 : Math.sin(time * 1.3 + idx * 2.1) * 4;
+      var ly = 66 + (idx ? 14 : 0);
+      ctx.strokeStyle = "rgba(0,0,0,.55)"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(x, 34); ctx.lineTo(x + sway, ly - 12); ctx.stroke();
+      var flick = 0.82 + 0.18 * Math.sin(time * 9 + idx * 5) * Math.sin(time * 3.7 + idx);
+      var glow = ctx.createRadialGradient(x + sway, ly, 2, x + sway, ly, 88);
+      glow.addColorStop(0, "rgba(255,190,80," + 0.34 * flick + ")");
+      glow.addColorStop(1, "rgba(255,190,80,0)");
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x + sway, ly, 88, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "#3a2a1c"; roundRect(x + sway - 10, ly - 13, 20, 27, 5); ctx.fill();
+      ctx.fillStyle = "rgba(255,205,110," + flick + ")";
+      roundRect(x + sway - 6, ly - 8, 12, 17, 4); ctx.fill();
+    });
+    // ground + rails
+    var g = ctx.createLinearGradient(0, L.groundY, 0, H);
+    g.addColorStop(0, "#4a3520"); g.addColorStop(1, "#2a1d12");
+    ctx.fillStyle = g; ctx.fillRect(0, L.groundY, W, H - L.groundY);
+    ctx.fillStyle = "rgba(255,220,180,.16)"; ctx.fillRect(0, L.groundY, W, 3);
+    ctx.fillStyle = "#6e4a28";
+    for (var tx = 8; tx < W; tx += 44) ctx.fillRect(tx, L.groundY + 16, 26, 6);
+    ctx.fillStyle = "#9aa3ad"; ctx.fillRect(0, L.groundY + 12, W, 3.5);
+    ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(0, L.groundY + 12, W, 1.2);
+    // warm light pools under the lanterns + scattered pebbles
+    [W * 0.22, W * 0.78].forEach(function (lx) {
+      ctx.save(); ctx.translate(lx, L.groundY + 14); ctx.scale(1, 0.26);
+      var pool = ctx.createRadialGradient(0, 0, 4, 0, 0, 120);
+      pool.addColorStop(0, "rgba(255,190,80,.20)"); pool.addColorStop(1, "rgba(255,190,80,0)");
+      ctx.fillStyle = pool; ctx.beginPath(); ctx.arc(0, 0, 120, 0, 6.29); ctx.fill();
+      ctx.restore();
+    });
+    for (var px = 18; px < W; px += 53) {
+      ctx.fillStyle = (px % 106 === 18) ? "rgba(255,220,180,.13)" : "rgba(0,0,0,.28)";
+      ctx.beginPath();
+      ctx.ellipse(px, L.groundY + 26 + (px % 3) * 6, 7 + (px % 5), 3.4, 0, 0, 6.29);
+      ctx.fill();
+    }
+    // gold sparkles in the wall
+    sparkles.forEach(function (sp) {
+      var drift = reducedMotion ? 0 : time * (0.004 + (sp.p % 1) * 0.007);
+      var fx = (sp.x + drift) % 1;
+      var fy = ((sp.y - drift * 0.7) % 1 + 1) % 1;
+      var tw = 0.25 + 0.75 * Math.abs(Math.sin(time * 1.6 + sp.p));
+      var dx = fx * W, dy = fy * L.groundY * 0.85 + 40;
+      ctx.fillStyle = "rgba(255,226,170," + tw * 0.16 + ")";
+      ctx.beginPath(); ctx.arc(dx, dy, 4.6, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "rgba(255,210,62," + tw * 0.6 + ")";
+      ctx.beginPath(); ctx.arc(dx, dy, 1.7, 0, 6.29); ctx.fill();
+    });
+  }
+
+  function drawCrystal(L, full) {
+    var s = L.s, x = L.crystalX, base = L.groundY;
+    var pulse = reducedMotion ? 0.7 : 0.62 + 0.38 * Math.sin(time * 2.2);
+    var glow = ctx.createRadialGradient(x, base - 80 * s, 6, x, base - 80 * s, 150 * s);
+    glow.addColorStop(0, "rgba(62,242,176," + (full ? 0.34 : 0.22) * pulse + ")");
+    glow.addColorStop(1, "rgba(62,242,176,0)");
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, base - 80 * s, 150 * s, 0, 6.29); ctx.fill();
+    ctx.save(); ctx.translate(x, base + 6 * s); ctx.scale(1, 0.22);
+    var spill = ctx.createRadialGradient(0, 0, 4, 0, 0, 130 * s);
+    spill.addColorStop(0, "rgba(62,242,176," + (full ? 0.34 : 0.24) * pulse + ")");
+    spill.addColorStop(1, "rgba(62,242,176,0)");
+    ctx.fillStyle = spill; ctx.beginPath(); ctx.arc(0, 0, 130 * s, 0, 6.29); ctx.fill();
+    ctx.restore();
+    // rock mound
+    ctx.fillStyle = "#4d3a28";
+    ctx.beginPath();
+    ctx.moveTo(x - 74 * s, base); ctx.lineTo(x - 40 * s, base - 30 * s);
+    ctx.lineTo(x + 34 * s, base - 38 * s); ctx.lineTo(x + 76 * s, base); ctx.closePath(); ctx.fill();
+    // shards: [dx, height, width, lean, hue]
+    var shards = [
+      [-46, 74, 30, -0.32, "#7c5cf0"], [-16, 132, 40, -0.10, "#3ef2b0"],
+      [18, 104, 34, 0.14, "#38bdf8"], [46, 64, 26, 0.36, "#c084fc"], [2, 58, 24, 0.02, "#ffd23e"]
+    ];
+    shards.forEach(function (sh) {
+      var bx = x + sh[0] * s, h = sh[1] * s, w = sh[2] * s, lean = sh[3];
+      var tipX = bx + Math.sin(lean) * h, tipY = base - 18 * s - Math.cos(lean) * h;
+      var grad = ctx.createLinearGradient(bx, base, tipX, tipY);
+      grad.addColorStop(0, sh[4]); grad.addColorStop(1, "#ffffff");
+      ctx.globalAlpha = 0.92;
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(bx - w / 2, base - 14 * s); ctx.lineTo(tipX, tipY); ctx.lineTo(bx + w / 2, base - 14 * s);
+      ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 0.5; ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.moveTo(bx - w * 0.12, base - 14 * s); ctx.lineTo(tipX, tipY); ctx.lineTo(bx + w * 0.18, base - 14 * s);
+      ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  function drawCart(L, fillPct) {
+    var s = L.s, x = L.cartX, base = L.groundY;
+    var w = 104 * s, h = 52 * s, top = base - 14 * s - h;
+    // coin pile (grows with storage fill)
+    if (fillPct > 0.01) {
+      var pileH = (8 + fillPct * 30) * s;
+      ctx.fillStyle = "#e8a10c";
+      ctx.beginPath();
+      ctx.moveTo(x - w * 0.42, top + 6 * s);
+      ctx.quadraticCurveTo(x, top + 6 * s - pileH * 2, x + w * 0.42, top + 6 * s);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ffd23e";
+      for (var j = 0; j < 7; j++) {
+        var cx = x + (j - 3) * w * 0.115, cy = top + 2 * s - pileH * (1 - Math.abs(j - 3) / 3.6);
+        ctx.beginPath(); ctx.arc(cx, cy, 6.5 * s, 0, 6.29); ctx.fill();
+        ctx.strokeStyle = "#b97a06"; ctx.lineWidth = 1.4; ctx.stroke();
+      }
+    }
+    // body
+    var grad = ctx.createLinearGradient(0, top, 0, top + h);
+    grad.addColorStop(0, "#7a4a26"); grad.addColorStop(1, "#54331a");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(x - w / 2, top); ctx.lineTo(x + w / 2, top);
+    ctx.lineTo(x + w * 0.40, top + h); ctx.lineTo(x - w * 0.40, top + h);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(0,0,0,.4)"; ctx.lineWidth = 2;
+    [-0.28, 0, 0.28].forEach(function (f) {
+      ctx.beginPath(); ctx.moveTo(x + f * w, top + 3); ctx.lineTo(x + f * w * 0.85, top + h - 3); ctx.stroke();
+    });
+    ctx.fillStyle = "#3d3d46"; roundRect(x - w / 2 - 3, top - 6 * s, w + 6, 9 * s, 4); ctx.fill();
+    ctx.fillStyle = "#ffd23e";
+    ctx.font = "900 " + Math.round(17 * s) + "px Vazirmatn, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("A", x, top + h * 0.55);
+    // wheels
+    [-0.30, 0.30].forEach(function (f) {
+      ctx.fillStyle = "#2b2b33";
+      ctx.beginPath(); ctx.arc(x + f * w, base - 8 * s, 11 * s, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "#9aa3ad";
+      ctx.beginPath(); ctx.arc(x + f * w, base - 8 * s, 4 * s, 0, 6.29); ctx.fill();
+    });
+  }
+
+  /* Pickaxe swing angle for a phase in [0,1): wind up, strike, recover. */
+  function swingAngle(p) {
+    function easeOut(t) { return 1 - (1 - t) * (1 - t); }
+    function easeIn(t) { return t * t; }
+    if (p < 0.55) return -0.15 + (-1.25 + 0.15) * easeOut(p / 0.55);
+    if (p < 0.70) return -1.25 + (0.62 + 1.25) * easeIn((p - 0.55) / 0.15);
+    return 0.62 + (-0.15 - 0.62) * easeOut((p - 0.70) / 0.30);
+  }
+
+  function drawMiner(L, full, boosted) {
+    var s = L.s, r = 34 * s;
+    var bob = reducedMotion ? 0 : Math.sin(time * (full ? 1.6 : 3.2)) * (full ? 1.6 : 2.6) * s;
+    var x = L.minerX, y = L.groundY - r - 16 * s + bob;
+    // warm halo around the miner
+    var halo = ctx.createRadialGradient(x, y, 4, x, y, r * 2.7);
+    halo.addColorStop(0, "rgba(255,205,110," + (reducedMotion ? 0.16 : 0.15 + 0.05 * Math.sin(time * 2.4)) + ")");
+    halo.addColorStop(1, "rgba(255,205,110,0)");
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(x, y, r * 2.7, 0, 6.29); ctx.fill();
+    // shadow
+    ctx.fillStyle = "rgba(0,0,0,.35)";
+    ctx.beginPath(); ctx.ellipse(x, L.groundY + 8 * s, r * 1.05, 6 * s, 0, 0, 6.29); ctx.fill();
+    // headlamp beam toward the crystal
+    if (!full) {
+      var beam = ctx.createLinearGradient(x + r * 0.7, y - r * 0.9, L.crystalX, L.hitY);
+      beam.addColorStop(0, "rgba(255,230,160,.20)"); beam.addColorStop(1, "rgba(255,230,160,0)");
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(x + r * 0.75, y - r * 0.95);
+      ctx.lineTo(L.crystalX - 10 * s, L.hitY - 56 * s);
+      ctx.lineTo(L.crystalX - 6 * s, L.hitY + 52 * s);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.save(); ctx.translate(x, y);
+    var lean = full ? 0 : Math.sin(swingPhase * 6.283) * 0.07;
+    ctx.rotate(lean * (1 - restBlend));
+    // tail
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.75, r * 0.3);
+    ctx.quadraticCurveTo(-r * 1.5, r * 0.15, -r * 1.62, -r * 0.4);
+    ctx.quadraticCurveTo(-r * 1.05, -r * 0.12, -r * 0.8, -r * 0.15);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#ef4444";
+    ctx.beginPath(); ctx.arc(-r * 1.6, -r * 0.44, 6 * s, 0, 6.29); ctx.fill();
+    // feet
+    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 6 * s; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(-8 * s, r * 0.8); ctx.lineTo(-13 * s, r * 1.18); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(10 * s, r * 0.8); ctx.lineTo(16 * s, r * 1.18); ctx.stroke();
+    // wing (back arm)
+    var flap = reducedMotion ? 0 : Math.sin(time * 5) * 0.12;
+    ctx.save(); ctx.translate(-r * 0.4, -r * 0.3); ctx.rotate(-0.45 - flap);
+    ctx.fillStyle = "#38bdf8";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(-r * 1.0, -r * 0.7, -r * 1.18, -r * 0.05);
+    ctx.quadraticCurveTo(-r * 0.72, r * 0.08, -r * 0.68, r * 0.36);
+    ctx.quadraticCurveTo(-r * 0.3, r * 0.2, 0, r * 0.3);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+    // body
+    var body = ctx.createRadialGradient(-8 * s, -12 * s, 6, 0, 0, r * 1.25);
+    body.addColorStop(0, "#fff3b0"); body.addColorStop(0.55, "#ffd23e"); body.addColorStop(1, "#f5a623");
+    ctx.fillStyle = body;
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 1.02, r * 0.96, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "#fff7dd";
+    ctx.beginPath(); ctx.ellipse(r * 0.28, r * 0.4, r * 0.52, r * 0.45, -0.2, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "rgba(255,120,120,.55)";
+    ctx.beginPath(); ctx.arc(r * 0.52, r * 0.1, 6 * s, 0, 6.29); ctx.fill();
+    // horns peeking beside the helmet
+    ctx.fillStyle = "#fff7dd";
+    ctx.beginPath(); ctx.moveTo(-r * 0.72, -r * 0.55); ctx.lineTo(-r * 1.02, -r * 0.95); ctx.lineTo(-r * 0.42, -r * 0.78); ctx.closePath(); ctx.fill();
+    // beak
+    ctx.fillStyle = "#fb923c";
+    ctx.beginPath();
+    ctx.moveTo(r * 0.6, -r * 0.06); ctx.lineTo(r * 1.24, r * 0.12); ctx.lineTo(r * 0.58, r * 0.32);
+    ctx.closePath(); ctx.fill();
+    // eye (sleepy when full)
+    if (full) {
+      ctx.strokeStyle = "#3a2400"; ctx.lineWidth = 3 * s;
+      ctx.beginPath(); ctx.arc(r * 0.42, -r * 0.3, 7 * s, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+    } else {
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.ellipse(r * 0.42, -r * 0.32, 9 * s, 10.5 * s, 0, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "#1f2937";
+      ctx.beginPath(); ctx.arc(r * 0.5, -r * 0.3, 5 * s, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.arc(r * 0.54, -r * 0.38, 1.9 * s, 0, 6.29); ctx.fill();
+    }
+    // miner helmet + headlamp
+    ctx.fillStyle = "#f97316";
+    ctx.beginPath(); ctx.arc(0, -r * 0.52, r * 0.86, Math.PI, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#ea580c";
+    roundRect(-r * 1.0, -r * 0.62, r * 2.0, r * 0.2, r * 0.1); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.35)";
+    ctx.beginPath(); ctx.ellipse(-r * 0.34, -r * 1.05, r * 0.3, r * 0.14, -0.5, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "#3a2a1c";
+    ctx.beginPath(); ctx.arc(r * 0.78, -r * 0.88, 8.5 * s, 0, 6.29); ctx.fill();
+    ctx.fillStyle = full ? "#c8ab84" : "#ffe9a8";
+    ctx.beginPath(); ctx.arc(r * 0.78, -r * 0.88, 5.5 * s, 0, 6.29); ctx.fill();
+    ctx.restore();
+
+    // pickaxe, pivoting at the front wing/hand
+    var handX = x + r * 0.72, handY = y + r * 0.18;
+    var angle = swingAngle(swingPhase) * (1 - restBlend) + 0.95 * restBlend;
+    ctx.save(); ctx.translate(handX, handY); ctx.rotate(angle);
+    var handle = 74 * s;
+    ctx.strokeStyle = "#8a5a2e"; ctx.lineWidth = 7 * s; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(-14 * s, 0); ctx.lineTo(handle, 0); ctx.stroke();
+    // steel head: two curved prongs
+    ctx.strokeStyle = "#c3ccd6"; ctx.lineWidth = 8 * s;
+    ctx.beginPath();
+    ctx.moveTo(handle - 4 * s, -30 * s);
+    ctx.quadraticCurveTo(handle + 20 * s, -16 * s, handle + 16 * s, 8 * s);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(handle - 4 * s, -30 * s);
+    ctx.quadraticCurveTo(handle - 26 * s, -22 * s, handle - 34 * s, -2 * s);
+    ctx.stroke();
+    ctx.fillStyle = "#8d99a8";
+    ctx.beginPath(); ctx.arc(handle - 4 * s, -28 * s, 7 * s, 0, 6.29); ctx.fill();
+    ctx.restore();
+    // front wing gripping the handle
+    ctx.fillStyle = "#38bdf8";
+    ctx.beginPath(); ctx.ellipse(handX, handY, 13 * s, 9 * s, angle, 0, 6.29); ctx.fill();
+
+    if (full && !reducedMotion) {
+      ctx.fillStyle = "rgba(245,234,217," + (0.55 + 0.45 * Math.sin(time * 2)) + ")";
+      ctx.font = "900 " + Math.round(20 * s) + "px Vazirmatn, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("💤", x - r * 0.9, y - r * 1.5 + Math.sin(time * 1.8) * 4);
+    }
+    if (boosted && !full && !reducedMotion) {
+      ctx.fillStyle = "rgba(62,242,176,.9)";
+      ctx.font = "900 " + Math.round(19 * s) + "px Vazirmatn, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("⚡×" + state.speedMult, x, y - r * 1.85 + Math.sin(time * 4) * 3);
+    }
+  }
+
+  function drawCoin(x, y, r, phase) {
+    var squash = Math.abs(Math.cos(phase)) * 0.75 + 0.25;
+    ctx.save(); ctx.translate(x, y); ctx.scale(squash, 1);
+    ctx.fillStyle = "rgba(255,210,62,.25)";
+    ctx.beginPath(); ctx.arc(0, 0, r + 6, 0, 6.29); ctx.fill();
+    var grad = ctx.createRadialGradient(-4, -5, 2, 0, 0, r);
+    grad.addColorStop(0, "#ffe98a"); grad.addColorStop(0.7, "#ffd23e"); grad.addColorStop(1, "#e8a10c");
+    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = "#b97a06"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#8a5a00";
+    ctx.font = "900 " + Math.round(r * 1.05) + "px Vazirmatn, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("A", 0, 1);
+    ctx.restore();
+  }
+
+  /* ---------- Main loop ---------- */
+  var last = performance.now(), renderTimer = 0, view = { stored: 0, full: false, boosted: false };
+  function frame(nowMs) {
+    var dt = Math.min(0.05, (nowMs - last) / 1000);
+    last = nowMs;
+    time += dt;
+    renderTimer -= dt;
+    if (renderTimer <= 0) { view = render(); renderTimer = 0.25; }
+
+    var L = layout();
+    // swing advances unless storage is full (miner rests)
+    restBlend += ((view.full ? 1 : 0) - restBlend) * Math.min(1, dt * 3);
+    if (!view.full && !reducedMotion) {
+      var period = 1.15 / Math.sqrt(view.boosted ? state.speedMult : 1);
+      lastPhase = swingPhase;
+      swingPhase = (swingPhase + dt / period) % 1;
+      if (lastPhase < 0.70 && swingPhase >= 0.70) {
+        burst(L.hitX, L.hitY, "#3ef2b0", 9, 190);
+        burst(L.hitX, L.hitY, "#ffd23e", 5, 150);
+        flyCoin(L);
+        beep(1560 + Math.random() * 500, 0.07, "triangle", 0.045, 900);
+        if (tg && tg.HapticFeedback) { try { tg.HapticFeedback.impactOccurred("light"); } catch (e) {} }
+      }
+    }
+    // particles & flying coins
+    var j, p;
+    for (j = particles.length - 1; j >= 0; j--) {
+      p = particles[j]; p.t += dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 620 * dt;
+      if (p.t >= p.life) particles.splice(j, 1);
+    }
+    for (j = flyingCoins.length - 1; j >= 0; j--) {
+      p = flyingCoins[j]; p.t += dt;
+      if (p.t >= p.dur) { burst(p.x1, p.y1, "#ffd23e", 4, 90); flyingCoins.splice(j, 1); }
+    }
+
+    drawBackground(L);
+    drawCrystal(L, view.full);
+    drawCart(L, Math.min(1, view.stored / capAmount()));
+    drawMiner(L, view.full, view.boosted);
+    flyingCoins.forEach(function (c) {
+      var t = c.t / c.dur;
+      var x = c.x0 + (c.x1 - c.x0) * t;
+      var y = c.y0 + (c.y1 - c.y0) * t - Math.sin(t * Math.PI) * c.lift;
+      drawCoin(x, y, 13 * L.s, c.phase + time * 9);
+    });
+    particles.forEach(function (pt) {
+      ctx.globalAlpha = Math.max(0, 1 - pt.t / pt.life);
+      ctx.fillStyle = pt.color;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, 6.29); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    var topLight = ctx.createLinearGradient(0, 0, 0, H * 0.5);
+    topLight.addColorStop(0, "rgba(255,190,90,.10)"); topLight.addColorStop(1, "rgba(255,190,90,0)");
+    ctx.fillStyle = topLight; ctx.fillRect(0, 0, W, H * 0.5);
+    var vig = ctx.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.42, W / 2, H * 0.5, Math.max(W, H) * 0.78);
+    vig.addColorStop(0, "rgba(5,3,2,0)"); vig.addColorStop(1, "rgba(5,3,2,.42)");
+    ctx.fillStyle = vig; ctx.fillRect(0, 0, W, H);
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- Input ---------- */
+  $("collectBtn").addEventListener("click", collect);
+  $("shopBtn").addEventListener("click", openShop);
+  $("shopCloseBtn").addEventListener("click", closeShop);
+  $("soundBtn").addEventListener("click", function () {
+    soundOn = !soundOn;
+    this.textContent = soundOn ? "🔊" : "🔇";
+    if (soundOn) { audioArmed = true; beep(880, 0.1, "sine", 0.1); }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".pack a.pay"), function (a) {
+    a.addEventListener("click", function (e) {
+      if (tg && tg.openLink) { e.preventDefault(); try { tg.openLink(a.href); } catch (err) { window.open(a.href, "_blank"); } }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".pack button.confirm"), function (b) {
+    b.addEventListener("click", function () { requestPack(b.getAttribute("data-pack")); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!$("shopOverlay").classList.contains("hidden")) {
+      if (e.code === "Escape") closeShop();
+      return;
+    }
+    if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); collect(); }
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { currentStored(Date.now()); save(); }
+    else { view = render(); }
+  });
+  window.addEventListener("beforeunload", function () { currentStored(Date.now()); save(); });
+
+  /* ---------- Init ---------- */
+  resize();
+  view = render();
+  save();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
