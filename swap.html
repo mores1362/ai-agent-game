@@ -185,7 +185,7 @@ footer{margin:18px 0 8px;color:var(--faint);font-size:11.5px;line-height:1.85;te
   <div class="hero">
     <div class="status-line">
       <span><span class="dot-live"></span><span id="priceStatus">قیمت آغازین ذخیره‌شده · در حال دریافت قیمت زنده…</span></span>
-      <span data-i18n="priceSource">قیمت‌ها: CoinGecko · مسیر سولانا: Jupiter</span>
+      <span data-i18n="priceSource">قیمت‌ها: CoinGecko · سولانا: Jupiter · شبکه‌های EVM: KyberSwap · ترون: SunSwap</span>
     </div>
   </div>
 
@@ -228,6 +228,7 @@ footer{margin:18px 0 8px;color:var(--faint);font-size:11.5px;line-height:1.85;te
       <div class="details">
         <div class="row"><span data-i18n="rate">نرخ تبدیل</span><b class="num" id="rateLine">—</b></div>
         <div class="row"><span data-i18n-html="feeLabel">کارمزد AgentSwap (<span class="num">1%</span>)</span><b class="num" id="feeLine">—</b></div>
+        <div class="row"><span data-i18n="feeWallet">کیف پول کارمزد</span><b class="num" id="feeWalletLine">—</b></div>
         <div class="row"><span data-i18n="minReceived">حداقل دریافتی</span><b class="num" id="minLine">—</b></div>
         <div class="row"><span data-i18n="priceImpact">اثر قیمتی</span><b class="num" id="impactLine">—</b></div>
         <div class="row" style="align-items:center"><span data-i18n="slippage">لغزش مجاز</span>
@@ -238,9 +239,11 @@ footer{margin:18px 0 8px;color:var(--faint);font-size:11.5px;line-height:1.85;te
           </span>
         </div>
       </div>
+      <p class="note" id="feeNote"></p>
 
       <button class="cta" id="swapBtn" type="button" data-i18n="reviewSwap">بررسی و تأیید سواپ</button>
       <button class="cta secondary" id="connectBtn2" type="button">اتصال کیف پول این شبکه</button>
+      <p class="note" id="swapResult"></p>
       <p class="note" id="walletNote" data-i18n="walletNote">برای سولانا: Phantom · برای شبکه‌های EVM: کیف پول تزریق‌شده (MetaMask و مشابه) · برای ترون: TronLink. هر تراکنش را خودت در کیف پولت امضا می‌کنی.</p>
       <p class="note" style="color:var(--amber)" data-i18n="seedWarn">🔒 هرگز عبارت بازیابی (Seed Phrase) یا کلید خصوصی‌ات را اینجا یا هیچ‌جای دیگر وارد نکن؛ AgentSwap هیچ‌وقت آن را نمی‌خواهد.</p>
     </section>
@@ -316,7 +319,7 @@ footer{margin:18px 0 8px;color:var(--faint);font-size:11.5px;line-height:1.85;te
   </section>
 
   <footer>
-    <span data-i18n-html="footer">AgentSwap · کارمزد ثابت <span class="num">1%</span> روی هر سواپ · قیمت‌ها از CoinGecko و مسیر سولانا از Jupiter<br>
+    <span data-i18n-html="footer">AgentSwap · کارمزد ثابت <span class="num">1%</span> روی هر سواپ · قیمت‌ها از CoinGecko، سولانا از Jupiter، شبکه‌های EVM از KyberSwap و ترون از SunSwap<br>
     این صفحه یک مینی‌اپ تک‌فایل HTML است؛ می‌توانی نسخه‌اش را دانلود و هرجا میزبانی کنی.</span>
     <div style="margin-top:10px"><button class="btn" id="downloadBtn" type="button" data-i18n="download">دانلود همین صفحه (HTML)</button></div>
   </footer>
@@ -335,7 +338,7 @@ footer{margin:18px 0 8px;color:var(--faint);font-size:11.5px;line-height:1.85;te
   <div class="modal">
     <h3 id="modalTitle" data-i18n="modalTitle">تأیید سواپ</h3>
     <div class="details" id="modalBody"></div>
-    <p class="note" data-i18n="modalNote">با تأیید، قصد سواپ به ربات AgentSwap فرستاده می‌شود و ادامه‌ی امضا در کیف پول خودت انجام می‌شود. هیچ وجهی بدون امضای تو جابه‌جا نمی‌شود.</p>
+    <p class="note" id="modalNote" data-i18n="modalNote">با تأیید، قصد سواپ به ربات AgentSwap فرستاده می‌شود و ادامه‌ی امضا در کیف پول خودت انجام می‌شود. هیچ وجهی بدون امضای تو جابه‌جا نمی‌شود.</p>
     <div class="modal-btns">
       <button class="btn" id="modalCancel" type="button" data-i18n="cancel">انصراف</button>
       <button class="btn green" id="modalConfirm" type="button" data-i18n="confirmSend">تأیید و ارسال</button>
@@ -365,47 +368,81 @@ var NETWORKS = [
     {sym:"JUP",  name:"Jupiter", cg:"jupiter-exchange-solana", dec:6, mint:"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN", c:"#c4a6ff"},
     {sym:"BONK", name:"Bonk",    cg:"bonk",   dec:5,  mint:"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", c:"#ffb648"}
   ]},
-  {id:"ethereum",fa:"اتریوم",   en:"Ethereum",  color:"#8a9cff", type:"evm", chainId:"0x1",    route:"Aggregator", wallet:"MetaMask / EVM", tokens:[
-    {sym:"ETH", name:"Ethereum", cg:"ethereum", dec:18, c:"#8a9cff"},
-    {sym:"USDC",name:"USD Coin", cg:"usd-coin", dec:6,  c:"#5b8cff"},
-    {sym:"USDT",name:"Tether",   cg:"tether",   dec:6,  c:"#26a17b"},
-    {sym:"DAI", name:"Dai",      cg:"dai",      dec:18, c:"#f5ac37"},
-    {sym:"LINK",name:"Chainlink",cg:"chainlink",dec:18, c:"#4a7dff"},
-    {sym:"UNI", name:"Uniswap",  cg:"uniswap",  dec:18, c:"#ff5ca8"}
+  {id:"ethereum",fa:"اتریوم",   en:"Ethereum",  color:"#8a9cff", type:"evm", chainId:"0x1",    kyber:"ethereum", route:"KyberSwap", wallet:"MetaMask / EVM", explorer:"https://etherscan.io/tx/", tokens:[
+    {sym:"ETH", name:"Ethereum", cg:"ethereum", dec:18, contract:"0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE", c:"#8a9cff"},
+    {sym:"USDC",name:"USD Coin", cg:"usd-coin", dec:6,  contract:"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", c:"#5b8cff"},
+    {sym:"USDT",name:"Tether",   cg:"tether",   dec:6,  contract:"0xdAC17F958D2ee523a2206206994597C13D831ec7", c:"#26a17b"},
+    {sym:"DAI", name:"Dai",      cg:"dai",      dec:18, contract:"0x6B175474E89094C44Da98b954EedeAC495271d0F", c:"#f5ac37"},
+    {sym:"LINK",name:"Chainlink",cg:"chainlink",dec:18, contract:"0x514910771AF9Ca656af840dff83E8264EcF986CA", c:"#4a7dff"},
+    {sym:"UNI", name:"Uniswap",  cg:"uniswap",  dec:18, contract:"0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984", c:"#ff5ca8"}
   ]},
-  {id:"base",    fa:"بیس",      en:"Base",      color:"#4a7dff", type:"evm", chainId:"0x2105", route:"Aggregator", wallet:"MetaMask / EVM", tokens:[
-    {sym:"ETH", name:"Ethereum", cg:"ethereum", dec:18, c:"#8a9cff"},
-    {sym:"USDC",name:"USD Coin", cg:"usd-coin", dec:6,  c:"#5b8cff"},
-    {sym:"DAI", name:"Dai",      cg:"dai",      dec:18, c:"#f5ac37"},
-    {sym:"LINK",name:"Chainlink",cg:"chainlink",dec:18, c:"#4a7dff"}
+  {id:"base",    fa:"بیس",      en:"Base",      color:"#4a7dff", type:"evm", chainId:"0x2105", kyber:"base", route:"KyberSwap", wallet:"MetaMask / EVM", explorer:"https://basescan.org/tx/", tokens:[
+    {sym:"ETH", name:"Ethereum", cg:"ethereum", dec:18, contract:"0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE", c:"#8a9cff"},
+    {sym:"USDC",name:"USD Coin", cg:"usd-coin", dec:6,  contract:"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", c:"#5b8cff"},
+    {sym:"DAI", name:"Dai",      cg:"dai",      dec:18, contract:"0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb", c:"#f5ac37"},
+    {sym:"LINK",name:"Chainlink",cg:"chainlink",dec:18, contract:"0x88fb150bdc53a65fe94dea0c9ba0a6daf8c6e196", c:"#4a7dff"}
   ]},
-  {id:"arbitrum",fa:"آربیتروم", en:"Arbitrum",  color:"#5cc8ff", type:"evm", chainId:"0xa4b1", route:"Aggregator", wallet:"MetaMask / EVM", tokens:[
-    {sym:"ETH", name:"Ethereum", cg:"ethereum", dec:18, c:"#8a9cff"},
-    {sym:"USDC",name:"USD Coin", cg:"usd-coin", dec:6,  c:"#5b8cff"},
-    {sym:"USDT",name:"Tether",   cg:"tether",   dec:6,  c:"#26a17b"},
-    {sym:"ARB", name:"Arbitrum", cg:"arbitrum", dec:18, c:"#5cc8ff"},
-    {sym:"LINK",name:"Chainlink",cg:"chainlink",dec:18, c:"#4a7dff"}
+  {id:"arbitrum",fa:"آربیتروم", en:"Arbitrum",  color:"#5cc8ff", type:"evm", chainId:"0xa4b1", kyber:"arbitrum", route:"KyberSwap", wallet:"MetaMask / EVM", explorer:"https://arbiscan.io/tx/", tokens:[
+    {sym:"ETH", name:"Ethereum", cg:"ethereum", dec:18, contract:"0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE", c:"#8a9cff"},
+    {sym:"USDC",name:"USD Coin", cg:"usd-coin", dec:6,  contract:"0xaf88d065e77c8cC2239327C5EDb3A432268e5831", c:"#5b8cff"},
+    {sym:"USDT",name:"Tether",   cg:"tether",   dec:6,  contract:"0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9", c:"#26a17b"},
+    {sym:"ARB", name:"Arbitrum", cg:"arbitrum", dec:18, contract:"0x912CE59144191C1204E64559FE8253a0e49E6548", c:"#5cc8ff"},
+    {sym:"LINK",name:"Chainlink",cg:"chainlink",dec:18, contract:"0xf97f4df75117a78c1a5a0dbb814af92458539fb4", c:"#4a7dff"}
   ]},
-  {id:"polygon", fa:"پالیگان",  en:"Polygon",   color:"#b18cff", type:"evm", chainId:"0x89",   route:"Aggregator", wallet:"MetaMask / EVM", tokens:[
-    {sym:"POL", name:"Polygon",  cg:"polygon-ecosystem-token", dec:18, c:"#b18cff"},
-    {sym:"USDC",name:"USD Coin", cg:"usd-coin", dec:6,  c:"#5b8cff"},
-    {sym:"USDT",name:"Tether",   cg:"tether",   dec:6,  c:"#26a17b"},
-    {sym:"DAI", name:"Dai",      cg:"dai",      dec:18, c:"#f5ac37"},
-    {sym:"LINK",name:"Chainlink",cg:"chainlink",dec:18, c:"#4a7dff"}
+  {id:"polygon", fa:"پالیگان",  en:"Polygon",   color:"#b18cff", type:"evm", chainId:"0x89",   kyber:"polygon", route:"KyberSwap", wallet:"MetaMask / EVM", explorer:"https://polygonscan.com/tx/", tokens:[
+    {sym:"POL", name:"Polygon",  cg:"polygon-ecosystem-token", dec:18, contract:"0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE", c:"#b18cff"},
+    {sym:"USDC",name:"USD Coin", cg:"usd-coin", dec:6,  contract:"0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", c:"#5b8cff"},
+    {sym:"USDT",name:"Tether",   cg:"tether",   dec:6,  contract:"0xc2132D05D31c914a87C6611C10748AEb04B58e8F", c:"#26a17b"},
+    {sym:"DAI", name:"Dai",      cg:"dai",      dec:18, contract:"0x8f3Cf7ad23Cd3CaDbD9735AFf958023239c6A063", c:"#f5ac37"},
+    {sym:"LINK",name:"Chainlink",cg:"chainlink",dec:18, contract:"0xb0897686c545045aFc77CF20eC7A532E3120E0F1", c:"#4a7dff"}
   ]},
-  {id:"bnb",     fa:"BNB چین",  en:"BNB Chain", color:"#f0b90b", type:"evm", chainId:"0x38",   route:"Aggregator", wallet:"MetaMask / EVM", tokens:[
-    {sym:"BNB", name:"BNB",       cg:"binancecoin", dec:18, c:"#f0b90b"},
-    {sym:"USDT",name:"Tether",    cg:"tether",      dec:18, c:"#26a17b"},
-    {sym:"USDC",name:"USD Coin",  cg:"usd-coin",    dec:18, c:"#5b8cff"},
-    {sym:"CAKE",name:"PancakeSwap",cg:"pancakeswap-token", dec:18, c:"#ff9ecf"}
+  {id:"bnb",     fa:"BNB چین",  en:"BNB Chain", color:"#f0b90b", type:"evm", chainId:"0x38",   kyber:"bsc", route:"KyberSwap", wallet:"MetaMask / EVM", explorer:"https://bscscan.com/tx/", tokens:[
+    {sym:"BNB", name:"BNB",       cg:"binancecoin", dec:18, contract:"0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE", c:"#f0b90b"},
+    {sym:"USDT",name:"Tether",    cg:"tether",      dec:18, contract:"0x55d398326f99059fF775485246999027B3197955", c:"#26a17b"},
+    {sym:"USDC",name:"USD Coin",  cg:"usd-coin",    dec:18, contract:"0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d", c:"#5b8cff"},
+    {sym:"CAKE",name:"PancakeSwap",cg:"pancakeswap-token", dec:18, contract:"0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82", c:"#ff9ecf"}
   ]},
-  {id:"tron",    fa:"ترون",     en:"Tron",      color:"#ff5c6c", type:"tron", route:"Aggregator", wallet:"TronLink", tokens:[
-    {sym:"TRX", name:"Tron",     cg:"tron",   dec:6, c:"#ff5c6c"},
-    {sym:"USDT",name:"Tether TRC20", cg:"tether", dec:6, c:"#26a17b"},
-    {sym:"USDD",name:"USDD",     cg:"usdd",   dec:18, c:"#7dd8c3"}
+  {id:"tron",    fa:"ترون",     en:"Tron",      color:"#ff5c6c", type:"tron", route:"SunSwap", wallet:"TronLink", explorer:"https://tronscan.org/#/transaction/", tokens:[
+    {sym:"TRX", name:"Tron",     cg:"tron",   dec:6,  contract:null, c:"#ff5c6c"},
+    {sym:"USDT",name:"Tether TRC20", cg:"tether", dec:6, contract:"TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t", c:"#26a17b"},
+    {sym:"USDD",name:"USDD",     cg:"usdd",   dec:18, contract:"TXDk8mbtRbXeYuMNS83CfKPaYYT8XWv9Hz", c:"#7dd8c3"}
   ]}
 ];
 var FEE = 0.01;
+var FEE_BPS = 100; /* 1% platform fee */
+/*
+  Fee collection config (1% = 100 bps on every network).
+  Solana: Jupiter Swap API, quote with platformFeeBps=100 and swap built
+  with feeAccount = the fee wallet's ATA of the output mint.
+  EVM (Ethereum/Base/Arbitrum/Polygon/BNB): KyberSwap Aggregator API
+  referrer fee -- routes requested with feeReceiver=FEE_WALLETS[net],
+  feeAmount=100, isInBps=true, chargeFeeBy=currency_out, so 1% of the
+  output token is paid to the fee wallet inside the swap transaction.
+  1inch is NOT used: its Swap API requires an API key; KyberSwap's public
+  aggregator API needs none (verified live, CORS open). Note KyberSwap
+  rate-limits quotes, so quote fetches are debounced and cached.
+  Tron: SunSwap V2 router (TNJVzGqKBWkJxJB5XYSqGAwUTV15U24pPq, per
+  docs.sun.io) has no referrer-fee option, so 99% of the input is swapped
+  and the 1% fee is a separate transfer to the fee wallet that the user
+  signs right after the swap.
+*/
+var FEE_WALLETS = {
+  solana:   "C92ajhEMtDAdRZDvnWRkjkhAKYjJxz9bByrovRXRwfPP",
+  ethereum: "0xc8D360Ea9231E7f345fFA301b1228904F67C37b6",
+  base:     "0xc8D360Ea9231E7f345fFA301b1228904F67C37b6",
+  arbitrum: "0xc8D360Ea9231E7f345fFA301b1228904F67C37b6",
+  polygon:  "0xc8D360Ea9231E7f345fFA301b1228904F67C37b6",
+  bnb:      "0xc8D360Ea9231E7f345fFA301b1228904F67C37b6",
+  tron:     "TSxRseJ7hw1DNdA2i1jP7X9S89pfhyVSrS"
+};
+function feeWallet(){ return FEE_WALLETS[state.net.id] || ""; }
+function renderFeeConfig(){
+  var w = feeWallet();
+  $("feeWalletLine").textContent = w ? shortAddr(w) : t("feeNotConfigured");
+  $("feeNote").textContent = !w ? t("feeNoteOther")
+    : state.net.type === "solana" ? t("feeNoteSolana")
+    : state.net.type === "evm" ? t("feeNoteEvm") : t("feeNoteTron");
+}
 /* Snapshot from CoinGecko at build time (2027-01-01 20:21 UTC); replaced by live data on load. */
 var prices = {
   "solana":{usd:60.64,chg:2.09},"ethereum":{usd:1609.04,chg:1.42},"usd-coin":{usd:0.9998,chg:0.01},
@@ -417,7 +454,7 @@ var prices = {
 };
 var livePrices = false;
 var state = { net: NETWORKS[0], from: "SOL", to: "USDC", slip: 0.5, days: 7, lang: "fa",
-              wallets: {}, jupQuote: null, alerts: [], chartPts: [],
+              wallets: {}, aggQuote: null, alerts: [], chartPts: [],
               priceState: "loading", priceTime: null, chartState: "loading" };
 
 /* ---------- i18n: en fa ar hi zh es ru ---------- */
@@ -435,7 +472,7 @@ var NET_NAMES = {
 };
 var I18N = {
 en:{docTitle:"AgentSwap — Multi-chain Swap",subtitle:"Multi-chain Swap",fee:"Fee",connectWallet:"Connect wallet",langAria:"Language",
-priceLoading:"Stored opening prices · fetching live prices…",priceSource:"Prices: CoinGecko · Solana route: Jupiter",networksAria:"Choose network",
+priceLoading:"Stored opening prices · fetching live prices…",priceSource:"Prices: CoinGecko · Solana: Jupiter · EVM: KyberSwap · Tron: SunSwap",networksAria:"Choose network",
 swap:"Swap",swapSub:"{net} network — route: {route} · wallet: {wallet}",youPay:"You pay",youReceive:"You receive",
 customLabel:"Any other token by contract address",add:"Add",
 customNote:"Paste the contract address of any token on this network; its name and price are fetched from DexScreener and added to the list.",
@@ -454,15 +491,15 @@ priceStatusStored:"Stored opening prices (2027-01-01 20:21 UTC) · live connecti
 alerts:"Price alerts",alertsSub:"We will let you know right here when the price hits your target. Alerts stay active for this session.",
 token:"Token",condition:"Condition",above:"Above",below:"Below",targetPrice:"Target price (USD)",targetPh:"e.g. 200",addAlert:"Add alert",
 alertEmpty:"No alerts yet.<br>For example: SOL above $200",del:"Delete",now:"now",hit:"Hit! 🎯",
-referral:"Invite friends",referralSub:"Send your personal link and earn a share of the fee on every trade your invitees make.",
+referral:"Invite friends",referralSub:"Send your personal link; your referral share comes from the 1% fee on every swap. Referral payouts are not active yet.",
 copy:"Copy",refNoteId:"Your Telegram ID: {id} — your personal link is ready.",
 refNoteNoId:"Open this page from inside the AgentSwap bot so your Telegram ID is added to the link automatically.",
 step1:"<b>Share the link</b> — your friend joins the bot through it and is registered as your invitee.",
 step2:"<b>They swap</b> — on any of the 7 networks, with their own wallet.",
-step3:"<b>You earn</b> — part of the 1% fee from each of their trades goes to you, with nothing extra taken from anyone.",
+step3:"<b>You earn</b> — part of the 1% fee from their trades is allocated to you; referral payouts are not active yet.",
 shareTg:"Share on Telegram",networksTitle:"Supported networks",
 networksSub:"7 networks. To switch networks, change the network first, then pick your tokens.",wallet:"Wallet",
-footer:'AgentSwap · flat <span class="num">1%</span> fee on every swap · prices from CoinGecko, Solana route via Jupiter<br>This page is a single-file HTML mini-app; you can download a copy and host it anywhere.',
+footer:'AgentSwap · flat <span class="num">1%</span> fee on every swap · prices from CoinGecko, Solana via Jupiter, EVM via KyberSwap, Tron via SunSwap<br>This page is a single-file HTML mini-app; you can download a copy and host it anywhere.',
 download:"Download this page (HTML)",navSwap:"Swap",navPrices:"Prices",navAlerts:"Alerts",navReferral:"Invite",navAria:"Navigation",
 modalTitle:"Confirm swap",modalNote:"On confirm, your swap intent is sent to the AgentSwap bot and signing continues in your own wallet. No funds move without your signature.",
 cancel:"Cancel",confirmSend:"Confirm & send",mNetwork:"Network",mPay:"Pay",mReceive:"Estimated receive",mFee:"Fee (1%)",mMin:"Min. received",mRoute:"Route",mWallet:"Wallet",
@@ -481,9 +518,26 @@ tIntentCopied:"Swap intent copied; paste it in the AgentSwap bot to continue.",t
 tFindingToken:"Finding the token…",tTokenAdded:"Token {sym} added ✅",tTokenNotFound:"No token with this address was found on {net}.",
 tInvalidTarget:"Enter a valid target price.",tAlertSet:"Alert set 🔔",tAlertHit:"🎯 Price alert: {sym} reached {price}",
 tRefCopied:"Referral link copied ✅",tDownloaded:"agentswap.html downloaded.",
+feeWallet:"Fee wallet",feeNotConfigured:"Not configured yet",
+feeNoteSolana:"Solana fees are collected on-chain via Jupiter (platformFeeBps=100): 1% of the output token goes to the fee wallet above. If that wallet's token account for the output token does not exist yet, you will first sign a one-time creation (rent \u22480.002 SOL) before signing the swap.",
+feeNoteOther:"Fee wallet for this network is not configured yet: the quote shows the 1% fee, but no fee is collected and no swap is executed on this network yet.",
+modalNoteSolana:"On confirm, Jupiter builds the swap with the 1% platform fee to the fee wallet, and you sign it in Phantom. No funds move without your signature.",
+modalNoteOther:"Fee collection on this network is not configured yet, so confirming only sends the swap intent to the AgentSwap bot \u2014 no swap is executed and no fee is collected yet. No funds move without your signature.",
+feeNoteEvm:"EVM fees are collected on-chain via KyberSwap (referrer fee, 100 bps of the output token) to the fee wallet above, in the same transaction as the swap. 1inch is not used because its API requires a key; KyberSwap needs none. If you pay with a token, you may first sign an approval for the KyberSwap router.",
+feeNoteTron:"Tron swaps run through the SunSwap V2 router. SunSwap has no referrer-fee option, so 99% of your input is swapped and the 1% fee is sent to the fee wallet above as a separate transfer you sign after the swap (plus an approval first if your input is a TRC-20 token).",
+modalNoteEvm:"On confirm, KyberSwap builds the swap with the 1% referrer fee to the fee wallet, and you sign it in your wallet (an approval signature may come first for token inputs). No funds move without your signature.",
+modalNoteTron:"On confirm, 99% of your input is swapped on SunSwap and then you sign a separate 1% fee transfer to the fee wallet. No funds move without your signature.",
+confirmSignWallet:"Sign in wallet",tPreparingEvm:"Preparing swap via KyberSwap\u2026",
+tApproving:"Approving the router to spend your token\u2026 sign in your wallet.",
+tPreparingTron:"Preparing swap via SunSwap\u2026",
+tFeeTransfer:"Swap done \u2705 Now sign the 1% fee transfer.",
+tFeeNotSent:"Swap done, but the 1% fee transfer was not sent.",
+confirmSign:"Sign in Phantom",mFeeWallet:"Fee wallet",
+tPreparingSwap:"Preparing swap via Jupiter\u2026",tCreatingFeeAta:"Creating the fee wallet's token account (one-time)\u2026 sign in Phantom.",
+tFeeAtaCreated:"Fee token account created \u2705 Now sign the swap.",tSwapSent:"Swap sent \u2705 {sig}",tSwapFailed:"Swap failed: {msg}",viewTx:"View transaction",
 shareText:"Swap on 7 networks with AgentSwap — Solana, Ethereum, Base, Arbitrum, Polygon, BNB and Tron 👇"},
 fa:{docTitle:"AgentSwap — سواپ چندشبکه‌ای",subtitle:"سواپ چندشبکه‌ای",fee:"کارمزد",connectWallet:"اتصال کیف پول",langAria:"زبان",
-priceLoading:"قیمت آغازین ذخیره‌شده · در حال دریافت قیمت زنده…",priceSource:"قیمت‌ها: CoinGecko · مسیر سولانا: Jupiter",networksAria:"انتخاب شبکه",
+priceLoading:"قیمت آغازین ذخیره‌شده · در حال دریافت قیمت زنده…",priceSource:"قیمت‌ها: CoinGecko · سولانا: Jupiter · شبکه‌های EVM: KyberSwap · ترون: SunSwap",networksAria:"انتخاب شبکه",
 swap:"سواپ",swapSub:"شبکه‌ی {net} — مسیر: {route} · کیف پول: {wallet}",youPay:"پرداخت می‌کنی",youReceive:"دریافت می‌کنی",
 customLabel:"توکن دیگر با آدرس قرارداد",add:"افزودن",
 customNote:"آدرس قرارداد هر توکنی روی همین شبکه را بچسبان؛ نام و قیمتش از DexScreener گرفته و به فهرست اضافه می‌شود.",
@@ -502,15 +556,15 @@ priceStatusStored:"قیمت آغازین ذخیره‌شده (2027-01-01 20:21 U
 alerts:"هشدار قیمت",alertsSub:"وقتی قیمت به هدف رسید، همین‌جا خبرت می‌کنیم. هشدارها در همین نشست فعال‌اند.",
 token:"توکن",condition:"شرط",above:"بالاتر از",below:"پایین‌تر از",targetPrice:"قیمت هدف (دلار)",targetPh:"مثلاً 200",addAlert:"افزودن هشدار",
 alertEmpty:"هنوز هشداری نداری.<br>مثلاً: SOL بالاتر از 200 دلار",del:"حذف",now:"الان",hit:"رسید! 🎯",
-referral:"دعوت دوستان",referralSub:"لینک اختصاصی‌ات را بفرست؛ از کارمزد هر معامله‌ی دعوت‌شده‌ها سهم می‌گیری.",
+referral:"دعوت دوستان",referralSub:"لینک اختصاصی‌ات را بفرست؛ سهم رفرال از کارمزد ۱٪ همه‌ی سواپ‌ها پرداخت می‌شود. پرداخت سهم رفرال هنوز فعال نشده است.",
 copy:"کپی",refNoteId:"آیدی تلگرام تو: {id} — لینک اختصاصی‌ات آماده است.",
 refNoteNoId:"این صفحه را از داخل ربات AgentSwap باز کن تا آیدی تلگرامت خودکار در لینک قرار بگیرد.",
 step1:"<b>لینک را به اشتراک بگذار</b> — دوستت با همین لینک وارد ربات می‌شود و به‌عنوان دعوت‌شده‌ی تو ثبت می‌شود.",
 step2:"<b>او سواپ می‌کند</b> — روی هرکدام از ۷ شبکه، با کیف پول خودش.",
-step3:"<b>تو سهم می‌گیری</b> — بخشی از کارمزد ۱٪ هر معامله‌اش به تو می‌رسد؛ بدون اینکه از جیب کسی اضافه کم شود.",
+step3:"<b>تو سهم می‌گیری</b> — بخشی از کارمزد ۱٪ معامله‌های او برای تو کنار گذاشته می‌شود؛ پرداخت سهم رفرال هنوز فعال نشده است.",
 shareTg:"اشتراک‌گذاری در تلگرام",networksTitle:"شبکه‌های پشتیبانی‌شده",
 networksSub:"۷ شبکه. برای جابه‌جایی بین شبکه‌ها اول شبکه را عوض کن، بعد توکن‌ها را انتخاب کن.",wallet:"کیف پول",
-footer:'AgentSwap · کارمزد ثابت <span class="num">1%</span> روی هر سواپ · قیمت‌ها از CoinGecko و مسیر سولانا از Jupiter<br>این صفحه یک مینی‌اپ تک‌فایل HTML است؛ می‌توانی نسخه‌اش را دانلود و هرجا میزبانی کنی.',
+footer:'AgentSwap · کارمزد ثابت <span class="num">1%</span> روی هر سواپ · قیمت‌ها از CoinGecko، سولانا از Jupiter، شبکه‌های EVM از KyberSwap و ترون از SunSwap<br>این صفحه یک مینی‌اپ تک‌فایل HTML است؛ می‌توانی نسخه‌اش را دانلود و هرجا میزبانی کنی.',
 download:"دانلود همین صفحه (HTML)",navSwap:"سواپ",navPrices:"قیمت‌ها",navAlerts:"هشدار",navReferral:"دعوت",navAria:"ناوبری",
 modalTitle:"تأیید سواپ",modalNote:"با تأیید، قصد سواپ به ربات AgentSwap فرستاده می‌شود و ادامه‌ی امضا در کیف پول خودت انجام می‌شود. هیچ وجهی بدون امضای تو جابه‌جا نمی‌شود.",
 cancel:"انصراف",confirmSend:"تأیید و ارسال",mNetwork:"شبکه",mPay:"پرداخت",mReceive:"دریافت تخمینی",mFee:"کارمزد (1%)",mMin:"حداقل دریافتی",mRoute:"مسیر",mWallet:"کیف پول",
@@ -529,9 +583,26 @@ tIntentCopied:"قصد سواپ کپی شد؛ در ربات AgentSwap پیستش 
 tFindingToken:"در حال پیدا کردن توکن…",tTokenAdded:"توکن {sym} اضافه شد ✅",tTokenNotFound:"توکن با این آدرس روی شبکه‌ی {net} پیدا نشد.",
 tInvalidTarget:"قیمت هدف معتبر وارد کن.",tAlertSet:"هشدار ثبت شد 🔔",tAlertHit:"🎯 هشدار قیمت: {sym} به {price} رسید",
 tRefCopied:"لینک دعوت کپی شد ✅",tDownloaded:"فایل agentswap.html دانلود شد.",
+feeWallet:"کیف پول کارمزد",feeNotConfigured:"هنوز تنظیم نشده",
+feeNoteSolana:"کارمزد سولانا روی زنجیره و از طریق Jupiter گرفته می‌شود (platformFeeBps=100): ۱٪ توکن دریافتی به کیف پول کارمزد بالا می‌رود. اگر حساب توکن آن کیف پول برای توکن مقصد هنوز ساخته نشده باشد، اول یک‌بار ساخت آن را امضا می‌کنی (اجاره \u2248۰٫۰۰۲ SOL) و بعد سواپ را امضا می‌کنی.",
+feeNoteOther:"کیف پول کارمزد این شبکه هنوز تنظیم نشده است: قیمت، کارمزد ۱٪ را نشان می‌دهد، اما فعلاً روی این شبکه نه کارمزدی گرفته می‌شود و نه سواپی اجرا می‌شود.",
+modalNoteSolana:"با تأیید، Jupiter سواپ را با کارمزد ۱٪ به کیف پول کارمزد می‌سازد و تو آن را در Phantom امضا می‌کنی. هیچ وجهی بدون امضای تو جابه‌جا نمی‌شود.",
+modalNoteOther:"گرفتن کارمزد روی این شبکه هنوز تنظیم نشده است؛ پس تأیید فقط قصد سواپ را به ربات AgentSwap می‌فرستد \u2014 فعلاً نه سواپی اجرا می‌شود و نه کارمزدی گرفته می‌شود. هیچ وجهی بدون امضای تو جابه‌جا نمی‌شود.",
+feeNoteEvm:"کارمزد شبکه‌های EVM روی زنجیره و از طریق KyberSwap گرفته می‌شود (کارمزد معرف، ۱۰۰ واحد پایه از توکن دریافتی) و در همان تراکنش سواپ به کیف پول کارمزد بالا می‌رود. از 1inch استفاده نشده چون API آن کلید می‌خواهد؛ KyberSwap کلید نمی‌خواهد. اگر با توکن پرداخت می‌کنی، شاید اول یک تأییدیه (Approve) برای روتر KyberSwap امضا کنی.",
+feeNoteTron:"سواپ ترون از روتر SunSwap V2 انجام می‌شود. SunSwap گزینه‌ی کارمزد معرف ندارد؛ پس ۹۹٪ مبلغ ورودی سواپ می‌شود و کارمزد ۱٪ به‌صورت یک انتقال جدا که بعد از سواپ امضا می‌کنی به کیف پول کارمزد بالا می‌رود (اگر ورودی توکن TRC-20 باشد، اول تأییدیه هم لازم است).",
+modalNoteEvm:"با تأیید، KyberSwap سواپ را با کارمزد معرف ۱٪ به کیف پول کارمزد می‌سازد و تو آن را در کیف پولت امضا می‌کنی (برای ورودی توکنی شاید اول امضای تأییدیه بیاید). هیچ وجهی بدون امضای تو جابه‌جا نمی‌شود.",
+modalNoteTron:"با تأیید، ۹۹٪ مبلغ ورودی روی SunSwap سواپ می‌شود و بعد انتقال جداگانه‌ی کارمزد ۱٪ به کیف پول کارمزد را امضا می‌کنی. هیچ وجهی بدون امضای تو جابه‌جا نمی‌شود.",
+confirmSignWallet:"امضا در کیف پول",tPreparingEvm:"در حال آماده‌سازی سواپ با KyberSwap\u2026",
+tApproving:"در حال تأیید روتر برای خرج توکنت\u2026 در کیف پولت امضا کن.",
+tPreparingTron:"در حال آماده‌سازی سواپ با SunSwap\u2026",
+tFeeTransfer:"سواپ انجام شد \u2705 حالا انتقال کارمزد ۱٪ را امضا کن.",
+tFeeNotSent:"سواپ انجام شد، اما انتقال کارمزد ۱٪ ارسال نشد.",
+confirmSign:"امضا در Phantom",mFeeWallet:"کیف پول کارمزد",
+tPreparingSwap:"در حال آماده‌سازی سواپ با Jupiter\u2026",tCreatingFeeAta:"در حال ساخت حساب توکن کیف پول کارمزد (فقط یک‌بار)\u2026 در Phantom امضا کن.",
+tFeeAtaCreated:"حساب توکن کارمزد ساخته شد \u2705 حالا سواپ را امضا کن.",tSwapSent:"سواپ ارسال شد \u2705 {sig}",tSwapFailed:"سواپ انجام نشد: {msg}",viewTx:"مشاهده تراکنش",
 shareText:"با AgentSwap روی ۷ شبکه سواپ کن — سولانا، اتریوم، Base، آربیتروم، پالیگان، BNB و ترون 👇"},
 ar:{docTitle:"AgentSwap — مبادلة متعددة الشبكات",subtitle:"مبادلة متعددة الشبكات",fee:"الرسوم",connectWallet:"ربط المحفظة",langAria:"اللغة",
-priceLoading:"أسعار الافتتاح المحفوظة · جارٍ جلب الأسعار الحية…",priceSource:"الأسعار: CoinGecko · مسار سولانا: Jupiter",networksAria:"اختيار الشبكة",
+priceLoading:"أسعار الافتتاح المحفوظة · جارٍ جلب الأسعار الحية…",priceSource:"الأسعار: CoinGecko · سولانا: Jupiter · شبكات EVM: KyberSwap · ترون: SunSwap",networksAria:"اختيار الشبكة",
 swap:"مبادلة",swapSub:"شبكة {net} — المسار: {route} · المحفظة: {wallet}",youPay:"تدفع",youReceive:"تستلم",
 customLabel:"أي رمز آخر عبر عنوان العقد",add:"إضافة",
 customNote:"الصق عنوان عقد أي رمز على هذه الشبكة؛ سيتم جلب اسمه وسعره من DexScreener وإضافته إلى القائمة.",
@@ -550,15 +621,15 @@ priceStatusStored:"أسعار الافتتاح المحفوظة (2027-01-01 20:2
 alerts:"تنبيهات الأسعار",alertsSub:"سنعلمك هنا فور وصول السعر إلى هدفك. تبقى التنبيهات فعالة في هذه الجلسة.",
 token:"الرمز",condition:"الشرط",above:"أعلى من",below:"أدنى من",targetPrice:"السعر المستهدف (دولار)",targetPh:"مثال: 200",addAlert:"إضافة تنبيه",
 alertEmpty:"لا تنبيهات بعد.<br>مثال: SOL أعلى من 200 دولار",del:"حذف",now:"الآن",hit:"تحقق! 🎯",
-referral:"دعوة الأصدقاء",referralSub:"أرسل رابطك الخاص واحصل على حصة من رسوم كل صفقة يجريها مدعوّوك.",
+referral:"دعوة الأصدقاء",referralSub:"أرسل رابطك الخاص؛ تأتي حصتك من رسم 1% على كل مبادلة. مدفوعات الإحالة غير مفعّلة بعد.",
 copy:"نسخ",refNoteId:"معرّف تيليجرام الخاص بك: {id} — رابطك الخاص جاهز.",
 refNoteNoId:"افتح هذه الصفحة من داخل بوت AgentSwap ليُضاف معرّف تيليجرام الخاص بك إلى الرابط تلقائيًا.",
 step1:"<b>شارك الرابط</b> — يدخل صديقك البوت عبره ويُسجَّل كمدعوّ منك.",
 step2:"<b>يقوم بالمبادلة</b> — على أي من الشبكات السبع، بمحفظته الخاصة.",
-step3:"<b>تحصل على حصتك</b> — جزء من رسم 1% على كل صفقة من صفقاته يذهب إليك، دون اقتطاع إضافي من أحد.",
+step3:"<b>تحصل على حصتك</b> — يُخصَّص لك جزء من رسم 1% على صفقاته؛ مدفوعات الإحالة غير مفعّلة بعد.",
 shareTg:"المشاركة في تيليجرام",networksTitle:"الشبكات المدعومة",
 networksSub:"7 شبكات. للتبديل بين الشبكات غيّر الشبكة أولًا ثم اختر الرموز.",wallet:"المحفظة",
-footer:'AgentSwap · رسم ثابت <span class="num">1%</span> على كل مبادلة · الأسعار من CoinGecko ومسار سولانا عبر Jupiter<br>هذه الصفحة تطبيق مصغر HTML من ملف واحد؛ يمكنك تنزيل نسخة واستضافتها في أي مكان.',
+footer:'AgentSwap · رسم ثابت <span class="num">1%</span> على كل مبادلة · الأسعار من CoinGecko، سولانا عبر Jupiter، شبكات EVM عبر KyberSwap، ترون عبر SunSwap<br>هذه الصفحة تطبيق مصغر HTML من ملف واحد؛ يمكنك تنزيل نسخة واستضافتها في أي مكان.',
 download:"تنزيل هذه الصفحة (HTML)",navSwap:"مبادلة",navPrices:"الأسعار",navAlerts:"تنبيه",navReferral:"دعوة",navAria:"التنقل",
 modalTitle:"تأكيد المبادلة",modalNote:"عند التأكيد تُرسَل نية المبادلة إلى بوت AgentSwap ويستمر التوقيع في محفظتك. لا تتحرك أي أموال دون توقيعك.",
 cancel:"إلغاء",confirmSend:"تأكيد وإرسال",mNetwork:"الشبكة",mPay:"الدفع",mReceive:"الاستلام التقديري",mFee:"الرسوم (1%)",mMin:"الحد الأدنى للاستلام",mRoute:"المسار",mWallet:"المحفظة",
@@ -577,9 +648,26 @@ tIntentCopied:"نُسخت نية المبادلة؛ الصقها في بوت Age
 tFindingToken:"جارٍ البحث عن الرمز…",tTokenAdded:"أُضيف الرمز {sym} ✅",tTokenNotFound:"لم يتم العثور على رمز بهذا العنوان على {net}.",
 tInvalidTarget:"أدخل سعرًا مستهدفًا صالحًا.",tAlertSet:"تم تعيين التنبيه 🔔",tAlertHit:"🎯 تنبيه سعر: وصل {sym} إلى {price}",
 tRefCopied:"نُسخ رابط الدعوة ✅",tDownloaded:"تم تنزيل agentswap.html.",
+feeWallet:"محفظة الرسوم",feeNotConfigured:"غير مُعدّة بعد",
+feeNoteSolana:"تُحصَّل رسوم سولانا على السلسلة عبر Jupiter (platformFeeBps=100): يذهب 1% من رمز الاستلام إلى محفظة الرسوم أعلاه. إذا لم يكن حساب الرمز لتلك المحفظة موجودًا بعد، ستوقّع أولًا إنشاءه لمرة واحدة (إيجار \u22480.002 SOL) قبل توقيع المبادلة.",
+feeNoteOther:"محفظة الرسوم لهذه الشبكة غير مُعدّة بعد: يعرض السعر رسم 1%، لكن لا تُحصَّل رسوم ولا تُنفَّذ مبادلة على هذه الشبكة بعد.",
+modalNoteSolana:"عند التأكيد يبني Jupiter المبادلة مع رسم المنصة 1% إلى محفظة الرسوم، وتوقّعها في Phantom. لا تتحرك أموال دون توقيعك.",
+modalNoteOther:"تحصيل الرسوم على هذه الشبكة غير مُعدّ بعد، لذا التأكيد يرسل نية المبادلة فقط إلى بوت AgentSwap \u2014 لا تُنفَّذ مبادلة ولا تُحصَّل رسوم بعد. لا تتحرك أموال دون توقيعك.",
+feeNoteEvm:"تُحصَّل رسوم شبكات EVM على السلسلة عبر KyberSwap (رسم إحالة 100 نقطة أساس من رمز الاستلام) إلى محفظة الرسوم أعلاه، في نفس معاملة المبادلة. لا يُستخدم 1inch لأن واجهته تتطلب مفتاحًا؛ KyberSwap لا يحتاج مفتاحًا. إذا دفعت برمز، قد توقّع أولًا موافقة لراوتر KyberSwap.",
+feeNoteTron:"تتم مبادلات ترون عبر راوتر SunSwap V2. لا يملك SunSwap خيار رسم إحالة، لذا يُبادَل 99% من مبلغك ويُرسَل رسم 1% إلى محفظة الرسوم أعلاه كتحويل منفصل توقّعه بعد المبادلة (مع موافقة أولًا إذا كان الإدخال رمز TRC-20).",
+modalNoteEvm:"عند التأكيد يبني KyberSwap المبادلة مع رسم الإحالة 1% إلى محفظة الرسوم، وتوقّعها في محفظتك (قد تأتي موافقة أولًا لمدخلات الرموز). لا تتحرك أموال دون توقيعك.",
+modalNoteTron:"عند التأكيد يُبادَل 99% من مبلغك على SunSwap ثم توقّع تحويل رسم 1% منفصلًا إلى محفظة الرسوم. لا تتحرك أموال دون توقيعك.",
+confirmSignWallet:"التوقيع في المحفظة",tPreparingEvm:"جارٍ تحضير المبادلة عبر KyberSwap\u2026",
+tApproving:"جارٍ الموافقة على الراوتر لإنفاق رمزك\u2026 وقّع في محفظتك.",
+tPreparingTron:"جارٍ تحضير المبادلة عبر SunSwap\u2026",
+tFeeTransfer:"تمت المبادلة \u2705 وقّع الآن تحويل رسم 1%.",
+tFeeNotSent:"تمت المبادلة، لكن لم يُرسَل تحويل رسم 1%.",
+confirmSign:"التوقيع في Phantom",mFeeWallet:"محفظة الرسوم",
+tPreparingSwap:"جارٍ تحضير المبادلة عبر Jupiter\u2026",tCreatingFeeAta:"جارٍ إنشاء حساب رمز محفظة الرسوم (لمرة واحدة)\u2026 وقّع في Phantom.",
+tFeeAtaCreated:"تم إنشاء حساب رمز الرسوم \u2705 وقّع المبادلة الآن.",tSwapSent:"تم إرسال المبادلة \u2705 {sig}",tSwapFailed:"فشلت المبادلة: {msg}",viewTx:"عرض المعاملة",
 shareText:"بادِل على 7 شبكات مع AgentSwap — سولانا وإيثيريوم وBase وأربيتروم وبوليجون وBNB وترون 👇"},
 hi:{docTitle:"AgentSwap — मल्टी-चेन स्वैप",subtitle:"मल्टी-चेन स्वैप",fee:"शुल्क",connectWallet:"वॉलेट जोड़ें",langAria:"भाषा",
-priceLoading:"सहेजी गई शुरुआती कीमतें · लाइव कीमतें लाई जा रही हैं…",priceSource:"कीमतें: CoinGecko · सोलाना रूट: Jupiter",networksAria:"नेटवर्क चुनें",
+priceLoading:"सहेजी गई शुरुआती कीमतें · लाइव कीमतें लाई जा रही हैं…",priceSource:"कीमतें: CoinGecko · सोलाना: Jupiter · EVM: KyberSwap · ट्रॉन: SunSwap",networksAria:"नेटवर्क चुनें",
 swap:"स्वैप",swapSub:"{net} नेटवर्क — रूट: {route} · वॉलेट: {wallet}",youPay:"आप देते हैं",youReceive:"आपको मिलता है",
 customLabel:"कॉन्ट्रैक्ट पते से कोई अन्य टोकन",add:"जोड़ें",
 customNote:"इस नेटवर्क के किसी भी टोकन का कॉन्ट्रैक्ट पता चिपकाएँ; उसका नाम और कीमत DexScreener से लेकर सूची में जोड़ दी जाएगी।",
@@ -598,15 +686,15 @@ priceStatusStored:"सहेजी गई शुरुआती कीमते�
 alerts:"कीमत अलर्ट",alertsSub:"कीमत आपके लक्ष्य तक पहुँचते ही हम यहीं बता देंगे। अलर्ट इस सत्र में सक्रिय रहते हैं।",
 token:"टोकन",condition:"शर्त",above:"से ऊपर",below:"से नीचे",targetPrice:"लक्ष्य कीमत (USD)",targetPh:"जैसे 200",addAlert:"अलर्ट जोड़ें",
 alertEmpty:"अभी कोई अलर्ट नहीं।<br>उदाहरण: SOL $200 से ऊपर",del:"हटाएँ",now:"अभी",hit:"पहुँच गया! 🎯",
-referral:"दोस्तों को बुलाएँ",referralSub:"अपना निजी लिंक भेजें और अपने आमंत्रितों के हर ट्रेड के शुल्क में हिस्सा पाएँ।",
+referral:"दोस्तों को बुलाएँ",referralSub:"अपना लिंक भेजें; आपकी रेफ़रल हिस्सेदारी हर स्वैप के 1% शुल्क से आती है। रेफ़रल भुगतान अभी सक्रिय नहीं है।",
 copy:"कॉपी",refNoteId:"आपकी Telegram ID: {id} — आपका निजी लिंक तैयार है।",
 refNoteNoId:"यह पेज AgentSwap बॉट के अंदर से खोलें ताकि आपकी Telegram ID लिंक में अपने आप जुड़ जाए।",
 step1:"<b>लिंक साझा करें</b> — आपका दोस्त उसी से बॉट में आता है और आपके आमंत्रित के रूप में दर्ज होता है।",
-step2:"<b>वह स्वैप करता है</b> — 7 नेटवर्कों में से किसी पर भी, अपने वॉलेट से।",
-step3:"<b>आपको हिस्सा मिलता है</b> — उसके हर ट्रेड के 1% शुल्क का एक हिस्सा आपको मिलता है, किसी से अतिरिक्त कटौती के बिना।",
+step2:"<b>वे स्वैप करते हैं</b> — 7 नेटवर्कों में से किसी पर भी, अपने वॉलेट से।",
+step3:"<b>आप कमाते हैं</b> — उनके ट्रेड के 1% शुल्क का हिस्सा आपके लिए रखा जाता है; रेफ़रल भुगतान अभी सक्रिय नहीं है।",
 shareTg:"Telegram पर साझा करें",networksTitle:"समर्थित नेटवर्क",
 networksSub:"7 नेटवर्क। नेटवर्क बदलने के लिए पहले नेटवर्क बदलें, फिर टोकन चुनें।",wallet:"वॉलेट",
-footer:'AgentSwap · हर स्वैप पर स्थिर <span class="num">1%</span> शुल्क · कीमतें CoinGecko से, सोलाना रूट Jupiter से<br>यह पेज एकल-फ़ाइल HTML मिनी-ऐप है; आप इसकी प्रति डाउनलोड करके कहीं भी होस्ट कर सकते हैं।',
+footer:'AgentSwap · हर स्वैप पर स्थिर <span class="num">1%</span> शुल्क · कीमतें CoinGecko से, सोलाना Jupiter से, EVM KyberSwap से, ट्रॉन SunSwap से<br>यह पेज एकल-फ़ाइल HTML मिनी-ऐप है; आप इसकी प्रति डाउनलोड करके कहीं भी होस्ट कर सकते हैं।',
 download:"यह पेज डाउनलोड करें (HTML)",navSwap:"स्वैप",navPrices:"कीमतें",navAlerts:"अलर्ट",navReferral:"आमंत्रण",navAria:"नेविगेशन",
 modalTitle:"स्वैप की पुष्टि करें",modalNote:"पुष्टि करने पर आपका स्वैप इरादा AgentSwap बॉट को भेजा जाता है और साइनिंग आपके अपने वॉलेट में जारी रहती है। आपके हस्ताक्षर के बिना कोई धन नहीं चलता।",
 cancel:"रद्द करें",confirmSend:"पुष्ट करें और भेजें",mNetwork:"नेटवर्क",mPay:"भुगतान",mReceive:"अनुमानित प्राप्ति",mFee:"शुल्क (1%)",mMin:"न्यूनतम प्राप्ति",mRoute:"रूट",mWallet:"वॉलेट",
@@ -625,9 +713,26 @@ tIntentCopied:"स्वैप इरादा कॉपी हो गया; �
 tFindingToken:"टोकन खोजा जा रहा है…",tTokenAdded:"टोकन {sym} जुड़ गया ✅",tTokenNotFound:"{net} पर इस पते का टोकन नहीं मिला।",
 tInvalidTarget:"मान्य लक्ष्य कीमत डालें।",tAlertSet:"अलर्ट सेट हो गया 🔔",tAlertHit:"🎯 कीमत अलर्ट: {sym} {price} तक पहुँचा",
 tRefCopied:"रेफरल लिंक कॉपी हो गया ✅",tDownloaded:"agentswap.html डाउनलोड हो गया।",
+feeWallet:"शुल्क वॉलेट",feeNotConfigured:"अभी सेट नहीं है",
+feeNoteSolana:"सोलाना शुल्क Jupiter के ज़रिए ऑन-चेन लिया जाता है (platformFeeBps=100): आउटपुट टोकन का 1% ऊपर वाले शुल्क वॉलेट में जाता है। यदि उस वॉलेट का टोकन खाता अभी नहीं है, तो स्वैप पर हस्ताक्षर से पहले एक बार उसका निर्माण हस्ताक्षर करेंगे (किराया \u22480.002 SOL)।",
+feeNoteOther:"इस नेटवर्क के लिए शुल्क वॉलेट अभी सेट नहीं है: कोट 1% शुल्क दिखाता है, लेकिन अभी इस नेटवर्क पर न शुल्क लिया जाता है, न स्वैप होता है।",
+modalNoteSolana:"पुष्टि पर Jupiter 1% प्लेटफ़ॉर्म शुल्क के साथ स्वैप बनाता है और आप Phantom में हस्ताक्षर करते हैं। आपके हस्ताक्षर के बिना कोई धन नहीं हिलता।",
+modalNoteOther:"इस नेटवर्क पर शुल्क वसूली अभी सेट नहीं है, इसलिए पुष्टि केवल स्वैप इरादा AgentSwap बॉट को भेजती है \u2014 अभी न स्वैप होता है, न शुल्क लिया जाता है। आपके हस्ताक्षर के बिना कोई धन नहीं हिलता।",
+feeNoteEvm:"EVM शुल्क KyberSwap के ज़रिए ऑन-चेन लिया जाता है (रेफ़रल शुल्क, आउटपुट टोकन का 100 bps) और स्वैप लेनदेन में ही ऊपर वाले शुल्क वॉलेट में जाता है। 1inch का उपयोग नहीं हुआ क्योंकि उसके API को कुंजी चाहिए; KyberSwap को नहीं चाहिए। टोकन से भुगतान पर पहले KyberSwap राउटर के लिए अनुमोदन हस्ताक्षर करना पड़ सकता है।",
+feeNoteTron:"ट्रॉन स्वैप SunSwap V2 राउटर से होता है। SunSwap में रेफ़रल शुल्क विकल्प नहीं है, इसलिए आपके इनपुट का 99% स्वैप होता है और 1% शुल्क स्वैप के बाद आपके हस्ताक्षर से अलग ट्रांसफ़र द्वारा शुल्क वॉलेट में जाता है (TRC-20 इनपुट पर पहले अनुमोदन भी)।",
+modalNoteEvm:"पुष्टि पर KyberSwap 1% रेफ़रल शुल्क के साथ स्वैप बनाता है और आप अपने वॉलेट में हस्ताक्षर करते हैं (टोकन इनपुट पर पहले अनुमोदन आ सकता है)। आपके हस्ताक्षर के बिना कोई धन नहीं हिलता।",
+modalNoteTron:"पुष्टि पर आपके इनपुट का 99% SunSwap पर स्वैप होता है, फिर आप शुल्क वॉलेट को अलग 1% शुल्क ट्रांसफ़र हस्ताक्षर करते हैं। आपके हस्ताक्षर के बिना कोई धन नहीं हिलता।",
+confirmSignWallet:"वॉलेट में हस्ताक्षर करें",tPreparingEvm:"KyberSwap से स्वैप तैयार हो रहा है\u2026",
+tApproving:"राउटर को आपका टोकन खर्च करने का अनुमोदन\u2026 वॉलेट में हस्ताक्षर करें।",
+tPreparingTron:"SunSwap से स्वैप तैयार हो रहा है\u2026",
+tFeeTransfer:"स्वैप हो गया \u2705 अब 1% शुल्क ट्रांसफ़र हस्ताक्षर करें।",
+tFeeNotSent:"स्वैप हो गया, लेकिन 1% शुल्क ट्रांसफ़र नहीं भेजा गया।",
+confirmSign:"Phantom में हस्ताक्षर करें",mFeeWallet:"शुल्क वॉलेट",
+tPreparingSwap:"Jupiter से स्वैप तैयार हो रहा है\u2026",tCreatingFeeAta:"शुल्क वॉलेट का टोकन खाता बनाया जा रहा है (एक बार)\u2026 Phantom में हस्ताक्षर करें।",
+tFeeAtaCreated:"शुल्क टोकन खाता बन गया \u2705 अब स्वैप पर हस्ताक्षर करें।",tSwapSent:"स्वैप भेजा गया \u2705 {sig}",tSwapFailed:"स्वैप विफल: {msg}",viewTx:"लेनदेन देखें",
 shareText:"AgentSwap से 7 नेटवर्कों पर स्वैप करें — सोलाना, एथेरियम, Base, आर्बिट्रम, पॉलीगॉन, BNB और ट्रॉन 👇"},
 zh:{docTitle:"AgentSwap — 多链兑换",subtitle:"多链兑换",fee:"手续费",connectWallet:"连接钱包",langAria:"语言",
-priceLoading:"已保存的开盘价格 · 正在获取实时价格…",priceSource:"价格：CoinGecko · Solana 路径：Jupiter",networksAria:"选择网络",
+priceLoading:"已保存的开盘价格 · 正在获取实时价格…",priceSource:"价格：CoinGecko · Solana：Jupiter · EVM：KyberSwap · Tron：SunSwap",networksAria:"选择网络",
 swap:"兑换",swapSub:"{net} 网络 — 路径：{route} · 钱包：{wallet}",youPay:"你支付",youReceive:"你收到",
 customLabel:"通过合约地址添加任意代币",add:"添加",
 customNote:"粘贴本网络上任意代币的合约地址；其名称和价格将从 DexScreener 获取并加入列表。",
@@ -646,15 +751,15 @@ priceStatusStored:"已保存的开盘价格（2027-01-01 20:21 UTC）· 实时�
 alerts:"价格提醒",alertsSub:"价格达到你的目标时，我们会在此处通知你。提醒在本会话中保持有效。",
 token:"代币",condition:"条件",above:"高于",below:"低于",targetPrice:"目标价格（美元）",targetPh:"例如 200",addAlert:"添加提醒",
 alertEmpty:"暂无提醒。<br>例如：SOL 高于 200 美元",del:"删除",now:"当前",hit:"已达到！🎯",
-referral:"邀请好友",referralSub:"发送你的专属链接，从被邀请者的每笔交易手续费中获得分成。",
+referral:"邀请好友",referralSub:"发送你的专属链接；你的推荐分成来自每笔兑换的 1% 手续费。推荐分成发放尚未启用。",
 copy:"复制",refNoteId:"你的 Telegram ID：{id}——你的专属链接已准备好。",
 refNoteNoId:"请从 AgentSwap 机器人内打开此页面，以便自动将你的 Telegram ID 加入链接。",
 step1:"<b>分享链接</b>——你的朋友通过该链接进入机器人，并登记为你的被邀请者。",
-step2:"<b>他进行兑换</b>——在 7 条网络中的任意一条上，用他自己的钱包。",
-step3:"<b>你获得分成</b>——他每笔交易 1% 手续费的一部分归你，不会额外扣任何人的钱。",
+step2:"<b>他们兑换</b> — 在 7 条网络中的任意一条上，用自己的钱包。",
+step3:"<b>你获得分成</b> — 其交易 1% 手续费的一部分为你预留；推荐分成发放尚未启用。",
 shareTg:"分享到 Telegram",networksTitle:"支持的网络",
 networksSub:"7 条网络。切换网络时请先更换网络，再选择代币。",wallet:"钱包",
-footer:'AgentSwap · 每笔兑换固定 <span class="num">1%</span> 手续费 · 价格来自 CoinGecko，Solana 路径经 Jupiter<br>本页是单文件 HTML 小程序；你可以下载副本并托管在任何地方。',
+footer:'AgentSwap · 每笔兑换固定 <span class="num">1%</span> 手续费 · 价格来自 CoinGecko，Solana 经 Jupiter，EVM 经 KyberSwap，Tron 经 SunSwap<br>本页是单文件 HTML 小程序；你可以下载副本并托管在任何地方。',
 download:"下载本页（HTML）",navSwap:"兑换",navPrices:"价格",navAlerts:"提醒",navReferral:"邀请",navAria:"导航",
 modalTitle:"确认兑换",modalNote:"确认后，你的兑换意向将发送给 AgentSwap 机器人，签名在你自己的钱包中继续。没有你的签名，任何资金都不会移动。",
 cancel:"取消",confirmSend:"确认并发送",mNetwork:"网络",mPay:"支付",mReceive:"预计收到",mFee:"手续费（1%）",mMin:"最少收到",mRoute:"路径",mWallet:"钱包",
@@ -673,9 +778,26 @@ tIntentCopied:"兑换意向已复制；粘贴到 AgentSwap 机器人中继续。
 tFindingToken:"正在查找代币…",tTokenAdded:"代币 {sym} 已添加 ✅",tTokenNotFound:"在 {net} 上未找到此地址的代币。",
 tInvalidTarget:"请输入有效的目标价格。",tAlertSet:"提醒已设置 🔔",tAlertHit:"🎯 价格提醒：{sym} 已达到 {price}",
 tRefCopied:"邀请链接已复制 ✅",tDownloaded:"agentswap.html 已下载。",
+feeWallet:"手续费钱包",feeNotConfigured:"尚未配置",
+feeNoteSolana:"Solana 手续费通过 Jupiter 在链上收取（platformFeeBps=100）：输出代币的 1% 进入上方手续费钱包。若该钱包的输出代币账户尚不存在，你需先签署一次创建（租金 \u22480.002 SOL），再签署兑换。",
+feeNoteOther:"该网络的手续费钱包尚未配置：报价显示 1% 手续费，但目前该网络不收取手续费，也不执行兑换。",
+modalNoteSolana:"确认后，Jupiter 将构建带 1% 平台手续费的兑换，你在 Phantom 中签署。未经你签署，资金不会移动。",
+modalNoteOther:"该网络尚未配置手续费收取，确认仅将兑换意向发送给 AgentSwap 机器人 \u2014 目前不执行兑换，也不收取手续费。未经你签署，资金不会移动。",
+feeNoteEvm:"EVM 手续费通过 KyberSwap 在链上收取（推荐费，输出代币的 100 个基点），在同一笔兑换交易中进入上方手续费钱包。未使用 1inch，因为其 API 需要密钥；KyberSwap 无需密钥。若用代币支付，你可能需先签署对 KyberSwap 路由器的授权。",
+feeNoteTron:"Tron 兑换经 SunSwap V2 路由器执行。SunSwap 没有推荐费选项，因此你输入的 99% 用于兑换，1% 手续费在兑换后由你签署一笔单独转账到手续费钱包（TRC-20 输入还需先授权）。",
+modalNoteEvm:"确认后，KyberSwap 将构建带 1% 推荐费的兑换，你在钱包中签署（代币输入可能先签署授权）。未经你签署，资金不会移动。",
+modalNoteTron:"确认后，你输入的 99% 在 SunSwap 上兑换，随后你签署一笔单独的 1% 手续费转账到手续费钱包。未经你签署，资金不会移动。",
+confirmSignWallet:"在钱包中签署",tPreparingEvm:"正在通过 KyberSwap 准备兑换\u2026",
+tApproving:"正在授权路由器使用你的代币\u2026 请在钱包中签署。",
+tPreparingTron:"正在通过 SunSwap 准备兑换\u2026",
+tFeeTransfer:"兑换完成 \u2705 现在签署 1% 手续费转账。",
+tFeeNotSent:"兑换完成，但 1% 手续费转账未发送。",
+confirmSign:"在 Phantom 中签署",mFeeWallet:"手续费钱包",
+tPreparingSwap:"正在通过 Jupiter 准备兑换\u2026",tCreatingFeeAta:"正在创建手续费钱包的代币账户（仅一次）\u2026 请在 Phantom 中签署。",
+tFeeAtaCreated:"手续费代币账户已创建 \u2705 现在签署兑换。",tSwapSent:"兑换已发送 \u2705 {sig}",tSwapFailed:"兑换失败：{msg}",viewTx:"查看交易",
 shareText:"用 AgentSwap 在 7 条网络上兑换——Solana、以太坊、Base、Arbitrum、Polygon、BNB 和 Tron 👇"},
 es:{docTitle:"AgentSwap — Intercambio multichain",subtitle:"Intercambio multichain",fee:"Comisión",connectWallet:"Conectar billetera",langAria:"Idioma",
-priceLoading:"Precios iniciales guardados · obteniendo precios en vivo…",priceSource:"Precios: CoinGecko · ruta Solana: Jupiter",networksAria:"Elegir red",
+priceLoading:"Precios iniciales guardados · obteniendo precios en vivo…",priceSource:"Precios: CoinGecko · Solana: Jupiter · EVM: KyberSwap · Tron: SunSwap",networksAria:"Elegir red",
 swap:"Intercambiar",swapSub:"Red {net} — ruta: {route} · billetera: {wallet}",youPay:"Pagas",youReceive:"Recibes",
 customLabel:"Otro token por dirección de contrato",add:"Añadir",
 customNote:"Pega la dirección de contrato de cualquier token de esta red; su nombre y precio se obtienen de DexScreener y se añade a la lista.",
@@ -694,15 +816,15 @@ priceStatusStored:"Precios iniciales guardados (2027-01-01 20:21 UTC) · falló 
 alerts:"Alertas de precio",alertsSub:"Te avisaremos aquí cuando el precio alcance tu objetivo. Las alertas siguen activas en esta sesión.",
 token:"Token",condition:"Condición",above:"Por encima de",below:"Por debajo de",targetPrice:"Precio objetivo (USD)",targetPh:"p. ej. 200",addAlert:"Añadir alerta",
 alertEmpty:"Aún no hay alertas.<br>Por ejemplo: SOL por encima de $200",del:"Eliminar",now:"ahora",hit:"¡Alcanzado! 🎯",
-referral:"Invitar amigos",referralSub:"Envía tu enlace personal y gana una parte de la comisión de cada operación de tus invitados.",
+referral:"Invitar amigos",referralSub:"Envía tu enlace personal; tu parte de referido sale de la comisión del 1% en cada intercambio. Los pagos por referidos aún no están activos.",
 copy:"Copiar",refNoteId:"Tu ID de Telegram: {id} — tu enlace personal está listo.",
 refNoteNoId:"Abre esta página desde el bot AgentSwap para que tu ID de Telegram se añada al enlace automáticamente.",
 step1:"<b>Comparte el enlace</b>: tu amigo entra al bot con él y queda registrado como tu invitado.",
-step2:"<b>Él intercambia</b>: en cualquiera de las 7 redes, con su billetera.",
-step3:"<b>Tú ganas</b>: parte de la comisión del 1% de cada operación suya va para ti, sin quitar nada extra a nadie.",
+step2:"<b>Intercambia</b> — en cualquiera de las 7 redes, con su propia billetera.",
+step3:"<b>Ganas</b> — parte de la comisión del 1% de sus operaciones se reserva para ti; los pagos por referidos aún no están activos.",
 shareTg:"Compartir en Telegram",networksTitle:"Redes compatibles",
 networksSub:"7 redes. Para cambiar de red, cambia primero la red y luego elige los tokens.",wallet:"Billetera",
-footer:'AgentSwap · comisión fija del <span class="num">1%</span> en cada intercambio · precios de CoinGecko, ruta Solana vía Jupiter<br>Esta página es una miniapp HTML de un solo archivo; puedes descargar una copia y alojarla donde quieras.',
+footer:'AgentSwap · comisión fija del <span class="num">1%</span> en cada intercambio · precios de CoinGecko, Solana vía Jupiter, EVM vía KyberSwap, Tron vía SunSwap<br>Esta página es una miniapp HTML de un solo archivo; puedes descargar una copia y alojarla donde quieras.',
 download:"Descargar esta página (HTML)",navSwap:"Intercambiar",navPrices:"Precios",navAlerts:"Alertas",navReferral:"Invitar",navAria:"Navegación",
 modalTitle:"Confirmar intercambio",modalNote:"Al confirmar, tu intención de intercambio se envía al bot AgentSwap y la firma continúa en tu billetera. Ningún fondo se mueve sin tu firma.",
 cancel:"Cancelar",confirmSend:"Confirmar y enviar",mNetwork:"Red",mPay:"Pagas",mReceive:"Recibes (estimado)",mFee:"Comisión (1%)",mMin:"Mínimo a recibir",mRoute:"Ruta",mWallet:"Billetera",
@@ -721,9 +843,26 @@ tIntentCopied:"Intención copiada; pégala en el bot AgentSwap para continuar.",
 tFindingToken:"Buscando el token…",tTokenAdded:"Token {sym} añadido ✅",tTokenNotFound:"No se encontró un token con esa dirección en {net}.",
 tInvalidTarget:"Ingresa un precio objetivo válido.",tAlertSet:"Alerta creada 🔔",tAlertHit:"🎯 Alerta de precio: {sym} llegó a {price}",
 tRefCopied:"Enlace de invitación copiado ✅",tDownloaded:"agentswap.html descargado.",
+feeWallet:"Billetera de comisiones",feeNotConfigured:"Aún no configurada",
+feeNoteSolana:"Las comisiones de Solana se cobran on-chain vía Jupiter (platformFeeBps=100): el 1% del token recibido va a la billetera de comisiones. Si su cuenta de ese token aún no existe, primero firmarás su creación única (alquiler \u22480.002 SOL) y luego el intercambio.",
+feeNoteOther:"La billetera de comisiones de esta red aún no está configurada: la cotización muestra el 1%, pero aún no se cobra comisión ni se ejecuta el intercambio en esta red.",
+modalNoteSolana:"Al confirmar, Jupiter construye el intercambio con la comisión del 1% a la billetera de comisiones y lo firmas en Phantom. Sin tu firma no se mueve ningún fondo.",
+modalNoteOther:"El cobro de comisiones en esta red aún no está configurado, así que confirmar solo envía la intención al bot AgentSwap \u2014 aún no se ejecuta el intercambio ni se cobra comisión. Sin tu firma no se mueve ningún fondo.",
+feeNoteEvm:"Las comisiones EVM se cobran on-chain vía KyberSwap (comisión de referido, 100 bps del token recibido) a la billetera de comisiones, en la misma transacción del intercambio. No se usa 1inch porque su API requiere clave; KyberSwap no necesita ninguna. Si pagas con un token, puede que primero firmes una aprobación para el router de KyberSwap.",
+feeNoteTron:"Los intercambios en Tron van por el router SunSwap V2. SunSwap no tiene opción de comisión de referido, así que se intercambia el 99% de tu importe y la comisión del 1% se envía a la billetera de comisiones como transferencia separada que firmas después (con aprobación previa si el importe es un token TRC-20).",
+modalNoteEvm:"Al confirmar, KyberSwap construye el intercambio con la comisión de referido del 1% a la billetera de comisiones y lo firmas en tu billetera (puede venir primero una aprobación para tokens). Sin tu firma no se mueve ningún fondo.",
+modalNoteTron:"Al confirmar, el 99% de tu importe se intercambia en SunSwap y luego firmas una transferencia separada de la comisión del 1% a la billetera de comisiones. Sin tu firma no se mueve ningún fondo.",
+confirmSignWallet:"Firmar en la billetera",tPreparingEvm:"Preparando el intercambio vía KyberSwap\u2026",
+tApproving:"Aprobando el router para gastar tu token\u2026 firma en tu billetera.",
+tPreparingTron:"Preparando el intercambio vía SunSwap\u2026",
+tFeeTransfer:"Intercambio hecho \u2705 Ahora firma la transferencia de la comisión del 1%.",
+tFeeNotSent:"Intercambio hecho, pero no se envió la transferencia de la comisión del 1%.",
+confirmSign:"Firmar en Phantom",mFeeWallet:"Billetera de comisiones",
+tPreparingSwap:"Preparando el intercambio vía Jupiter\u2026",tCreatingFeeAta:"Creando la cuenta de token de la billetera de comisiones (una vez)\u2026 firma en Phantom.",
+tFeeAtaCreated:"Cuenta de comisiones creada \u2705 Ahora firma el intercambio.",tSwapSent:"Intercambio enviado \u2705 {sig}",tSwapFailed:"Intercambio fallido: {msg}",viewTx:"Ver transacción",
 shareText:"Intercambia en 7 redes con AgentSwap: Solana, Ethereum, Base, Arbitrum, Polygon, BNB y Tron 👇"},
 ru:{docTitle:"AgentSwap — мультичейн-обмен",subtitle:"Мультичейн-обмен",fee:"Комиссия",connectWallet:"Подключить кошелёк",langAria:"Язык",
-priceLoading:"Сохранённые цены открытия · получаем живые цены…",priceSource:"Цены: CoinGecko · маршрут Solana: Jupiter",networksAria:"Выбор сети",
+priceLoading:"Сохранённые цены открытия · получаем живые цены…",priceSource:"Цены: CoinGecko · Solana: Jupiter · EVM: KyberSwap · Tron: SunSwap",networksAria:"Выбор сети",
 swap:"Обмен",swapSub:"Сеть {net} — маршрут: {route} · кошелёк: {wallet}",youPay:"Вы отдаёте",youReceive:"Вы получаете",
 customLabel:"Другой токен по адресу контракта",add:"Добавить",
 customNote:"Вставьте адрес контракта любого токена этой сети; его название и цена будут получены с DexScreener и добавлены в список.",
@@ -742,15 +881,15 @@ priceStatusStored:"Сохранённые цены открытия (2027-01-01 
 alerts:"Ценовые оповещения",alertsSub:"Мы сообщим прямо здесь, когда цена достигнет вашей цели. Оповещения активны в этой сессии.",
 token:"Токен",condition:"Условие",above:"Выше",below:"Ниже",targetPrice:"Целевая цена (USD)",targetPh:"например, 200",addAlert:"Добавить оповещение",
 alertEmpty:"Оповещений пока нет.<br>Например: SOL выше $200",del:"Удалить",now:"сейчас",hit:"Достигнуто! 🎯",
-referral:"Пригласить друзей",referralSub:"Отправьте свою ссылку и получайте часть комиссии с каждой сделки приглашённых.",
+referral:"Пригласить друзей",referralSub:"Отправьте личную ссылку; ваша реферальная доля идёт из комиссии 1% с каждого обмена. Выплаты по рефералам пока не активны.",
 copy:"Копировать",refNoteId:"Ваш Telegram ID: {id} — ваша ссылка готова.",
 refNoteNoId:"Откройте эту страницу из бота AgentSwap, чтобы ваш Telegram ID автоматически добавился в ссылку.",
 step1:"<b>Поделитесь ссылкой</b> — друг входит в бота по ней и регистрируется как ваш приглашённый.",
-step2:"<b>Он обменивает</b> — в любой из 7 сетей, со своего кошелька.",
-step3:"<b>Вы зарабатываете</b> — часть комиссии 1% с каждой его сделки идёт вам, без лишних удержаний с кого-либо.",
+step2:"<b>Он обменивает</b> — в любой из 7 сетей со своего кошелька.",
+step3:"<b>Вы зарабатываете</b> — часть комиссии 1% с его сделок резервируется для вас; выплаты по рефералам пока не активны.",
 shareTg:"Поделиться в Telegram",networksTitle:"Поддерживаемые сети",
 networksSub:"7 сетей. Чтобы сменить сеть, сначала смените сеть, затем выберите токены.",wallet:"Кошелёк",
-footer:'AgentSwap · фиксированная комиссия <span class="num">1%</span> на каждый обмен · цены с CoinGecko, маршрут Solana через Jupiter<br>Эта страница — однофайловое HTML-мини-приложение; вы можете скачать копию и разместить её где угодно.',
+footer:'AgentSwap · фиксированная комиссия <span class="num">1%</span> на каждый обмен · цены с CoinGecko, Solana через Jupiter, EVM через KyberSwap, Tron через SunSwap<br>Эта страница — однофайловое HTML-мини-приложение; вы можете скачать копию и разместить её где угодно.',
 download:"Скачать эту страницу (HTML)",navSwap:"Обмен",navPrices:"Цены",navAlerts:"Оповещения",navReferral:"Пригласить",navAria:"Навигация",
 modalTitle:"Подтверждение обмена",modalNote:"При подтверждении ваше намерение обмена отправляется боту AgentSwap, а подписание продолжается в вашем кошельке. Без вашей подписи средства не движутся.",
 cancel:"Отмена",confirmSend:"Подтвердить и отправить",mNetwork:"Сеть",mPay:"Отдаёте",mReceive:"Получаете (оценка)",mFee:"Комиссия (1%)",mMin:"Минимум к получению",mRoute:"Маршрут",mWallet:"Кошелёк",
@@ -769,6 +908,23 @@ tIntentCopied:"Намерение скопировано; вставьте ег�
 tFindingToken:"Ищем токен…",tTokenAdded:"Токен {sym} добавлен ✅",tTokenNotFound:"Токен с этим адресом в сети {net} не найден.",
 tInvalidTarget:"Введите действительную целевую цену.",tAlertSet:"Оповещение установлено 🔔",tAlertHit:"🎯 Ценовое оповещение: {sym} достиг {price}",
 tRefCopied:"Реферальная ссылка скопирована ✅",tDownloaded:"agentswap.html скачан.",
+feeWallet:"Комиссионный кошелёк",feeNotConfigured:"Пока не настроен",
+feeNoteSolana:"Комиссия Solana взимается on-chain через Jupiter (platformFeeBps=100): 1% выходного токена идёт в комиссионный кошелёк выше. Если его токен-аккаунта для выходного токена ещё нет, сначала вы подпишете его одноразовое создание (рента \u22480.002 SOL), затем обмен.",
+feeNoteOther:"Комиссионный кошелёк для этой сети пока не настроен: котировка показывает комиссию 1%, но пока в этой сети комиссия не взимается и обмен не выполняется.",
+modalNoteSolana:"При подтверждении Jupiter соберёт обмен с комиссией платформы 1% в комиссионный кошелёк, а вы подпишете его в Phantom. Без вашей подписи средства не двигаются.",
+modalNoteOther:"Взимание комиссии в этой сети пока не настроено, поэтому подтверждение лишь отправляет намерение обмена боту AgentSwap \u2014 пока обмен не выполняется и комиссия не взимается. Без вашей подписи средства не двигаются.",
+feeNoteEvm:"Комиссия EVM взимается on-chain через KyberSwap (реферальная комиссия, 100 б.п. выходного токена) в комиссионный кошелёк выше, в той же транзакции обмена. 1inch не используется, так как его API требует ключ; KyberSwap ключ не нужен. При оплате токеном сначала может понадобиться подпись одобрения для роутера KyberSwap.",
+feeNoteTron:"Обмены Tron идут через роутер SunSwap V2. У SunSwap нет реферальной комиссии, поэтому обменивается 99% вашей суммы, а комиссия 1% отправляется в комиссионный кошелёк отдельным переводом, который вы подписываете после обмена (для TRC-20 сначала одобрение).",
+modalNoteEvm:"При подтверждении KyberSwap соберёт обмен с реферальной комиссией 1% в комиссионный кошелёк, а вы подпишете его в своём кошельке (для токенов сначала может быть одобрение). Без вашей подписи средства не двигаются.",
+modalNoteTron:"При подтверждении 99% вашей суммы обменивается на SunSwap, затем вы подписываете отдельный перевод комиссии 1% в комиссионный кошелёк. Без вашей подписи средства не двигаются.",
+confirmSignWallet:"Подписать в кошельке",tPreparingEvm:"Готовим обмен через KyberSwap\u2026",
+tApproving:"Одобряем роутеру тратить ваш токен\u2026 подпишите в кошельке.",
+tPreparingTron:"Готовим обмен через SunSwap\u2026",
+tFeeTransfer:"Обмен выполнен \u2705 Теперь подпишите перевод комиссии 1%.",
+tFeeNotSent:"Обмен выполнен, но перевод комиссии 1% не отправлен.",
+confirmSign:"Подписать в Phantom",mFeeWallet:"Комиссионный кошелёк",
+tPreparingSwap:"Готовим обмен через Jupiter\u2026",tCreatingFeeAta:"Создаём токен-аккаунт комиссионного кошелька (один раз)\u2026 подпишите в Phantom.",
+tFeeAtaCreated:"Токен-аккаунт комиссии создан \u2705 Теперь подпишите обмен.",tSwapSent:"Обмен отправлен \u2705 {sig}",tSwapFailed:"Обмен не выполнен: {msg}",viewTx:"Посмотреть транзакцию",
 shareText:"Обменивайте в 7 сетях с AgentSwap — Solana, Ethereum, Base, Arbitrum, Polygon, BNB и Tron 👇"}
 };
 function initialLang(){
@@ -841,7 +997,7 @@ function fillTokenSelect(sel, selected){
   });
 }
 function selectNetwork(n){
-  state.net=n; state.jupQuote=null;
+  state.net=n; state.aggQuote=null;
   state.from=n.tokens[0].sym;
   state.to=(n.tokens[1]||n.tokens[0]).sym;
   renderNetworks();
@@ -856,6 +1012,7 @@ function selectNetwork(n){
 var jupTimer=null;
 function updateQuote(){
   var from=tokenOf(state.from), to=tokenOf(state.to);
+  renderFeeConfig();
   $("fromIc").textContent=from.sym.charAt(0); $("fromIc").style.background=from.c;
   $("toIc").textContent=to.sym.charAt(0); $("toIc").style.background=to.c;
   var amt=parseFloat($("fromAmount").value);
@@ -870,48 +1027,75 @@ function updateQuote(){
     updateChartHead(); return;
   }
   $("swapBtn").disabled=false;
-  var gross, impact=null, source="estimate";
-  if (state.net.type==="solana" && state.jupQuote && state.jupQuote.key===quoteKey(amt)){
-    gross=state.jupQuote.out; impact=state.jupQuote.impact; source="Jupiter";
+  var received, feeAmt, minReceived, impact=null, source=null, feeSym=to.sym, feePrice=pt;
+  if (state.aggQuote && state.aggQuote.key===quoteKey(amt) && state.aggQuote.net===state.net.id){
+    /* Aggregator quotes are already net of the 1% fee (Jupiter
+       platformFeeBps / KyberSwap referrer fee on the output token;
+       SunSwap quotes swap 99% of the input). Do not subtract it again. */
+    received=state.aggQuote.out; feeAmt=state.aggQuote.fee;
+    minReceived=state.aggQuote.min; impact=state.aggQuote.impact; source=state.aggQuote.source;
+    if (state.aggQuote.feeSym){ feeSym=state.aggQuote.feeSym; feePrice=(feeSym===from.sym?pf:pt); }
   } else {
-    gross=amt*pf/pt;
+    var gross=amt*pf/pt;
+    feeAmt=gross*FEE; received=gross-feeAmt;
+    minReceived=received*(1-state.slip/100);
   }
-  var feeAmt=gross*FEE, received=gross-feeAmt;
-  var minReceived=received*(1-state.slip/100);
   $("toAmount").value=fmt(received);
-  $("toUsd").textContent="≈ "+fmtUsd(received*pt)+(source==="Jupiter"?" · Jupiter":" · "+t("estimated"));
+  $("toUsd").textContent="≈ "+fmtUsd(received*pt)+(source?" · "+source:" · "+t("estimated"));
   $("rateLine").textContent="1 "+from.sym+" ≈ "+fmt(pf/pt)+" "+to.sym;
-  $("feeLine").textContent=fmt(feeAmt)+" "+to.sym+" ("+fmtUsd(feeAmt*pt)+")";
+  $("feeLine").textContent=fmt(feeAmt)+" "+feeSym+" ("+fmtUsd(feeAmt*feePrice)+")";
   $("minLine").textContent=fmt(minReceived)+" "+to.sym;
   $("impactLine").textContent=(impact===null||impact===undefined)?"—":fmt(impact,3)+"%";
   updateChartHead();
-  if (state.net.type==="solana") scheduleJupiter(amt);
+  if (!(state.aggQuote && state.aggQuote.key===quoteKey(amt) && state.aggQuote.net===state.net.id)){
+    if (state.net.type==="solana") scheduleJupiter(amt);
+    else if (state.net.type==="evm") scheduleKyber(amt);
+    else if (state.net.type==="tron") scheduleSunSwap(amt);
+  }
 }
 function quoteKey(amt){ return state.from+">"+state.to+":"+amt+":"+state.slip; }
 function scheduleJupiter(amt){
   clearTimeout(jupTimer);
   jupTimer=setTimeout(function(){ fetchJupiter(amt); },450);
 }
+var JUP_BASES=["https://lite-api.jup.ag/swap/v1","https://quote-api.jup.ag/v6"];
+function rawAmount(str, dec){
+  var txt=String(str).trim();
+  if (!/^\d*(\.\d*)?$/.test(txt) || txt==="" || txt===".") {
+    var n=parseFloat(txt); return isFinite(n) ? String(Math.round(n*Math.pow(10,dec))) : "0";
+  }
+  var parts=txt.split("."), whole=parts[0]||"0", frac=(parts[1]||"").slice(0,dec);
+  while (frac.length<dec) frac+="0";
+  return (whole+frac).replace(/^0+(?=\d)/,"");
+}
+function jupiterQuoteUrl(base, from, to, amtStr){
+  return base+"/quote?inputMint="+from.mint+"&outputMint="+to.mint+
+    "&amount="+rawAmount(amtStr,from.dec)+"&slippageBps="+Math.round(state.slip*100)+
+    "&platformFeeBps="+FEE_BPS;
+}
 function fetchJupiter(amt){
   var from=tokenOf(state.from), to=tokenOf(state.to);
   if (!from.mint||!to.mint) return;
-  var amountRaw=Math.round(amt*Math.pow(10,from.dec));
-  if (amountRaw<=0) return;
-  var qs="inputMint="+from.mint+"&outputMint="+to.mint+"&amount="+amountRaw+"&slippageBps="+Math.round(state.slip*100);
-  var urls=["https://lite-api.jup.ag/swap/v1/quote?"+qs, "https://quote-api.jup.ag/v6/quote?"+qs];
+  if (rawAmount($("fromAmount").value,from.dec)==="0") return;
   var key=quoteKey(amt);
   (function tryUrl(i){
-    if (i>=urls.length) return;
-    fetch(urls[i]).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    if (i>=JUP_BASES.length) return;
+    fetch(jupiterQuoteUrl(JUP_BASES[i],from,to,$("fromAmount").value))
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(d){
       if (!d || !d.outAmount) throw new Error("no quote");
-      state.jupQuote={key:key, out:parseFloat(d.outAmount)/Math.pow(10,to.dec),
-                      impact:(d.priceImpactPct!==undefined?parseFloat(d.priceImpactPct)*100:null)};
-      if (quoteKey(parseFloat($("fromAmount").value))===key) updateQuoteNoFetch();
+      var out=parseFloat(d.outAmount)/Math.pow(10,to.dec);
+      var fee=(d.platformFee && d.platformFee.amount)
+        ? parseFloat(d.platformFee.amount)/Math.pow(10,to.dec)
+        : out/(1-FEE)*FEE;
+      state.aggQuote={key:key, net:"solana", source:"Jupiter", out:out, fee:fee,
+                      min:d.otherAmountThreshold ? parseFloat(d.otherAmountThreshold)/Math.pow(10,to.dec) : out*(1-state.slip/100),
+                      impact:(d.priceImpactPct!==undefined?parseFloat(d.priceImpactPct)*100:null),
+                      raw:d, base:JUP_BASES[i]};
+      if (quoteKey(parseFloat($("fromAmount").value))===key) updateQuote();
     }).catch(function(){ tryUrl(i+1); });
   })(0);
 }
-function updateQuoteNoFetch(){ var q=state.jupQuote; updateQuote(); state.jupQuote=q; }
 
 /* ---------- Live prices ---------- */
 function allCgIds(){
@@ -952,7 +1136,7 @@ function renderPrices(){
       state.from=r.t.sym;
       if (state.to===state.from) state.to=(state.net.tokens.filter(function(x){return x.sym!==state.from;})[0]||state.net.tokens[0]).sym;
       fillTokenSelect($("fromToken"),state.from); fillTokenSelect($("toToken"),state.to);
-      state.jupQuote=null; updateQuote(); loadChart();
+      state.aggQuote=null; updateQuote(); loadChart();
       document.getElementById("swap").scrollIntoView({behavior:"smooth"});
     };
     box.appendChild(b);
@@ -1067,6 +1251,366 @@ function connectWallet(){
 $("walletBtn").onclick=connectWallet;
 $("connectBtn2").onclick=connectWallet;
 
+/* ---------- Solana swap execution (Jupiter, platform fee) ---------- */
+var SOLANA_RPC="https://api.mainnet-beta.solana.com";
+var ATA_PROGRAM_ID="ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL";
+var swapExecuting=false;
+function loadSolanaWeb3(){
+  if (window.solanaWeb3) return Promise.resolve(window.solanaWeb3);
+  return new Promise(function(resolve,reject){
+    var sc=document.createElement("script");
+    sc.src="https://unpkg.com/@solana/web3.js@1.98.2/lib/index.iife.min.js";
+    sc.onload=function(){ window.solanaWeb3 ? resolve(window.solanaWeb3) : reject(new Error("solana web3 failed to load")); };
+    sc.onerror=function(){ reject(new Error("solana web3 failed to load")); };
+    document.head.appendChild(sc);
+  });
+}
+function solanaRpc(method, params){
+  return fetch(SOLANA_RPC,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({jsonrpc:"2.0",id:1,method:method,params:params})})
+  .then(function(r){ return r.json(); })
+  .then(function(d){ if (d.error) throw new Error(d.error.message||"RPC error"); return d.result; });
+}
+function confirmSignature(sig){
+  var tries=0;
+  return new Promise(function(resolve,reject){
+    (function poll(){
+      solanaRpc("getSignatureStatuses",[[sig],{searchTransactionHistory:true}])
+      .then(function(res){
+        var st=res && res.value && res.value[0];
+        if (st && st.err) { reject(new Error("transaction failed on-chain")); return; }
+        if (st && (st.confirmationStatus==="confirmed" || st.confirmationStatus==="finalized")) { resolve(sig); return; }
+        if (++tries>40) { resolve(sig); return; } /* sent; confirmation still pending */
+        setTimeout(poll,1500);
+      }).catch(function(){ if (++tries>40) resolve(sig); else setTimeout(poll,1500); });
+    })();
+  });
+}
+/* feeAccount for Jupiter must be an initialized token account of the output
+   mint owned by the fee wallet (its ATA). Create it idempotently if missing;
+   the signer pays the one-time rent (~0.002 SOL). */
+function ensureFeeAta(provider, userPubkey, outputMint){
+  return loadSolanaWeb3().then(function(W){
+    return solanaRpc("getAccountInfo",[outputMint,{encoding:"base64"}]).then(function(mintInfo){
+      if (!mintInfo || !mintInfo.value) throw new Error("output mint not found");
+      var tokenProgram=new W.PublicKey(mintInfo.value.owner);
+      var owner=new W.PublicKey(FEE_WALLETS.solana);
+      var mint=new W.PublicKey(outputMint);
+      var ata=W.PublicKey.findProgramAddressSync(
+        [owner.toBuffer(), tokenProgram.toBuffer(), mint.toBuffer()],
+        new W.PublicKey(ATA_PROGRAM_ID))[0];
+      return solanaRpc("getAccountInfo",[ata.toBase58(),{encoding:"base64"}]).then(function(info){
+        if (info && info.value) return ata.toBase58();
+        toast(t("tCreatingFeeAta"));
+        var payer=new W.PublicKey(userPubkey);
+        var ix=new W.TransactionInstruction({
+          programId:new W.PublicKey(ATA_PROGRAM_ID),
+          keys:[
+            {pubkey:payer, isSigner:true,  isWritable:true},
+            {pubkey:ata,   isSigner:false, isWritable:true},
+            {pubkey:owner, isSigner:false, isWritable:false},
+            {pubkey:mint,  isSigner:false, isWritable:false},
+            {pubkey:W.SystemProgram.programId, isSigner:false, isWritable:false},
+            {pubkey:tokenProgram, isSigner:false, isWritable:false}
+          ],
+          data:new Uint8Array([1]) /* CreateIdempotent */
+        });
+        var tx=new W.Transaction().add(ix);
+        tx.feePayer=payer;
+        return solanaRpc("getLatestBlockhash",[{commitment:"finalized"}]).then(function(bh){
+          tx.recentBlockhash=bh.value.blockhash;
+          return provider.signAndSendTransaction(tx);
+        }).then(function(sent){
+          return confirmSignature(sent.signature || sent);
+        }).then(function(){
+          toast(t("tFeeAtaCreated"));
+          return ata.toBase58();
+        });
+      });
+    });
+  });
+}
+function executeSolanaSwap(){
+  if (swapExecuting) return Promise.resolve();
+  var provider=(window.phantom&&window.phantom.solana)||window.solana;
+  if (!provider || !provider.isPhantom){ toast(t("tPhantom")); return Promise.resolve(); }
+  var from=tokenOf(state.from), to=tokenOf(state.to);
+  swapExecuting=true;
+  toast(t("tPreparingSwap"));
+  var userPubkey=state.wallets.solana;
+  var ready=Promise.resolve();
+  if (provider.connect){
+    ready=provider.connect({onlyIfTrusted:true}).then(function(res){
+      if (res && res.publicKey){ userPubkey=res.publicKey.toString(); state.wallets.solana=userPubkey; updateWalletBtn(); }
+    }).catch(function(){});
+  }
+  return ready.then(function(){
+    /* Fresh quote with the 1% platform fee, then build the swap with
+       feeAccount = fee wallet's ATA for the output mint. The user signs
+       in Phantom; the fee is paid to the fee wallet on-chain. */
+    var quote=null, base=null;
+    function tryQuote(i){
+      if (i>=JUP_BASES.length) return Promise.reject(new Error("Jupiter quote unavailable"));
+      return fetch(jupiterQuoteUrl(JUP_BASES[i],from,to,$("fromAmount").value))
+        .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(d){ if(!d||!d.outAmount) throw new Error("no quote"); quote=d; base=JUP_BASES[i]; })
+        .catch(function(){ return tryQuote(i+1); });
+    }
+    return tryQuote(0).then(function(){
+      return ensureFeeAta(provider, userPubkey, to.mint);
+    }).then(function(feeAccount){
+      return fetch(base+"/swap",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({quoteResponse:quote, userPublicKey:userPubkey,
+          feeAccount:feeAccount, wrapAndUnwrapSol:true, dynamicComputeUnitLimit:true})})
+      .then(function(r){
+        if (!r.ok) return r.text().then(function(txt){ throw new Error("Jupiter swap build failed: "+txt.slice(0,180)); });
+        return r.json();
+      });
+    }).then(function(data){
+      if (!data || !data.swapTransaction) throw new Error("Jupiter returned no transaction");
+      return loadSolanaWeb3().then(function(W){
+        var bytes=Uint8Array.from(atob(data.swapTransaction),function(c){ return c.charCodeAt(0); });
+        var tx=W.VersionedTransaction.deserialize(bytes);
+        return provider.signAndSendTransaction(tx);
+      });
+    }).then(function(sent){
+      var sig=sent.signature || sent;
+      $("swapResult").innerHTML=esc(t("viewTx"))+': <a href="https://solscan.io/tx/'+
+        encodeURIComponent(sig)+'" target="_blank" rel="noopener" style="color:var(--green)">'+
+        esc(shortAddr(String(sig)))+'</a>';
+      toast(t("tSwapSent",{sig:shortAddr(String(sig))}));
+      return confirmSignature(sig);
+    });
+  }).then(function(){ swapExecuting=false; },
+          function(e){ swapExecuting=false; throw e; });
+}
+
+
+/* ---------- EVM swap execution (KyberSwap referrer fee) ---------- */
+var EVM_NATIVE="0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE";
+var kyberTimer=null;
+function scheduleKyber(amt){
+  clearTimeout(kyberTimer);
+  kyberTimer=setTimeout(function(){ fetchKyber(amt); },900);
+}
+function kyberRoutesUrl(from,to,amtStr){
+  return "https://aggregator-api.kyberswap.com/"+state.net.kyber+"/api/v1/routes"+
+    "?tokenIn="+from.contract+"&tokenOut="+to.contract+
+    "&amountIn="+rawAmount(amtStr,from.dec)+
+    "&feeReceiver="+feeWallet()+"&isInBps=true&chargeFeeBy=currency_out&feeAmount="+FEE_BPS;
+}
+function fetchKyber(amt){
+  var from=tokenOf(state.from), to=tokenOf(state.to);
+  if (!from.contract||!to.contract) return;
+  if (rawAmount($("fromAmount").value,from.dec)==="0") return;
+  var key=quoteKey(amt), netId=state.net.id;
+  fetch(kyberRoutesUrl(from,to,$("fromAmount").value))
+  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(d){
+    var rs=d && d.data && d.data.routeSummary;
+    if (!rs || !rs.amountOut) throw new Error("no route");
+    /* amountOut is already net of the 1% referrer fee on the output token. */
+    var out=parseFloat(rs.amountOut)/Math.pow(10,to.dec);
+    var impact=null;
+    if (rs.amountInUsd && rs.amountOutUsd && parseFloat(rs.amountInUsd)>0)
+      impact=(1-(parseFloat(rs.amountOutUsd)/(1-FEE))/parseFloat(rs.amountInUsd))*100;
+    state.aggQuote={key:key, net:netId, source:"KyberSwap", out:out, fee:out*FEE/(1-FEE),
+                    min:out*(1-state.slip/100), impact:impact, routeSummary:rs};
+    if (state.net.id===netId && quoteKey(parseFloat($("fromAmount").value))===key) updateQuote();
+  }).catch(function(){ /* rate-limited or no route: keep the estimate */ });
+}
+function pad32(hex){ while (hex.length<64) hex="0"+hex; return hex; }
+function padAddr(a){ return pad32(String(a).toLowerCase().replace(/^0x/,"")); }
+function evmWaitReceipt(hash){
+  var tries=0;
+  return new Promise(function(resolve,reject){
+    (function poll(){
+      window.ethereum.request({method:"eth_getTransactionReceipt",params:[hash]})
+      .then(function(rc){
+        if (rc){ if (rc.status==="0x0") reject(new Error("transaction reverted")); else resolve(rc); return; }
+        if (++tries>90) { resolve(null); return; }
+        setTimeout(poll,2000);
+      }).catch(function(){ if (++tries>90) resolve(null); else setTimeout(poll,2000); });
+    })();
+  });
+}
+async function executeEvmSwap(){
+  if (swapExecuting) return;
+  if (!window.ethereum){ toast(t("tEvmNotFound")); return; }
+  var from=tokenOf(state.from), to=tokenOf(state.to);
+  var amountInRaw=rawAmount($("fromAmount").value,from.dec);
+  swapExecuting=true;
+  try {
+    toast(t("tPreparingEvm"));
+    try {
+      await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:state.net.chainId}]});
+    } catch (e) { throw new Error(t("tSwitchNet",{net:state.net.en})); }
+    var accs=await window.ethereum.request({method:"eth_requestAccounts"});
+    var sender=accs[0]; state.wallets.evm=sender; updateWalletBtn();
+    /* Fresh route with the 1% referrer fee to the fee wallet, then build. */
+    var r=await fetch(kyberRoutesUrl(from,to,$("fromAmount").value));
+    if (!r.ok) throw new Error("KyberSwap route failed ("+r.status+")");
+    var d=await r.json();
+    var rs=d && d.data && d.data.routeSummary;
+    if (!rs || !rs.amountOut) throw new Error("KyberSwap: no route for this pair");
+    var br=await fetch("https://aggregator-api.kyberswap.com/"+state.net.kyber+"/api/v1/route/build",{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({routeSummary:rs, sender:sender, recipient:sender,
+        slippageTolerance:Math.round(state.slip*100),
+        deadline:Math.floor(Date.now()/1000)+1200, source:"agentswap"})});
+    if (!br.ok) throw new Error("KyberSwap build failed ("+br.status+")");
+    var bd=await br.json();
+    var tx=bd && bd.data;
+    if (!tx || !tx.routerAddress || !tx.data) throw new Error("KyberSwap returned no transaction");
+    if (from.contract.toLowerCase()!==EVM_NATIVE.toLowerCase()){
+      var allowanceHex=await window.ethereum.request({method:"eth_call",params:[
+        {to:from.contract, data:"0xdd62ed3e"+padAddr(sender)+padAddr(tx.routerAddress)}, "latest"]});
+      var allowance=BigInt(allowanceHex||"0x0");
+      if (allowance<BigInt(amountInRaw)){
+        toast(t("tApproving"));
+        if (allowance>0n){ /* e.g. USDT: reset to 0 before a new approval */
+          var resetHash=await window.ethereum.request({method:"eth_sendTransaction",params:[
+            {from:sender,to:from.contract,data:"0x095ea7b3"+padAddr(tx.routerAddress)+pad32("0")}]});
+          await evmWaitReceipt(resetHash);
+        }
+        var approveHash=await window.ethereum.request({method:"eth_sendTransaction",params:[
+          {from:sender,to:from.contract,
+           data:"0x095ea7b3"+padAddr(tx.routerAddress)+pad32(BigInt(amountInRaw).toString(16))}]});
+        await evmWaitReceipt(approveHash);
+      }
+    }
+    var hash=await window.ethereum.request({method:"eth_sendTransaction",params:[
+      {from:sender,to:tx.routerAddress,data:tx.data,
+       value:"0x"+BigInt(tx.transactionValue||tx.value||"0").toString(16)}]});
+    $("swapResult").innerHTML=esc(t("viewTx"))+': <a href="'+esc(state.net.explorer)+
+      encodeURIComponent(hash)+'" target="_blank" rel="noopener" style="color:var(--green)">'+
+      esc(shortAddr(String(hash)))+'</a>';
+    toast(t("tSwapSent",{sig:shortAddr(String(hash))}));
+    await evmWaitReceipt(hash);
+  } finally { swapExecuting=false; }
+}
+
+/* ---------- Tron swap execution (SunSwap V2 + 1% fee transfer) ---------- */
+var SUNSWAP_ROUTER="TNJVzGqKBWkJxJB5XYSqGAwUTV15U24pPq";
+var WTRX="TNUC9Qb1rRpS5CbWLmNMxXBjyFoydXjWFR";
+var TRONGRID="https://api.trongrid.io/wallet/triggerconstantcontract";
+var SUNSWAP_ABI=[
+  {type:"function",name:"swapExactETHForTokens",stateMutability:"payable",
+   inputs:[{name:"amountOutMin",type:"uint256"},{name:"path",type:"address[]"},
+           {name:"to",type:"address"},{name:"deadline",type:"uint256"}],outputs:[{type:"uint256[]"}]},
+  {type:"function",name:"swapExactTokensForETH",stateMutability:"nonpayable",
+   inputs:[{name:"amountIn",type:"uint256"},{name:"amountOutMin",type:"uint256"},{name:"path",type:"address[]"},
+           {name:"to",type:"address"},{name:"deadline",type:"uint256"}],outputs:[{type:"uint256[]"}]},
+  {type:"function",name:"swapExactTokensForTokens",stateMutability:"nonpayable",
+   inputs:[{name:"amountIn",type:"uint256"},{name:"amountOutMin",type:"uint256"},{name:"path",type:"address[]"},
+           {name:"to",type:"address"},{name:"deadline",type:"uint256"}],outputs:[{type:"uint256[]"}]}
+];
+var TRC20_ABI=[
+  {type:"function",name:"allowance",stateMutability:"view",
+   inputs:[{name:"owner",type:"address"},{name:"spender",type:"address"}],outputs:[{type:"uint256"}]},
+  {type:"function",name:"approve",stateMutability:"nonpayable",
+   inputs:[{name:"spender",type:"address"},{name:"amount",type:"uint256"}],outputs:[{type:"bool"}]},
+  {type:"function",name:"transfer",stateMutability:"nonpayable",
+   inputs:[{name:"to",type:"address"},{name:"amount",type:"uint256"}],outputs:[{type:"bool"}]}
+];
+function tronBase58ToHex(addr){
+  var alphabet="123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  var n=0n;
+  for (var i=0;i<addr.length;i++){ var v=alphabet.indexOf(addr[i]); if (v<0) return null; n=n*58n+BigInt(v); }
+  var hex=n.toString(16);
+  while (hex.length<50) hex="0"+hex;
+  return hex.slice(0,42); /* 0x41 prefix + 20-byte address, checksum dropped */
+}
+function tronPath(from,to){
+  if (!from.contract) return [WTRX,to.contract];
+  if (!to.contract) return [from.contract,WTRX];
+  return [from.contract,WTRX,to.contract];
+}
+function sunSwapAmountsOut(swapRaw,from,to){
+  var path=tronPath(from,to);
+  var param=pad32(swapRaw.toString(16))+pad32("40")+pad32(path.length.toString(16))+
+    path.map(function(a){ return pad32(tronBase58ToHex(a).slice(2)); }).join("");
+  return fetch(TRONGRID,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({owner_address:tronBase58ToHex(SUNSWAP_ROUTER),
+      contract_address:tronBase58ToHex(SUNSWAP_ROUTER),
+      function_selector:"getAmountsOut(uint256,address[])",parameter:param,visible:false})})
+  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(d){
+    var res=d && d.constant_result && d.constant_result[0];
+    if (!res) throw new Error("SunSwap: no quote for this pair");
+    var words=[]; for (var i=0;i+64<=res.length;i+=64) words.push(res.slice(i,i+64));
+    return BigInt("0x"+words[words.length-1]);
+  });
+}
+var sunTimer=null;
+function scheduleSunSwap(amt){
+  clearTimeout(sunTimer);
+  sunTimer=setTimeout(function(){ fetchSunSwap(amt); },600);
+}
+function fetchSunSwap(amt){
+  var from=tokenOf(state.from), to=tokenOf(state.to);
+  var rawStr=rawAmount($("fromAmount").value,from.dec);
+  if (rawStr==="0") return;
+  var key=quoteKey(amt);
+  var raw=BigInt(rawStr), swapRaw=raw*99n/100n, feeRaw=raw-swapRaw;
+  sunSwapAmountsOut(swapRaw,from,to).then(function(outRaw){
+    var out=Number(outRaw)/Math.pow(10,to.dec);
+    state.aggQuote={key:key, net:"tron", source:"SunSwap", out:out,
+      fee:Number(feeRaw)/Math.pow(10,from.dec), feeSym:from.sym,
+      min:out*(1-state.slip/100), impact:null};
+    if (state.net.id==="tron" && quoteKey(parseFloat($("fromAmount").value))===key) updateQuote();
+  }).catch(function(){ /* no pool / network error: keep the estimate */ });
+}
+async function executeTronSwap(){
+  if (swapExecuting) return;
+  var tronWeb=window.tronWeb;
+  var owner=tronWeb && tronWeb.defaultAddress && tronWeb.defaultAddress.base58;
+  if (!tronWeb || !owner){ toast(t("tTronConfirm")); connectWallet(); return; }
+  var from=tokenOf(state.from), to=tokenOf(state.to);
+  var raw=BigInt(rawAmount($("fromAmount").value,from.dec));
+  var swapRaw=raw*99n/100n, feeRaw=raw-swapRaw;
+  swapExecuting=true;
+  try {
+    toast(t("tPreparingTron"));
+    var outRaw=await sunSwapAmountsOut(swapRaw,from,to);
+    var minRaw=outRaw*BigInt(Math.round((1-state.slip/100)*10000))/10000n;
+    var deadline=Math.floor(Date.now()/1000)+1200;
+    var path=tronPath(from,to);
+    var tokenContract=null;
+    if (from.contract){
+      tokenContract=await tronWeb.contract(TRC20_ABI,from.contract);
+      var allowance=await tokenContract.allowance(owner,SUNSWAP_ROUTER).call();
+      if (BigInt(allowance.toString())<swapRaw){
+        toast(t("tApproving"));
+        await tokenContract.approve(SUNSWAP_ROUTER,swapRaw.toString()).send({feeLimit:100000000});
+      }
+    }
+    var router=await tronWeb.contract(SUNSWAP_ABI,SUNSWAP_ROUTER);
+    var txid;
+    if (!from.contract){
+      txid=await router.swapExactETHForTokens(minRaw.toString(),path,owner,deadline)
+        .send({callValue:swapRaw.toString(),feeLimit:150000000});
+    } else if (!to.contract){
+      txid=await router.swapExactTokensForETH(swapRaw.toString(),minRaw.toString(),path,owner,deadline)
+        .send({feeLimit:150000000});
+    } else {
+      txid=await router.swapExactTokensForTokens(swapRaw.toString(),minRaw.toString(),path,owner,deadline)
+        .send({feeLimit:150000000});
+    }
+    $("swapResult").innerHTML=esc(t("viewTx"))+': <a href="'+esc(state.net.explorer)+
+      encodeURIComponent(txid)+'" target="_blank" rel="noopener" style="color:var(--green)">'+
+      esc(shortAddr(String(txid)))+'</a>';
+    toast(t("tSwapSent",{sig:shortAddr(String(txid))}));
+    /* SunSwap has no referrer fee: the 1% fee is this separate transfer,
+       signed after the swap so a failed swap never costs the fee. */
+    toast(t("tFeeTransfer"));
+    try {
+      if (!from.contract) await tronWeb.trx.sendTransaction(feeWallet(),Number(feeRaw));
+      else await tokenContract.transfer(feeWallet(),feeRaw.toString()).send({feeLimit:80000000});
+    } catch (e) { toast(t("tFeeNotSent")); }
+  } finally { swapExecuting=false; }
+}
+
 /* ---------- Swap confirm / sendData ---------- */
 function swapIntent(){
   var amt=parseFloat($("fromAmount").value);
@@ -1077,7 +1621,11 @@ function swapIntent(){
     from_contract:tokenOf(state.from).contract||tokenOf(state.from).mint||null,
     to_contract:tokenOf(state.to).contract||tokenOf(state.to).mint||null,
     amount_in:amt, estimated_out:parseFloat($("toAmount").value)||null,
-    fee_percent:1, slippage_percent:state.slip,
+    fee_percent:1, fee_bps:FEE_BPS, slippage_percent:state.slip,
+    fee_wallet:feeWallet()||null,
+    fee_collection:!feeWallet() ? "not_configured"
+      : state.net.type==="solana" ? "jupiter_platform_fee"
+      : state.net.type==="evm" ? "kyberswap_referrer_fee" : "sunswap_plus_fee_transfer",
     route:state.net.route,
     wallet:currentWallet(),
     telegram_user_id: tgUser ? tgUser.id : null,
@@ -1095,6 +1643,7 @@ $("swapBtn").onclick=function(){
     [t("mPay"), fmt(amt)+" "+state.from],
     [t("mReceive"), $("toAmount").value+" "+state.to],
     [t("mFee"), $("feeLine").textContent],
+    [t("mFeeWallet"), feeWallet() ? shortAddr(feeWallet()) : t("feeNotConfigured")],
     [t("mMin"), $("minLine").textContent],
     [t("mRoute"), state.net.route],
     [t("mWallet"), currentWallet()?shortAddr(currentWallet()):t("walletNotConnected")]
@@ -1102,10 +1651,25 @@ $("swapBtn").onclick=function(){
   $("modalBody").innerHTML=rows.map(function(r){
     return '<div class="row"><span>'+esc(r[0])+'</span><b class="num">'+esc(r[1])+'</b></div>';
   }).join("");
+  $("modalNote").textContent=!feeWallet() ? t("modalNoteOther")
+    : state.net.type==="solana" ? t("modalNoteSolana")
+    : state.net.type==="evm" ? t("modalNoteEvm") : t("modalNoteTron");
+  $("modalConfirm").textContent=!feeWallet() ? t("confirmSend")
+    : state.net.type==="solana" ? t("confirmSign") : t("confirmSignWallet");
   $("modalBg").classList.add("open");
   $("modalConfirm").onclick=function(){
     $("modalBg").classList.remove("open");
     if (!currentWallet()){ toast(t("tConnectFirst",{wallet:state.net.wallet})); connectWallet(); return; }
+    if (feeWallet()){
+      var run=state.net.type==="solana" ? executeSolanaSwap
+            : state.net.type==="evm" ? executeEvmSwap : executeTronSwap;
+      run().catch(function(e){
+        toast(t("tSwapFailed",{msg:(e && e.message) ? e.message : String(e)}));
+      });
+      return;
+    }
+    /* No fee wallet configured (should not happen): only send the swap
+       intent to the bot. No swap is executed and no fee collected. */
     if (tg && tg.sendData){
       try { tg.sendData(JSON.stringify(intent)); toast(t("tIntentSent")); return; }
       catch(e){}
@@ -1118,17 +1682,17 @@ $("modalCancel").onclick=function(){ $("modalBg").classList.remove("open"); };
 $("modalBg").addEventListener("click",function(e){ if(e.target===this) this.classList.remove("open"); });
 
 /* ---------- Controls ---------- */
-$("fromToken").onchange=function(){ state.from=this.value; state.jupQuote=null; updateQuote(); loadChart(); };
-$("toToken").onchange=function(){ state.to=this.value; state.jupQuote=null; updateQuote(); };
+$("fromToken").onchange=function(){ state.from=this.value; state.aggQuote=null; updateQuote(); loadChart(); };
+$("toToken").onchange=function(){ state.to=this.value; state.aggQuote=null; updateQuote(); };
 $("fromAmount").addEventListener("input",function(){ updateQuote(); });
 $("flipBtn").onclick=function(){
-  var t=state.from; state.from=state.to; state.to=t; state.jupQuote=null;
+  var t=state.from; state.from=state.to; state.to=t; state.aggQuote=null;
   fillTokenSelect($("fromToken"),state.from); fillTokenSelect($("toToken"),state.to);
   updateQuote(); loadChart();
 };
 $("slipBox").addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b) return;
-  state.slip=parseFloat(b.dataset.slip); state.jupQuote=null;
+  state.slip=parseFloat(b.dataset.slip); state.aggQuote=null;
   Array.prototype.forEach.call(this.children,function(x){ x.classList.toggle("active",x===b); });
   updateQuote();
 });
@@ -1163,12 +1727,47 @@ $("addCustom").onclick=function(){
     if (!existing){
       state.net.tokens.push({sym:sym,name:info.name||sym,cg:key,dec:6,mint:addr,contract:addr,c:"#14f195"});
     } else { existing.cg=key; existing.mint=addr; existing.contract=addr; }
-    state.to=sym; state.jupQuote=null;
+    state.to=sym; state.aggQuote=null;
+    lookupTokenDecimals(addr);
     fillTokenSelect($("fromToken"),state.from); fillTokenSelect($("toToken"),state.to);
     $("customAddr").value=""; updateQuote(); renderPrices();
     toast(t("tTokenAdded",{sym:sym}));
   }).catch(function(){ toast(t("tTokenNotFound",{net:netName(state.net)})); });
 };
+
+
+/* Custom tokens: read real decimals on-chain so raw amounts are correct. */
+var EVM_RPCS={ethereum:"https://ethereum-rpc.publicnode.com",base:"https://base-rpc.publicnode.com",
+  arbitrum:"https://arbitrum-one-rpc.publicnode.com",polygon:"https://polygon-bor-rpc.publicnode.com",
+  bnb:"https://bsc-rpc.publicnode.com"};
+function lookupTokenDecimals(addr){
+  var net=state.net;
+  var tok=net.tokens.filter(function(x){return x.contract===addr;})[0];
+  if (!tok) return;
+  function apply(hex){
+    var dec=parseInt(hex,16);
+    if (isFinite(dec) && dec>=0 && dec<=36 && dec!==tok.dec){
+      tok.dec=dec; state.aggQuote=null; if (state.net===net) updateQuote();
+    }
+  }
+  if (net.type==="evm" && EVM_RPCS[net.id]){
+    fetch(EVM_RPCS[net.id],{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_call",
+        params:[{to:addr,data:"0x313ce567"},"latest"]})})
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (d && d.result) apply(d.result); }).catch(function(){});
+  } else if (net.type==="tron"){
+    fetch(TRONGRID,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({owner_address:tronBase58ToHex(SUNSWAP_ROUTER),
+        contract_address:tronBase58ToHex(addr),function_selector:"decimals()",
+        parameter:"",visible:false})})
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var res=d && d.constant_result && d.constant_result[0];
+      if (res) apply("0x"+res);
+    }).catch(function(){});
+  }
+}
 
 /* ---------- Alerts (in-session) ---------- */
 function fillAlertTokens(){
