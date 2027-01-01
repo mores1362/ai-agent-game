@@ -296,15 +296,9 @@
   /* ---------- Telegram WebApp ---------- */
   var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
   if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
-  /* sendData only reaches the bot when the Mini App was launched from the
-     bot's reply-keyboard button. Outside Telegram initData is empty, and a
-     launch from an inline/menu button carries a query_id instead — in both
-     cases sendData is silently dropped, so we must not deduct tokens then. */
-  function canSendData() {
-    return !!(tg && typeof tg.sendData === "function" && tg.initData &&
-      !(tg.initDataUnsafe && tg.initDataUnsafe.query_id));
-  }
-  var OPEN_FROM_BOT_MSG = "⚠️ برای اضافه شدن به بالانس ربات، بازی رو از دکمه‌ی «⛏ Open Mine & Earn AGENT» پایین صفحه‌ی ربات باز کن (نه دکمه‌ی داخل پیام). توکن‌هات سر جاشونن. · Open the game from the bot's keyboard button below the chat so the collect reaches your bot balance.";
+  /* Collect / buy_pack always send to the bot via tg.sendData whenever
+     the Telegram WebApp object exists — no initData/query_id guard. */
+  var SEND_FAIL_MSG = "⚠️ ارسال به ربات انجام نشد؛ توکن‌هات سر جاشونن، دوباره تلاش کن. · Could not send to the bot — your tokens are safe, try again.";
 
   /* ---------- DOM ---------- */
   function $(id) { return document.getElementById(id); }
@@ -458,15 +452,10 @@
       btn.disabled = false;
       btn.className = full ? "ready" : "";
       btn.innerHTML = "⛏️ جمع‌آوری " + whole + " AGENT<small>Collect to bot balance</small>";
-      if (canSendData()) {
-        hint.className = "";
-        hint.textContent = "✅ " + whole + " توکن کامل به بالانس ربات اضافه می‌شه" +
-          (stored - whole > 0.005 ? " · " + fmtAmount(stored - whole) + " AGENT باقی‌مانده تو معدن می‌مونه" : "") +
-          " · Minimum collect: 1 AGENT";
-      } else {
-        hint.className = "warn";
-        hint.textContent = OPEN_FROM_BOT_MSG;
-      }
+      hint.className = "";
+      hint.textContent = "✅ " + whole + " توکن کامل به بالانس ربات اضافه می‌شه" +
+        (stored - whole > 0.005 ? " · " + fmtAmount(stored - whole) + " AGENT باقی‌مانده تو معدن می‌مونه" : "") +
+        " · Minimum collect: 1 AGENT";
     } else {
       btn.disabled = true;
       btn.className = "";
@@ -489,11 +478,9 @@
       render();
       return;
     }
-    if (!canSendData()) {
-      /* sendData would be dropped here — keep the tokens in the mine
-         instead of deducting them without crediting the bot balance. */
+    if (!tg || typeof tg.sendData !== "function") {
       save();
-      $("msgLine").textContent = OPEN_FROM_BOT_MSG;
+      $("msgLine").textContent = SEND_FAIL_MSG;
       render();
       return;
     }
@@ -514,7 +501,7 @@
       state.stored += amount;
       state.totalCollected -= amount;
       save();
-      $("msgLine").textContent = OPEN_FROM_BOT_MSG;
+      $("msgLine").textContent = SEND_FAIL_MSG;
     }
     render();
   }
@@ -550,14 +537,14 @@
   }
   function requestPack(pack) {
     var payload = JSON.stringify({ type: "buy_pack", pack: pack });
-    if (canSendData()) {
+    if (tg && typeof tg.sendData === "function") {
       try {
         tg.sendData(payload);
         $("shopSent").textContent = "✅ درخواست بسته به ربات ارسال شد؛ هش تراکنش رو در ربات بفرست تا بعد از تأیید فعال بشه. · Request sent — send your tx hash in the bot for verification.";
         return;
       } catch (e) {}
     }
-    $("shopSent").textContent = "ℹ️ ثبت خرید فقط وقتی ممکنه که بازی از دکمه‌ی کیبورد پایین صفحه‌ی ربات باز شده باشه؛ بعد از پرداخت از اون دکمه وارد شو و هش تراکنش رو بفرست. · Open the game from the bot's keyboard button to confirm your purchase.";
+    $("shopSent").textContent = "ℹ️ ارسال درخواست به ربات انجام نشد؛ بازی رو داخل ربات تلگرام باز کن و دوباره تلاش کن. · Could not send the request — open the game inside the Telegram bot and try again.";
   }
 
   /* ---------- Canvas scene ---------- */
