@@ -419,6 +419,48 @@ if (tg) {
   if (tg.initDataUnsafe && tg.initDataUnsafe.user) tgUser = tg.initDataUnsafe.user;
   try { if (tg.setHeaderColor) tg.setHeaderColor("#050506"); if (tg.setBackgroundColor) tg.setBackgroundColor("#050506"); } catch (e) {}
 }
+/* Personal referral id, per person. Sources, in order:
+   1) Telegram initDataUnsafe user id (proper mini-app launch);
+   2) the user JSON inside the raw initData Telegram appends to the URL
+      hash as tgWebAppData -- parsed by hand so the id is found even when
+      telegram-web-app.js itself fails to load (blocked/slow network),
+      which is how the link used to end up without a code;
+   3) ?uid=<telegram id>, which the bot adds when it opens this page as a
+      plain URL button (no initData in that case).
+   Read once at load, before in-page anchors replace the hash. */
+function validTgId(v){
+  v = String(v == null ? "" : v).trim();
+  return /^[0-9]{4,20}$/.test(v) ? v : "";
+}
+function userFromInitData(raw){
+  try {
+    var user = new URLSearchParams(raw).get("user");
+    if (user) {
+      var parsed = JSON.parse(user);
+      if (parsed && validTgId(parsed.id)) return parsed;
+    }
+  } catch (e) {}
+  return null;
+}
+var urlUid = "";
+try {
+  var _q = new URLSearchParams(window.location.search);
+  var _h = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  if (!tgUser) {
+    tgUser = userFromInitData((tgRaw && tgRaw.initData) || "") ||
+             userFromInitData(_h.get("tgWebAppData") || "") ||
+             userFromInitData(_q.get("tgWebAppData") || "");
+  }
+  urlUid = validTgId(_q.get("uid")) || validTgId(_q.get("user_id")) ||
+           validTgId(_q.get("tg_id")) || validTgId(_h.get("uid"));
+} catch (e) {}
+if (!tgUser && urlUid) tgUser = { id: urlUid };
+function myTelegramId(){
+  /* Re-check initDataUnsafe too, in case Telegram filled it in late. */
+  var fromTg = tgRaw && tgRaw.initDataUnsafe && tgRaw.initDataUnsafe.user
+    ? validTgId(tgRaw.initDataUnsafe.user.id) : "";
+  return fromTg || (tgUser ? validTgId(tgUser.id) : "") || urlUid || "";
+}
 
 /* ---------- Data ---------- */
 var NETWORKS = [
@@ -2302,11 +2344,13 @@ $("addAlert").onclick=function(){
 
 /* ---------- Referral ---------- */
 function setupReferral(){
-  var uid=tgUser ? tgUser.id : null;
+  var uid=myTelegramId() || null;
   var w=state.wallets;
-  /* Every referral/share link is the bot itself:
-     https://t.me/agentswapbot?start=ref_<id> */
-  var botLink=BOT_URL+"?start=ref_"+(uid||"YOUR_ID");
+  /* Every referral/share link is the bot itself with this person's own
+     code: https://t.me/agentswapbot?start=ref_<their telegram id>.
+     With no id known yet, link to the plain bot -- never a placeholder
+     code that would credit nobody. */
+  var botLink=uid ? BOT_URL+"?start=ref_"+uid : BOT_URL;
   $("refLinkBot").value=botLink;
   $("refNote").textContent=uid ? t("refNoteId",{id:uid}) : t("refNoteNoId");
   var arrived=referralCode();
@@ -2325,7 +2369,11 @@ function copyText(txt){
   ta.select(); try{document.execCommand("copy");}catch(e){} ta.remove();
   return Promise.resolve();
 }
-$("copyRefBot").onclick=function(){ copyText($("refLinkBot").value).then(function(){ toast(t("tRefCopied")); }); };
+$("copyRefBot").onclick=function(){
+  setupReferral(); /* pick up a Telegram id that arrived after load */
+  if (!myTelegramId()){ toast(t("refNoteNoId")); return; }
+  copyText($("refLinkBot").value).then(function(){ toast(t("tRefCopied")); });
+};
 
 /* ---------- Download single-file HTML ---------- */
 $("downloadBtn").onclick=function(){
@@ -2390,6 +2438,10 @@ fillTokenSelect($("fromToken"),state.from);
 fillTokenSelect($("toToken"),state.to);
 fillAlertTokens();
 applyLanguage(state.lang);
+/* Telegram may fill initDataUnsafe in after first paint; rebuild the
+   personal referral link once it does. */
+setTimeout(setupReferral,600);
+setTimeout(setupReferral,2000);
 silentReconnect();
 loadChart(); fetchPrices();
 setInterval(fetchPrices,60000);
