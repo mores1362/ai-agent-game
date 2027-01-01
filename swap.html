@@ -15,149 +15,152 @@
   --bg:#050506; --panel:#0d0e11; --panel2:#131419; --panel3:#1a1b21;
   --line:#23242c; --line2:#2e2f3a; --text:#f4f4f6; --muted:#9a9ba6; --faint:#62636e;
   --green:#14f195; --green-d:#0b3d28; --purple:#9945ff; --red:#ff5c6c; --amber:#ffb648;
-  --radius:18px;
+  --radius:15px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;
-  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body{margin:0;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;font-family:"Vazirmatn",Tahoma,system-ui,"Noto Sans Devanagari","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  padding-bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-button,input,select{min-height:44px}
+button,input,select{min-height:40px}
 .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
-.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 13px}
 /* header */
 header{position:sticky;top:0;z-index:40;background:rgba(5,5,6,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.hbar{display:flex;align-items:center;gap:12px;padding:10px 0}
-.logo{display:flex;align-items:center;gap:10px;min-width:0}
-.logo-mark{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;background:#0f2018;border:1px solid #1d4a34}
-.logo b{font-size:19px;font-weight:900;letter-spacing:.2px;direction:ltr}
-.logo small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.hbar{display:flex;align-items:center;gap:9px;padding:7px 0}
+.logo{display:flex;align-items:center;gap:8px;min-width:0}
+.logo-mark{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;background:#0f2018;border:1px solid #1d4a34}
+.logo b{font-size:16.5px;font-weight:900;letter-spacing:.2px;direction:ltr}
+.logo small{display:block;color:var(--muted);font-size:10.5px;font-weight:500}
 .hbar .sp{flex:1}
-.fee-badge{border:1px solid #1d4a34;background:#0a1a12;color:var(--green);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;white-space:nowrap}
-.wallet-btn{background:var(--green);color:#04150c;border:0;border-radius:12px;padding:0 16px;font-weight:900;font-size:14px}
+.fee-badge{border:1px solid #1d4a34;background:#0a1a12;color:var(--green);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.wallet-btn{background:var(--green);color:#04150c;border:0;border-radius:11px;padding:0 13px;font-weight:900;font-size:13px}
 .wallet-btn.connected{background:var(--panel3);color:var(--text);border:1px solid var(--line2)}
+.lang-sel{background:var(--panel3);border:1px solid var(--line2);border-radius:11px;padding:0 5px;font-weight:800;font-size:12px;direction:ltr;width:88px;flex:none}
+.lang-sel option{background:#17181d;color:var(--text)}
+html[lang="en"] .en{display:none}
 /* hero */
-.hero{padding:26px 0 6px}
-.hero h1{margin:0;font-size:clamp(26px,5.4vw,42px);font-weight:900;line-height:1.25}
+.hero{padding:16px 0 4px}
+.hero h1{margin:0;font-size:clamp(20px,4.4vw,31px);font-weight:900;line-height:1.35}
 .hero h1 .g{color:var(--green)}
-.hero p{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.9;max-width:640px}
-.status-line{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:14px;color:var(--faint);font-size:12.5px}
+.hero p{margin:6px 0 0;color:var(--muted);font-size:13.5px;line-height:1.8;max-width:640px}
+.status-line{display:flex;flex-wrap:wrap;gap:6px 13px;align-items:center;margin-top:10px;color:var(--faint);font-size:11.5px}
 .dot-live{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-inline-end:6px;box-shadow:0 0 0 4px rgba(20,241,149,.14)}
 /* networks */
-.networks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
-.net-btn{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 16px;font-weight:700;font-size:14px;color:var(--muted)}
+.networks{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.net-btn{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 12px;font-weight:700;font-size:13px;color:var(--muted)}
 .net-btn .nd{width:9px;height:9px;border-radius:50%;flex:none}
-.net-btn small{font-size:11px;color:var(--faint);font-weight:500;direction:ltr}
+.net-btn small{font-size:10px;color:var(--faint);font-weight:500;direction:ltr}
 .net-btn.active{background:var(--panel3);color:var(--text);border-color:var(--green)}
 /* layout */
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .card{min-width:0}
-@media(max-width:560px){.logo small{display:none}.fee-badge{display:none}.wallet-btn{padding:0 12px;font-size:13px;white-space:nowrap}.logo b{font-size:17px}}
+@media(max-width:560px){.logo small{display:none}.fee-badge{display:none}.wallet-btn{padding:0 8px;font-size:12px;white-space:nowrap}.logo b{font-size:14.5px}.logo-mark{width:30px;height:30px}.logo{gap:6px}.lang-sel{width:86px;font-size:12px;padding:0 4px}.hbar{gap:6px}}
 @media(min-width:900px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.card h2{margin:0 0 4px;font-size:18px;font-weight:900}
-.card .sub{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 14px}
-.en{color:var(--faint);font-size:11.5px;font-weight:600;letter-spacing:.4px;direction:ltr}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.card h2{margin:0 0 3px;font-size:15.5px;font-weight:900}
+.card .sub{color:var(--muted);font-size:12.5px;line-height:1.7;margin:0 0 10px}
+.en{color:var(--faint);font-size:10.5px;font-weight:600;letter-spacing:.4px;direction:ltr}
 /* swap */
-.swap-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
-.swap-box label{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;font-weight:700;margin-bottom:8px}
-.swap-row{display:flex;gap:10px;align-items:center}
-.token-sel{flex:none;display:flex;align-items:center;gap:8px;background:var(--panel3);border:1px solid var(--line2);border-radius:12px;padding:0 8px 0 4px}
+.swap-box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px}
+.swap-box label{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;font-weight:700;margin-bottom:6px}
+.swap-row{display:flex;gap:8px;align-items:center}
+.token-sel{flex:none;display:flex;align-items:center;gap:6px;background:var(--panel3);border:1px solid var(--line2);border-radius:11px;padding:0 7px 0 4px}
 [dir=rtl] .token-sel{padding:0 4px 0 8px}
-.tok-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:#0a0a0c;flex:none}
-.token-sel select{background:transparent;border:0;font-weight:900;font-size:16px;padding:0 2px;outline:none;direction:ltr}
+.tok-ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#0a0a0c;flex:none}
+.token-sel select{background:transparent;border:0;font-weight:900;font-size:14.5px;padding:0 2px;outline:none;direction:ltr}
 .token-sel select option{background:#17181d;color:var(--text)}
-.amount{flex:1;min-width:0;background:transparent;border:0;outline:none;font-size:26px;font-weight:900;text-align:left;direction:ltr;padding:0}
+.amount{flex:1;min-width:0;background:transparent;border:0;outline:none;font-size:21px;font-weight:900;text-align:left;direction:ltr;padding:0}
 .amount::placeholder{color:var(--faint)}
-.usd-eq{color:var(--faint);font-size:12.5px;margin-top:6px;text-align:left;direction:ltr}
-.flip-row{display:flex;justify-content:center;margin:-9px 0;position:relative;z-index:2}
-.flip-btn{width:40px;height:40px;min-height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--panel3);display:grid;place-items:center;font-size:18px;color:var(--green)}
-.details{margin-top:14px;border-top:1px dashed var(--line2);padding-top:12px;display:grid;gap:8px;font-size:13.5px}
+.usd-eq{color:var(--faint);font-size:11.5px;margin-top:4px;text-align:left;direction:ltr}
+.flip-row{display:flex;justify-content:center;margin:-7px 0;position:relative;z-index:2}
+.flip-btn{width:34px;height:34px;min-height:34px;border-radius:10px;border:1px solid var(--line2);background:var(--panel3);display:grid;place-items:center;font-size:15px;color:var(--green)}
+.details{margin-top:10px;border-top:1px dashed var(--line2);padding-top:10px;display:grid;gap:6px;font-size:12.5px}
 .details .row{display:flex;justify-content:space-between;gap:12px;color:var(--muted);flex-wrap:wrap}
-.details .row b{text-align:left;overflow-wrap:anywhere}
+.details .row b{text-align:end;overflow-wrap:anywhere}
 .details .row b{color:var(--text);font-weight:800}
 .details .row b.green{color:var(--green)}
 .slip{display:flex;gap:6px}
-.slip button{background:var(--panel3);border:1px solid var(--line2);border-radius:9px;min-height:36px;padding:0 12px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.slip button{background:var(--panel3);border:1px solid var(--line2);border-radius:8px;min-height:32px;padding:0 10px;font-size:11.5px;font-weight:800;color:var(--muted)}
 .slip button.active{color:#04150c;background:var(--green);border-color:var(--green)}
-.cta{width:100%;margin-top:16px;background:var(--green);color:#04150c;border:0;border-radius:14px;font-size:17px;font-weight:900;padding:14px}
+.cta{width:100%;margin-top:12px;background:var(--green);color:#04150c;border:0;border-radius:12px;font-size:15px;font-weight:900;padding:11px}
 .cta:disabled{opacity:.45;cursor:not-allowed}
 .cta.secondary{background:var(--panel3);color:var(--text);border:1px solid var(--line2)}
-.note{color:var(--faint);font-size:12px;line-height:1.9;margin:10px 0 0}
-.route-tag{display:inline-block;background:#17112a;border:1px solid #34235e;color:#c4a6ff;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:800;direction:ltr}
+.note{color:var(--faint);font-size:11.5px;line-height:1.75;margin:8px 0 0}
+.route-tag{display:inline-block;background:#17112a;border:1px solid #34235e;color:#c4a6ff;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;direction:ltr}
 /* chart */
-.chart-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.chart-price{font-size:30px;font-weight:900;direction:ltr;text-align:left}
-.chg{font-weight:900;font-size:14px;direction:ltr}
+.chart-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chart-price{font-size:24px;font-weight:900;direction:ltr;text-align:left}
+.chg{font-weight:900;font-size:13px;direction:ltr}
 .up{color:var(--green)} .down{color:var(--red)}
 .tf{display:flex;gap:6px}
-.tf button{background:var(--panel3);border:1px solid var(--line2);color:var(--muted);border-radius:9px;min-height:36px;padding:0 13px;font-weight:800;font-size:12.5px}
+.tf button{background:var(--panel3);border:1px solid var(--line2);color:var(--muted);border-radius:8px;min-height:32px;padding:0 10px;font-weight:800;font-size:11.5px}
 .tf button.active{background:var(--text);color:#0a0a0c;border-color:var(--text)}
-canvas#chart{width:100%;height:220px;display:block;margin-top:12px;touch-action:pan-y}
-.chart-meta{display:flex;justify-content:space-between;color:var(--faint);font-size:12px;margin-top:6px}
+canvas#chart{width:100%;height:180px;display:block;margin-top:10px;touch-action:pan-y}
+.chart-meta{display:flex;justify-content:space-between;color:var(--faint);font-size:11px;margin-top:5px}
 /* prices */
 .price-list{display:grid;gap:2px}
-.price-row{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 4px;text-align:right}
+.price-row{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 4px;text-align:start}
 .price-row:last-child{border-bottom:0}
 .price-row:hover{background:var(--panel2)}
 .price-row .nm{flex:1;min-width:0}
-.price-row .nm b{display:block;font-size:15px;direction:ltr;text-align:right}
-.price-row .nm small{color:var(--faint);font-size:12px}
+.price-row .nm b{display:block;font-size:14px;direction:ltr;text-align:start}
+.price-row .nm small{color:var(--faint);font-size:11px}
 .price-row .pv{text-align:left;direction:ltr}
-.price-row .pv b{display:block;font-size:15px}
-.price-row .pv small{font-size:12px;font-weight:800}
+.price-row .pv b{display:block;font-size:14px}
+.price-row .pv small{font-size:11px;font-weight:800}
 /* forms */
-.field{display:grid;gap:6px;margin-bottom:12px}
-.field label{font-size:13px;font-weight:800;color:var(--muted)}
-.field input,.field select{background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:0 14px;font-size:15px;outline:none;width:100%}
+.field{display:grid;gap:5px;margin-bottom:9px}
+.field label{font-size:12px;font-weight:800;color:var(--muted)}
+.field input,.field select{background:var(--panel2);border:1px solid var(--line2);border-radius:11px;padding:0 11px;font-size:13.5px;outline:none;width:100%}
 .field input:focus,.field select:focus{border-color:var(--green)}
 .field select option{background:#17181d}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:520px){.two{grid-template-columns:1fr}}
-.btn{background:var(--panel3);border:1px solid var(--line2);border-radius:12px;padding:0 18px;font-weight:900}
+.btn{background:var(--panel3);border:1px solid var(--line2);border-radius:11px;padding:0 14px;font-weight:900;font-size:13px}
 .btn.green{background:var(--green);color:#04150c;border-color:var(--green)}
-.alert-item{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px;font-size:14px}
+.alert-item{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:8px 11px;margin-top:6px;font-size:13px}
 .alert-item .grow{flex:1}
 .alert-item.hit{border-color:var(--amber)}
-.del{background:transparent;border:1px solid var(--line2);border-radius:9px;min-height:36px;min-width:40px;color:var(--red);font-weight:900}
-.empty{color:var(--faint);font-size:13.5px;border:1px dashed var(--line2);border-radius:12px;padding:16px;text-align:center;line-height:1.9}
+.del{background:transparent;border:1px solid var(--line2);border-radius:8px;min-height:32px;min-width:36px;font-size:12px;color:var(--red);font-weight:900}
+.empty{color:var(--faint);font-size:12.5px;border:1px dashed var(--line2);border-radius:11px;padding:12px;text-align:center;line-height:1.8}
 /* referral */
-.ref-box{display:flex;gap:8px}
-.ref-box input{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:0 14px;direction:ltr;text-align:left;font-size:13.5px;outline:none}
-.steps{display:grid;gap:10px;margin-top:16px}
-.step{display:flex;gap:12px;align-items:flex-start}
-.step .n{width:28px;height:28px;border-radius:9px;background:var(--green-d);color:var(--green);display:grid;place-items:center;font-weight:900;flex:none;font-size:14px}
-.step p{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.9}
+.ref-box{display:flex;gap:7px}
+.ref-box input{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line2);border-radius:11px;padding:0 11px;direction:ltr;text-align:left;font-size:12.5px;outline:none}
+.steps{display:grid;gap:8px;margin-top:12px}
+.step{display:flex;gap:10px;align-items:flex-start}
+.step .n{width:24px;height:24px;border-radius:8px;background:var(--green-d);color:var(--green);display:grid;place-items:center;font-weight:900;flex:none;font-size:12.5px}
+.step p{margin:2px 0 0;color:var(--muted);font-size:13px;line-height:1.75}
 .step b{color:var(--text)}
 /* networks overview */
-.net-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.net-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:right;width:100%}
+.net-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.net-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px;text-align:start;width:100%}
 .net-card .nd{width:11px;height:11px;border-radius:50%;display:inline-block;margin-inline-end:7px}
-.net-card b{font-size:15px}
-.net-card small{display:block;color:var(--faint);margin-top:5px;font-size:12px;line-height:1.8;direction:ltr;text-align:right}
-section{margin-top:14px}
-footer{margin:26px 0 10px;color:var(--faint);font-size:12.5px;line-height:2;text-align:center}
+.net-card b{font-size:14px}
+.net-card small{display:block;color:var(--faint);margin-top:3px;font-size:11px;line-height:1.65;text-align:start}
+section{margin-top:10px}
+footer{margin:18px 0 8px;color:var(--faint);font-size:11.5px;line-height:1.85;text-align:center}
 /* bottom nav */
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,10,12,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .bottom-nav{width:100%}
 .bottom-nav .in{width:100%;max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.bottom-nav a{color:var(--muted);text-decoration:none;text-align:center;padding:9px 2px 7px;font-size:12px;font-weight:800;display:grid;gap:2px;justify-items:center;min-height:56px}
-.bottom-nav a svg{width:21px;height:21px}
+.bottom-nav a{color:var(--muted);text-decoration:none;text-align:center;padding:7px 2px 6px;font-size:11px;font-weight:800;display:grid;gap:1px;justify-items:center;min-height:50px}
+.bottom-nav a svg{width:19px;height:19px}
 .bottom-nav a.active{color:var(--green)}
 /* toast + modal */
-.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;
-  background:#1c1d24;border:1px solid var(--line2);color:var(--text);border-radius:13px;padding:12px 18px;font-size:14px;font-weight:700;
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;
+  background:#1c1d24;border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;
   opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.55)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:70;display:none;place-items:end center;padding:14px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:70;display:none;place-items:end center;padding:12px}
 .modal-bg.open{display:grid}
-.modal{background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:20px;width:100%;max-width:480px}
-.modal h3{margin:0 0 12px;font-size:18px;font-weight:900}
+.modal{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:16px;width:100%;max-width:480px}
+.modal h3{margin:0 0 10px;font-size:15.5px;font-weight:900}
 .modal .details{border:0;padding:0;margin:0}
-.modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -169,66 +172,70 @@ footer{margin:26px 0 10px;color:var(--faint);font-size:12.5px;line-height:2;text
       <span class="logo-mark" aria-hidden="true">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#14f195" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="m13 3 4 4-4 4"/><path d="M20 17H7"/><path d="m11 13-4 4 4 4"/></svg>
       </span>
-      <span><b>AgentSwap</b><small>سواپ چندشبکه‌ای · Multi-chain Swap</small></span>
+      <span><b>AgentSwap</b><small data-i18n="subtitle">سواپ چندشبکه‌ای</small></span>
     </div>
     <div class="sp"></div>
-    <span class="fee-badge">کارمزد <span class="num">1%</span></span>
+    <span class="fee-badge"><span data-i18n="fee">کارمزد</span> <span class="num">1%</span></span>
+    <select class="lang-sel" id="langSel" data-i18n-aria="langAria" aria-label="زبان">
+      <option value="en">English</option><option value="fa">فارسی</option><option value="ar">العربية</option>
+      <option value="hi">हिन्दी</option><option value="zh">中文</option><option value="es">Español</option><option value="ru">Русский</option>
+    </select>
     <button class="wallet-btn" id="walletBtn" type="button">اتصال کیف پول</button>
   </div>
 </header>
 
 <main class="wrap">
   <div class="hero">
-    <h1>هر توکنی، روی <span class="g">۷ شبکه</span>،<br>مستقیم از کیف پول خودت.</h1>
-    <p>سولانا، اتریوم، Base، آربیتروم، پالیگان، BNB Chain و ترون — بدون بیت‌کوین، بدون سرمایه‌ی واسطه. معامله را خودت با کیف پولت تأیید و امضا می‌کنی؛ AgentSwap فقط مسیر سواپ را پیدا می‌کند و ۱٪ کارمزد می‌گیرد.</p>
+    <h1 data-i18n-html="heroTitle">هر توکنی، روی <span class="g">۷ شبکه</span>،<br>مستقیم از کیف پول خودت.</h1>
+    <p data-i18n="heroP">سولانا، اتریوم، Base، آربیتروم، پالیگان، BNB Chain و ترون — بدون سرمایه‌ی واسطه. معامله را خودت با کیف پولت تأیید و امضا می‌کنی؛ AgentSwap فقط مسیر سواپ را پیدا می‌کند و ۱٪ کارمزد می‌گیرد.</p>
     <div class="status-line">
       <span><span class="dot-live"></span><span id="priceStatus">قیمت آغازین ذخیره‌شده · در حال دریافت قیمت زنده…</span></span>
-      <span class="en">Prices: CoinGecko · Solana route: Jupiter</span>
+      <span data-i18n="priceSource">قیمت‌ها: CoinGecko · مسیر سولانا: Jupiter</span>
     </div>
   </div>
 
-  <nav class="networks" id="networks" aria-label="انتخاب شبکه"></nav>
+  <nav class="networks" id="networks" data-i18n-aria="networksAria" aria-label="انتخاب شبکه"></nav>
 
   <div class="grid">
     <!-- SWAP -->
     <section class="card" id="swap" style="margin-top:0">
-      <h2>سواپ <span class="en">SWAP</span></h2>
+      <h2><span data-i18n="swap">سواپ</span> <span class="en">SWAP</span></h2>
       <p class="sub" id="swapSub">شبکه‌ی سولانا — بهترین مسیر از Jupiter</p>
 
       <div class="swap-box">
-        <label><span>پرداخت می‌کنی · You pay</span><span class="num" id="fromBal"></span></label>
+        <label><span data-i18n="youPay">پرداخت می‌کنی</span><span class="num" id="fromBal"></span></label>
         <div class="swap-row">
-          <div class="token-sel"><span class="tok-ic" id="fromIc">S</span><select id="fromToken" aria-label="توکن مبدأ"></select></div>
-          <input class="amount" id="fromAmount" inputmode="decimal" placeholder="0.0" value="1" aria-label="مقدار پرداختی">
+          <div class="token-sel"><span class="tok-ic" id="fromIc">S</span><select id="fromToken" data-i18n-aria="fromTokenAria" aria-label="توکن مبدأ"></select></div>
+          <input class="amount" id="fromAmount" inputmode="decimal" placeholder="0.0" value="1" data-i18n-aria="amountPayAria" aria-label="مقدار پرداختی">
         </div>
         <div class="usd-eq" id="fromUsd">≈ $—</div>
       </div>
 
-      <div class="flip-row"><button class="flip-btn" id="flipBtn" type="button" aria-label="جابه‌جایی توکن‌ها">⇅</button></div>
+      <div class="flip-row"><button class="flip-btn" id="flipBtn" type="button" data-i18n-aria="flipAria" aria-label="جابه‌جایی توکن‌ها">⇅</button></div>
 
       <div class="swap-box">
-        <label><span>دریافت می‌کنی · You receive</span><span class="route-tag" id="routeTag">Jupiter</span></label>
+        <label><span data-i18n="youReceive">دریافت می‌کنی</span><span class="route-tag" id="routeTag">Jupiter</span></label>
         <div class="swap-row">
-          <div class="token-sel"><span class="tok-ic" id="toIc">$</span><select id="toToken" aria-label="توکن مقصد"></select></div>
-          <input class="amount" id="toAmount" placeholder="0.0" readonly aria-label="مقدار دریافتی تخمینی">
+          <div class="token-sel"><span class="tok-ic" id="toIc">$</span><select id="toToken" data-i18n-aria="toTokenAria" aria-label="توکن مقصد"></select></div>
+          <input class="amount" id="toAmount" placeholder="0.0" readonly data-i18n-aria="amountReceiveAria" aria-label="مقدار دریافتی تخمینی">
         </div>
         <div class="usd-eq" id="toUsd">≈ $—</div>
       </div>
 
-      <div style="margin-top:14px">
-        <div class="field" style="margin:0"><label for="customAddr">توکن دیگر با آدرس قرارداد · Any token by contract address</label>
-          <div class="ref-box"><input id="customAddr" placeholder="Mint / Contract address" aria-label="آدرس قرارداد توکن">
-          <button class="btn" id="addCustom" type="button">افزودن</button></div>
+      <div style="margin-top:10px">
+        <div class="field" style="margin:0"><label for="customAddr" data-i18n="customLabel">توکن دیگر با آدرس قرارداد</label>
+          <div class="ref-box"><input id="customAddr" data-i18n-ph="customPh" placeholder="Mint / Contract address" data-i18n-aria="customAria" aria-label="آدرس قرارداد توکن">
+          <button class="btn" id="addCustom" type="button" data-i18n="add">افزودن</button></div>
         </div>
-        <p class="note">آدرس قرارداد هر توکنی روی همین شبکه را بچسبان؛ نام و قیمتش از DexScreener گرفته و به فهرست اضافه می‌شود.</p>
+        <p class="note" data-i18n="customNote">آدرس قرارداد هر توکنی روی همین شبکه را بچسبان؛ نام و قیمتش از DexScreener گرفته و به فهرست اضافه می‌شود.</p>
       </div>
 
       <div class="details">
-        <div class="row"><span>نرخ تبدیل · Rate</span><b class="num" id="rateLine">—</b></div>
-        <div class="row"><span>کارمزد AgentSwap (<span class="num">1%</span>)</span><b class="num" id="feeLine">—</b></div>
-        <div class="row"><span>حداقل دریافتی · Min. received</span><b class="num" id="minLine">—</b></div>
-        <div class="row"><span>اثر قیمتی · Price impact</span><b class="num" id="impactLine">—</b></div>
-        <div class="row" style="align-items:center"><span>لغزش مجاز · Slippage</span>
+        <div class="row"><span data-i18n="rate">نرخ تبدیل</span><b class="num" id="rateLine">—</b></div>
+        <div class="row"><span data-i18n-html="feeLabel">کارمزد AgentSwap (<span class="num">1%</span>)</span><b class="num" id="feeLine">—</b></div>
+        <div class="row"><span data-i18n="minReceived">حداقل دریافتی</span><b class="num" id="minLine">—</b></div>
+        <div class="row"><span data-i18n="priceImpact">اثر قیمتی</span><b class="num" id="impactLine">—</b></div>
+        <div class="row" style="align-items:center"><span data-i18n="slippage">لغزش مجاز</span>
           <span class="slip" id="slipBox">
             <button type="button" data-slip="0.5" class="active">0.5%</button>
             <button type="button" data-slip="1">1%</button>
@@ -237,10 +244,10 @@ footer{margin:26px 0 10px;color:var(--faint);font-size:12.5px;line-height:2;text
         </div>
       </div>
 
-      <button class="cta" id="swapBtn" type="button">بررسی و تأیید سواپ</button>
+      <button class="cta" id="swapBtn" type="button" data-i18n="reviewSwap">بررسی و تأیید سواپ</button>
       <button class="cta secondary" id="connectBtn2" type="button">اتصال کیف پول این شبکه</button>
-      <p class="note" id="walletNote">برای سولانا: Phantom · برای شبکه‌های EVM: کیف پول تزریق‌شده (MetaMask و مشابه) · برای ترون: TronLink. هر تراکنش را خودت در کیف پولت امضا می‌کنی.</p>
-      <p class="note" style="color:var(--amber)">🔒 هرگز عبارت بازیابی (Seed Phrase) یا کلید خصوصی‌ات را اینجا یا هیچ‌جای دیگر وارد نکن؛ AgentSwap هیچ‌وقت آن را نمی‌خواهد.</p>
+      <p class="note" id="walletNote" data-i18n="walletNote">برای سولانا: Phantom · برای شبکه‌های EVM: کیف پول تزریق‌شده (MetaMask و مشابه) · برای ترون: TronLink. هر تراکنش را خودت در کیف پولت امضا می‌کنی.</p>
+      <p class="note" style="color:var(--amber)" data-i18n="seedWarn">🔒 هرگز عبارت بازیابی (Seed Phrase) یا کلید خصوصی‌ات را اینجا یا هیچ‌جای دیگر وارد نکن؛ AgentSwap هیچ‌وقت آن را نمی‌خواهد.</p>
     </section>
 
     <!-- CHART -->
@@ -252,14 +259,14 @@ footer{margin:26px 0 10px;color:var(--faint);font-size:12.5px;line-height:2;text
           <div class="chg" id="chartChg">—</div>
         </div>
         <div class="tf" id="tfBox">
-          <button type="button" data-days="1">۲۴ ساعت</button>
-          <button type="button" data-days="7" class="active">۷ روز</button>
-          <button type="button" data-days="30">۳۰ روز</button>
+          <button type="button" data-days="1" data-i18n="tf1">۲۴ ساعت</button>
+          <button type="button" data-days="7" class="active" data-i18n="tf7">۷ روز</button>
+          <button type="button" data-days="30" data-i18n="tf30">۳۰ روز</button>
         </div>
       </div>
-      <canvas id="chart" aria-label="نمودار قیمت"></canvas>
+      <canvas id="chart" data-i18n-aria="chartAria" aria-label="نمودار قیمت"></canvas>
       <div class="chart-meta"><span class="num" id="chartMin">—</span><span id="chartHover">برای دیدن قیمت هر نقطه، روی نمودار حرکت کن</span><span class="num" id="chartMax">—</span></div>
-      <p class="note">نمودار از داده‌ی تاریخی CoinGecko رسم می‌شود و با تغییر توکن مبدأ عوض می‌شود.</p>
+      <p class="note" data-i18n="chartNote">نمودار از داده‌ی تاریخی CoinGecko رسم می‌شود و با تغییر توکن مبدأ عوض می‌شود.</p>
     </section>
   </div>
 
@@ -270,73 +277,73 @@ footer{margin:26px 0 10px;color:var(--faint);font-size:12.5px;line-height:2;text
     <div class="price-list" id="priceList"></div>
   </section>
 
-  <div class="grid" style="margin-top:14px">
+  <div class="grid" style="margin-top:10px">
     <!-- ALERTS -->
     <section class="card" id="alerts" style="margin-top:0">
-      <h2>هشدار قیمت <span class="en">PRICE ALERTS</span></h2>
-      <p class="sub">وقتی قیمت به هدف رسید، همین‌جا خبرت می‌کنیم. هشدارها در همین نشست فعال‌اند.</p>
+      <h2><span data-i18n="alerts">هشدار قیمت</span> <span class="en">PRICE ALERTS</span></h2>
+      <p class="sub" data-i18n="alertsSub">وقتی قیمت به هدف رسید، همین‌جا خبرت می‌کنیم. هشدارها در همین نشست فعال‌اند.</p>
       <div class="two">
-        <div class="field"><label for="alertToken">توکن</label><select id="alertToken"></select></div>
-        <div class="field"><label for="alertCond">شرط</label>
-          <select id="alertCond"><option value="above">بالاتر از · Above</option><option value="below">پایین‌تر از · Below</option></select>
+        <div class="field"><label for="alertToken" data-i18n="token">توکن</label><select id="alertToken"></select></div>
+        <div class="field"><label for="alertCond" data-i18n="condition">شرط</label>
+          <select id="alertCond"><option value="above" data-i18n="above">بالاتر از</option><option value="below" data-i18n="below">پایین‌تر از</option></select>
         </div>
       </div>
-      <div class="field"><label for="alertPrice">قیمت هدف (دلار) · Target price (USD)</label>
-        <input id="alertPrice" inputmode="decimal" placeholder="مثلاً 200" style="direction:ltr;text-align:left">
+      <div class="field"><label for="alertPrice" data-i18n="targetPrice">قیمت هدف (دلار)</label>
+        <input id="alertPrice" inputmode="decimal" data-i18n-ph="targetPh" placeholder="مثلاً 200" style="direction:ltr;text-align:left">
       </div>
-      <button class="btn green" id="addAlert" type="button" style="width:100%">افزودن هشدار</button>
-      <div id="alertList" style="margin-top:14px"></div>
+      <button class="btn green" id="addAlert" type="button" style="width:100%" data-i18n="addAlert">افزودن هشدار</button>
+      <div id="alertList" style="margin-top:10px"></div>
     </section>
 
     <!-- REFERRAL -->
     <section class="card" id="referral" style="margin-top:0">
-      <h2>دعوت دوستان <span class="en">REFERRAL</span></h2>
-      <p class="sub">لینک اختصاصی‌ات را بفرست؛ از کارمزد هر معامله‌ی دعوت‌شده‌ها سهم می‌گیری. رفرال یک‌سطحی است.</p>
+      <h2><span data-i18n="referral">دعوت دوستان</span> <span class="en">REFERRAL</span></h2>
+      <p class="sub" data-i18n="referralSub">لینک اختصاصی‌ات را بفرست؛ از کارمزد هر معامله‌ی دعوت‌شده‌ها سهم می‌گیری.</p>
       <div class="ref-box">
-        <input id="refLink" readonly aria-label="لینک دعوت">
-        <button class="btn green" id="copyRef" type="button">کپی</button>
+        <input id="refLink" readonly data-i18n-aria="refLinkAria" aria-label="لینک دعوت">
+        <button class="btn green" id="copyRef" type="button" data-i18n="copy">کپی</button>
       </div>
       <p class="note" id="refNote"></p>
       <div class="steps">
-        <div class="step"><span class="n num">1</span><p><b>لینک را به اشتراک بگذار</b> — دوستت با همین لینک وارد ربات می‌شود و به‌عنوان دعوت‌شده‌ی تو ثبت می‌شود.</p></div>
-        <div class="step"><span class="n num">2</span><p><b>او سواپ می‌کند</b> — روی هرکدام از ۷ شبکه، با کیف پول خودش.</p></div>
-        <div class="step"><span class="n num">3</span><p><b>تو سهم می‌گیری</b> — بخشی از کارمزد ۱٪ هر معامله‌اش به تو می‌رسد؛ بدون اینکه از جیب کسی اضافه کم شود.</p></div>
+        <div class="step"><span class="n num">1</span><p data-i18n-html="step1"><b>لینک را به اشتراک بگذار</b> — دوستت با همین لینک وارد ربات می‌شود و به‌عنوان دعوت‌شده‌ی تو ثبت می‌شود.</p></div>
+        <div class="step"><span class="n num">2</span><p data-i18n-html="step2"><b>او سواپ می‌کند</b> — روی هرکدام از ۷ شبکه، با کیف پول خودش.</p></div>
+        <div class="step"><span class="n num">3</span><p data-i18n-html="step3"><b>تو سهم می‌گیری</b> — بخشی از کارمزد ۱٪ هر معامله‌اش به تو می‌رسد؛ بدون اینکه از جیب کسی اضافه کم شود.</p></div>
       </div>
-      <a class="btn" id="shareRef" href="#" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;margin-top:16px">اشتراک‌گذاری در تلگرام</a>
+      <a class="btn" id="shareRef" href="#" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;margin-top:12px" data-i18n="shareTg">اشتراک‌گذاری در تلگرام</a>
     </section>
   </div>
 
   <!-- NETWORKS OVERVIEW -->
   <section class="card" id="networksCard">
-    <h2>شبکه‌های پشتیبانی‌شده <span class="en">NETWORKS</span></h2>
-    <p class="sub">۷ شبکه، بدون بیت‌کوین. برای جابه‌جایی بین شبکه‌ها اول شبکه را عوض کن، بعد توکن‌ها را انتخاب کن.</p>
+    <h2><span data-i18n="networksTitle">شبکه‌های پشتیبانی‌شده</span> <span class="en">NETWORKS</span></h2>
+    <p class="sub" data-i18n="networksSub">۷ شبکه. برای جابه‌جایی بین شبکه‌ها اول شبکه را عوض کن، بعد توکن‌ها را انتخاب کن.</p>
     <div class="net-grid" id="netGrid"></div>
   </section>
 
   <footer>
-    AgentSwap · کارمزد ثابت <span class="num">1%</span> روی هر سواپ · قیمت‌ها از CoinGecko و مسیر سولانا از Jupiter<br>
-    این صفحه یک مینی‌اپ تک‌فایل HTML است؛ می‌توانی نسخه‌اش را دانلود و هرجا میزبانی کنی.
-    <div style="margin-top:10px"><button class="btn" id="downloadBtn" type="button">دانلود همین صفحه (HTML)</button></div>
+    <span data-i18n-html="footer">AgentSwap · کارمزد ثابت <span class="num">1%</span> روی هر سواپ · قیمت‌ها از CoinGecko و مسیر سولانا از Jupiter<br>
+    این صفحه یک مینی‌اپ تک‌فایل HTML است؛ می‌توانی نسخه‌اش را دانلود و هرجا میزبانی کنی.</span>
+    <div style="margin-top:10px"><button class="btn" id="downloadBtn" type="button" data-i18n="download">دانلود همین صفحه (HTML)</button></div>
   </footer>
 </main>
 
-<nav class="bottom-nav" aria-label="ناوبری">
+<nav class="bottom-nav" data-i18n-aria="navAria" aria-label="ناوبری">
   <div class="in">
-    <a href="#swap" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="m13 3 4 4-4 4"/><path d="M20 17H7"/><path d="m11 13-4 4 4 4"/></svg>سواپ</a>
-    <a href="#prices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M15 6h6v6"/></svg>قیمت‌ها</a>
-    <a href="#alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>هشدار</a>
-    <a href="#referral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M18 5v6M15 8h6"/></svg>دعوت</a>
+    <a href="#swap" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="m13 3 4 4-4 4"/><path d="M20 17H7"/><path d="m11 13-4 4 4 4"/></svg><span data-i18n="navSwap">سواپ</span></a>
+    <a href="#prices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M15 6h6v6"/></svg><span data-i18n="navPrices">قیمت‌ها</span></a>
+    <a href="#alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span data-i18n="navAlerts">هشدار</span></a>
+    <a href="#referral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M18 5v6M15 8h6"/></svg><span data-i18n="navReferral">دعوت</span></a>
   </div>
 </nav>
 
 <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
-    <h3 id="modalTitle">تأیید سواپ · Confirm swap</h3>
+    <h3 id="modalTitle" data-i18n="modalTitle">تأیید سواپ</h3>
     <div class="details" id="modalBody"></div>
-    <p class="note">با تأیید، قصد سواپ به ربات AgentSwap فرستاده می‌شود و ادامه‌ی امضا در کیف پول خودت انجام می‌شود. هیچ وجهی بدون امضای تو جابه‌جا نمی‌شود.</p>
+    <p class="note" data-i18n="modalNote">با تأیید، قصد سواپ به ربات AgentSwap فرستاده می‌شود و ادامه‌ی امضا در کیف پول خودت انجام می‌شود. هیچ وجهی بدون امضای تو جابه‌جا نمی‌شود.</p>
     <div class="modal-btns">
-      <button class="btn" id="modalCancel" type="button">انصراف</button>
-      <button class="btn green" id="modalConfirm" type="button">تأیید و ارسال</button>
+      <button class="btn" id="modalCancel" type="button" data-i18n="cancel">انصراف</button>
+      <button class="btn green" id="modalConfirm" type="button" data-i18n="confirmSend">تأیید و ارسال</button>
     </div>
   </div>
 </div>
@@ -414,10 +421,397 @@ var prices = {
   "tron":{usd:0.28683,chg:0.06},"usdd":{usd:0.99847,chg:-0.05}
 };
 var livePrices = false;
-var state = { net: NETWORKS[0], from: "SOL", to: "USDC", slip: 0.5, days: 7,
-              wallets: {}, jupQuote: null, alerts: [], chartPts: [] };
+var state = { net: NETWORKS[0], from: "SOL", to: "USDC", slip: 0.5, days: 7, lang: "fa",
+              wallets: {}, jupQuote: null, alerts: [], chartPts: [],
+              priceState: "loading", priceTime: null, chartState: "loading" };
+
+/* ---------- i18n: en fa ar hi zh es ru ---------- */
+var LANGS = ["en","fa","ar","hi","zh","es","ru"];
+var RTL_LANGS = {fa:1, ar:1};
+var LOCALES = {en:"en-US", fa:"fa-IR", ar:"ar-EG", hi:"hi-IN", zh:"zh-CN", es:"es-ES", ru:"ru-RU"};
+var NET_NAMES = {
+  solana:  {en:"Solana",   fa:"سولانا",    ar:"سولانا",    hi:"सोलाना",    zh:"Solana",   es:"Solana",   ru:"Solana"},
+  ethereum:{en:"Ethereum", fa:"اتریوم",    ar:"إيثيريوم",  hi:"एथेरियम",   zh:"以太坊",    es:"Ethereum", ru:"Ethereum"},
+  base:    {en:"Base",     fa:"بیس",       ar:"Base",      hi:"बेस",       zh:"Base",     es:"Base",     ru:"Base"},
+  arbitrum:{en:"Arbitrum", fa:"آربیتروم",  ar:"أربيتروم",  hi:"आर्बिट्रम",  zh:"Arbitrum", es:"Arbitrum", ru:"Arbitrum"},
+  polygon: {en:"Polygon",  fa:"پالیگان",   ar:"بوليجون",   hi:"पॉलीगॉन",   zh:"Polygon",  es:"Polygon",  ru:"Polygon"},
+  bnb:     {en:"BNB Chain",fa:"BNB چین",   ar:"BNB Chain", hi:"BNB चेन",   zh:"BNB Chain",es:"BNB Chain",ru:"BNB Chain"},
+  tron:    {en:"Tron",     fa:"ترون",      ar:"ترون",      hi:"ट्रॉन",      zh:"Tron 波场", es:"Tron",     ru:"Tron"}
+};
+var I18N = {
+en:{docTitle:"AgentSwap — Multi-chain Swap",subtitle:"Multi-chain Swap",fee:"Fee",connectWallet:"Connect wallet",langAria:"Language",
+heroTitle:'Any token, on <span class="g">7 networks</span>,<br>straight from your own wallet.',
+heroP:"Solana, Ethereum, Base, Arbitrum, Polygon, BNB Chain and Tron — no middleman capital. You confirm and sign every trade with your own wallet; AgentSwap only finds the swap route and takes a 1% fee.",
+priceLoading:"Stored opening prices · fetching live prices…",priceSource:"Prices: CoinGecko · Solana route: Jupiter",networksAria:"Choose network",
+swap:"Swap",swapSub:"{net} network — route: {route} · wallet: {wallet}",youPay:"You pay",youReceive:"You receive",
+customLabel:"Any other token by contract address",add:"Add",
+customNote:"Paste the contract address of any token on this network; its name and price are fetched from DexScreener and added to the list.",
+rate:"Rate",feeLabel:'AgentSwap fee (<span class="num">1%</span>)',minReceived:"Min. received",priceImpact:"Price impact",slippage:"Slippage",
+reviewSwap:"Review & confirm swap",
+walletNote:"Solana: Phantom · EVM networks: an injected wallet (MetaMask or similar) · Tron: TronLink. You sign every transaction in your own wallet.",
+seedWarn:"🔒 Never enter your seed phrase or private key here or anywhere else; AgentSwap never asks for it.",
+tf1:"24 hours",tf7:"7 days",tf30:"30 days",chartHint:"Move over the chart to see the price at each point",
+chartNote:"The chart uses CoinGecko historical data and changes with the token you pay with.",
+prices:"Prices",pricesLive:"Live prices",pricesStored:"Stored prices",
+pricesSubLoading:"Fetching live prices from CoinGecko… Tap any token to select it in the swap.",
+pricesSubLive:"Updates from CoinGecko every 60 seconds. Tap any token to select it in the swap.",
+pricesSubStored:"Live connection failed; showing stored prices from 2027-01-01 20:21 UTC while we keep retrying.",
+priceStatusLive:"Live prices · updated {time}",
+priceStatusStored:"Stored opening prices (2027-01-01 20:21 UTC) · live connection failed, retrying",
+alerts:"Price alerts",alertsSub:"We will let you know right here when the price hits your target. Alerts stay active for this session.",
+token:"Token",condition:"Condition",above:"Above",below:"Below",targetPrice:"Target price (USD)",targetPh:"e.g. 200",addAlert:"Add alert",
+alertEmpty:"No alerts yet.<br>For example: SOL above $200",del:"Delete",now:"now",hit:"Hit! 🎯",
+referral:"Invite friends",referralSub:"Send your personal link and earn a share of the fee on every trade your invitees make.",
+copy:"Copy",refNoteId:"Your Telegram ID: {id} — your personal link is ready.",
+refNoteNoId:"Open this page from inside the AgentSwap bot so your Telegram ID is added to the link automatically.",
+step1:"<b>Share the link</b> — your friend joins the bot through it and is registered as your invitee.",
+step2:"<b>They swap</b> — on any of the 7 networks, with their own wallet.",
+step3:"<b>You earn</b> — part of the 1% fee from each of their trades goes to you, with nothing extra taken from anyone.",
+shareTg:"Share on Telegram",networksTitle:"Supported networks",
+networksSub:"7 networks. To switch networks, change the network first, then pick your tokens.",wallet:"Wallet",
+footer:'AgentSwap · flat <span class="num">1%</span> fee on every swap · prices from CoinGecko, Solana route via Jupiter<br>This page is a single-file HTML mini-app; you can download a copy and host it anywhere.',
+download:"Download this page (HTML)",navSwap:"Swap",navPrices:"Prices",navAlerts:"Alerts",navReferral:"Invite",navAria:"Navigation",
+modalTitle:"Confirm swap",modalNote:"On confirm, your swap intent is sent to the AgentSwap bot and signing continues in your own wallet. No funds move without your signature.",
+cancel:"Cancel",confirmSend:"Confirm & send",mNetwork:"Network",mPay:"Pay",mReceive:"Estimated receive",mFee:"Fee (1%)",mMin:"Min. received",mRoute:"Route",mWallet:"Wallet",
+walletNotConnected:"not connected yet",estimated:"estimated",diffTokens:"Pick two different tokens",
+chartLoading:"Loading chart…",chartUnavailable:"Chart data is not available right now",chartMin:"Low",chartMax:"High",
+connected:"Connected: {addr} · {wallet}",connectNamed:"Connect {wallet}",
+fromTokenAria:"Token you pay with",toTokenAria:"Token you receive",amountPayAria:"Amount you pay",amountReceiveAria:"Estimated amount you receive",
+flipAria:"Swap the two tokens",chartAria:"Price chart",refLinkAria:"Referral link",customPh:"Mint / Contract address",customAria:"Token contract address",
+tPhantom:"Phantom not found; open this page in the Phantom browser or with its extension.",tCancelled:"Connection cancelled.",
+tSolConnected:"Solana wallet connected: {addr}",tEvmNotFound:"No EVM wallet found; install MetaMask or similar.",
+tWalletConnected:"Wallet connected: {addr}",tSwitchNet:"Switch the network in your wallet to {net} manually.",
+tTronNotFound:"TronLink not found; install the TronLink extension.",tTronConnected:"TronLink connected: {addr}",
+tTronConfirm:"Approve the account in TronLink and tap again.",tEnterAmount:"Enter an amount first.",
+tConnectFirst:"Connect your {wallet} wallet first so you can sign yourself.",tIntentSent:"Swap intent sent to the bot ✅",
+tIntentCopied:"Swap intent copied; paste it in the AgentSwap bot to continue.",tInvalidAddr:"Enter a valid contract address.",
+tFindingToken:"Finding the token…",tTokenAdded:"Token {sym} added ✅",tTokenNotFound:"No token with this address was found on {net}.",
+tInvalidTarget:"Enter a valid target price.",tAlertSet:"Alert set 🔔",tAlertHit:"🎯 Price alert: {sym} reached {price}",
+tRefCopied:"Referral link copied ✅",tDownloaded:"agentswap.html downloaded.",
+shareText:"Swap on 7 networks with AgentSwap — Solana, Ethereum, Base, Arbitrum, Polygon, BNB and Tron 👇"},
+fa:{docTitle:"AgentSwap — سواپ چندشبکه‌ای",subtitle:"سواپ چندشبکه‌ای",fee:"کارمزد",connectWallet:"اتصال کیف پول",langAria:"زبان",
+heroTitle:'هر توکنی، روی <span class="g">۷ شبکه</span>،<br>مستقیم از کیف پول خودت.',
+heroP:"سولانا، اتریوم، Base، آربیتروم، پالیگان، BNB Chain و ترون — بدون سرمایه‌ی واسطه. معامله را خودت با کیف پولت تأیید و امضا می‌کنی؛ AgentSwap فقط مسیر سواپ را پیدا می‌کند و ۱٪ کارمزد می‌گیرد.",
+priceLoading:"قیمت آغازین ذخیره‌شده · در حال دریافت قیمت زنده…",priceSource:"قیمت‌ها: CoinGecko · مسیر سولانا: Jupiter",networksAria:"انتخاب شبکه",
+swap:"سواپ",swapSub:"شبکه‌ی {net} — مسیر: {route} · کیف پول: {wallet}",youPay:"پرداخت می‌کنی",youReceive:"دریافت می‌کنی",
+customLabel:"توکن دیگر با آدرس قرارداد",add:"افزودن",
+customNote:"آدرس قرارداد هر توکنی روی همین شبکه را بچسبان؛ نام و قیمتش از DexScreener گرفته و به فهرست اضافه می‌شود.",
+rate:"نرخ تبدیل",feeLabel:'کارمزد AgentSwap (<span class="num">1%</span>)',minReceived:"حداقل دریافتی",priceImpact:"اثر قیمتی",slippage:"لغزش مجاز",
+reviewSwap:"بررسی و تأیید سواپ",
+walletNote:"برای سولانا: Phantom · برای شبکه‌های EVM: کیف پول تزریق‌شده (MetaMask و مشابه) · برای ترون: TronLink. هر تراکنش را خودت در کیف پولت امضا می‌کنی.",
+seedWarn:"🔒 هرگز عبارت بازیابی (Seed Phrase) یا کلید خصوصی‌ات را اینجا یا هیچ‌جای دیگر وارد نکن؛ AgentSwap هیچ‌وقت آن را نمی‌خواهد.",
+tf1:"۲۴ ساعت",tf7:"۷ روز",tf30:"۳۰ روز",chartHint:"برای دیدن قیمت هر نقطه، روی نمودار حرکت کن",
+chartNote:"نمودار از داده‌ی تاریخی CoinGecko رسم می‌شود و با تغییر توکن مبدأ عوض می‌شود.",
+prices:"قیمت‌ها",pricesLive:"قیمت‌های زنده",pricesStored:"قیمت‌های ذخیره‌شده",
+pricesSubLoading:"در حال دریافت قیمت زنده از CoinGecko… روی هر توکن بزن تا در سواپ انتخاب شود.",
+pricesSubLive:"هر ۶۰ ثانیه از CoinGecko به‌روز می‌شود. روی هر توکن بزن تا در سواپ انتخاب شود.",
+pricesSubStored:"اتصال زنده برقرار نشد؛ قیمت‌های ذخیره‌شده‌ی 2027-01-01 20:21 UTC نمایش داده می‌شود و تلاش برای اتصال ادامه دارد.",
+priceStatusLive:"قیمت زنده · آخرین به‌روزرسانی {time}",
+priceStatusStored:"قیمت آغازین ذخیره‌شده (2027-01-01 20:21 UTC) · اتصال زنده برقرار نشد، دوباره تلاش می‌شود",
+alerts:"هشدار قیمت",alertsSub:"وقتی قیمت به هدف رسید، همین‌جا خبرت می‌کنیم. هشدارها در همین نشست فعال‌اند.",
+token:"توکن",condition:"شرط",above:"بالاتر از",below:"پایین‌تر از",targetPrice:"قیمت هدف (دلار)",targetPh:"مثلاً 200",addAlert:"افزودن هشدار",
+alertEmpty:"هنوز هشداری نداری.<br>مثلاً: SOL بالاتر از 200 دلار",del:"حذف",now:"الان",hit:"رسید! 🎯",
+referral:"دعوت دوستان",referralSub:"لینک اختصاصی‌ات را بفرست؛ از کارمزد هر معامله‌ی دعوت‌شده‌ها سهم می‌گیری.",
+copy:"کپی",refNoteId:"آیدی تلگرام تو: {id} — لینک اختصاصی‌ات آماده است.",
+refNoteNoId:"این صفحه را از داخل ربات AgentSwap باز کن تا آیدی تلگرامت خودکار در لینک قرار بگیرد.",
+step1:"<b>لینک را به اشتراک بگذار</b> — دوستت با همین لینک وارد ربات می‌شود و به‌عنوان دعوت‌شده‌ی تو ثبت می‌شود.",
+step2:"<b>او سواپ می‌کند</b> — روی هرکدام از ۷ شبکه، با کیف پول خودش.",
+step3:"<b>تو سهم می‌گیری</b> — بخشی از کارمزد ۱٪ هر معامله‌اش به تو می‌رسد؛ بدون اینکه از جیب کسی اضافه کم شود.",
+shareTg:"اشتراک‌گذاری در تلگرام",networksTitle:"شبکه‌های پشتیبانی‌شده",
+networksSub:"۷ شبکه. برای جابه‌جایی بین شبکه‌ها اول شبکه را عوض کن، بعد توکن‌ها را انتخاب کن.",wallet:"کیف پول",
+footer:'AgentSwap · کارمزد ثابت <span class="num">1%</span> روی هر سواپ · قیمت‌ها از CoinGecko و مسیر سولانا از Jupiter<br>این صفحه یک مینی‌اپ تک‌فایل HTML است؛ می‌توانی نسخه‌اش را دانلود و هرجا میزبانی کنی.',
+download:"دانلود همین صفحه (HTML)",navSwap:"سواپ",navPrices:"قیمت‌ها",navAlerts:"هشدار",navReferral:"دعوت",navAria:"ناوبری",
+modalTitle:"تأیید سواپ",modalNote:"با تأیید، قصد سواپ به ربات AgentSwap فرستاده می‌شود و ادامه‌ی امضا در کیف پول خودت انجام می‌شود. هیچ وجهی بدون امضای تو جابه‌جا نمی‌شود.",
+cancel:"انصراف",confirmSend:"تأیید و ارسال",mNetwork:"شبکه",mPay:"پرداخت",mReceive:"دریافت تخمینی",mFee:"کارمزد (1%)",mMin:"حداقل دریافتی",mRoute:"مسیر",mWallet:"کیف پول",
+walletNotConnected:"هنوز وصل نشده",estimated:"تخمینی",diffTokens:"دو توکن متفاوت انتخاب کن",
+chartLoading:"نمودار در حال بارگذاری…",chartUnavailable:"داده‌ی نمودار فعلاً در دسترس نیست",chartMin:"کمینه",chartMax:"بیشینه",
+connected:"متصل: {addr} · {wallet}",connectNamed:"اتصال {wallet}",
+fromTokenAria:"توکن مبدأ",toTokenAria:"توکن مقصد",amountPayAria:"مقدار پرداختی",amountReceiveAria:"مقدار دریافتی تخمینی",
+flipAria:"جابه‌جایی توکن‌ها",chartAria:"نمودار قیمت",refLinkAria:"لینک دعوت",customPh:"Mint / Contract address",customAria:"آدرس قرارداد توکن",
+tPhantom:"Phantom پیدا نشد؛ این صفحه را در مرورگر Phantom یا با افزونه‌ی آن باز کن.",tCancelled:"اتصال لغو شد.",
+tSolConnected:"کیف پول سولانا وصل شد: {addr}",tEvmNotFound:"کیف پول EVM پیدا نشد؛ MetaMask یا مشابه آن را نصب کن.",
+tWalletConnected:"کیف پول وصل شد: {addr}",tSwitchNet:"شبکه را در کیف پولت دستی به {net} عوض کن.",
+tTronNotFound:"TronLink پیدا نشد؛ افزونه‌ی TronLink را نصب کن.",tTronConnected:"TronLink وصل شد: {addr}",
+tTronConfirm:"در TronLink حساب را تأیید کن و دوباره بزن.",tEnterAmount:"اول مقدار را وارد کن.",
+tConnectFirst:"اول کیف پول {wallet} را وصل کن تا خودت امضا کنی.",tIntentSent:"قصد سواپ به ربات فرستاده شد ✅",
+tIntentCopied:"قصد سواپ کپی شد؛ در ربات AgentSwap پیستش کن تا ادامه دهیم.",tInvalidAddr:"آدرس قرارداد معتبر وارد کن.",
+tFindingToken:"در حال پیدا کردن توکن…",tTokenAdded:"توکن {sym} اضافه شد ✅",tTokenNotFound:"توکن با این آدرس روی شبکه‌ی {net} پیدا نشد.",
+tInvalidTarget:"قیمت هدف معتبر وارد کن.",tAlertSet:"هشدار ثبت شد 🔔",tAlertHit:"🎯 هشدار قیمت: {sym} به {price} رسید",
+tRefCopied:"لینک دعوت کپی شد ✅",tDownloaded:"فایل agentswap.html دانلود شد.",
+shareText:"با AgentSwap روی ۷ شبکه سواپ کن — سولانا، اتریوم، Base، آربیتروم، پالیگان، BNB و ترون 👇"},
+ar:{docTitle:"AgentSwap — مبادلة متعددة الشبكات",subtitle:"مبادلة متعددة الشبكات",fee:"الرسوم",connectWallet:"ربط المحفظة",langAria:"اللغة",
+heroTitle:'أي رمز، على <span class="g">7 شبكات</span>،<br>مباشرة من محفظتك.',
+heroP:"سولانا وإيثيريوم وBase وأربيتروم وبوليجون وBNB Chain وترون — بدون وسيط. أنت تؤكد كل صفقة وتوقّعها بمحفظتك؛ AgentSwap يجد مسار المبادلة فقط ويأخذ رسمًا قدره 1%.",
+priceLoading:"أسعار الافتتاح المحفوظة · جارٍ جلب الأسعار الحية…",priceSource:"الأسعار: CoinGecko · مسار سولانا: Jupiter",networksAria:"اختيار الشبكة",
+swap:"مبادلة",swapSub:"شبكة {net} — المسار: {route} · المحفظة: {wallet}",youPay:"تدفع",youReceive:"تستلم",
+customLabel:"أي رمز آخر عبر عنوان العقد",add:"إضافة",
+customNote:"الصق عنوان عقد أي رمز على هذه الشبكة؛ سيتم جلب اسمه وسعره من DexScreener وإضافته إلى القائمة.",
+rate:"سعر الصرف",feeLabel:'رسوم AgentSwap (<span class="num">1%</span>)',minReceived:"الحد الأدنى للاستلام",priceImpact:"تأثير السعر",slippage:"الانزلاق المسموح",
+reviewSwap:"مراجعة المبادلة وتأكيدها",
+walletNote:"سولانا: Phantom · شبكات EVM: محفظة محقونة (MetaMask أو ما شابه) · ترون: TronLink. أنت توقّع كل معاملة في محفظتك.",
+seedWarn:"🔒 لا تدخل عبارة الاسترداد أو مفتاحك الخاص هنا أو في أي مكان آخر أبدًا؛ AgentSwap لا يطلبها أبدًا.",
+tf1:"24 ساعة",tf7:"7 أيام",tf30:"30 يومًا",chartHint:"حرّك فوق الرسم البياني لرؤية سعر كل نقطة",
+chartNote:"يُرسَم الرسم البياني من بيانات CoinGecko التاريخية ويتغير مع رمز الدفع.",
+prices:"الأسعار",pricesLive:"الأسعار الحية",pricesStored:"الأسعار المحفوظة",
+pricesSubLoading:"جارٍ جلب الأسعار الحية من CoinGecko… اضغط أي رمز لاختياره في المبادلة.",
+pricesSubLive:"يُحدَّث من CoinGecko كل 60 ثانية. اضغط أي رمز لاختياره في المبادلة.",
+pricesSubStored:"فشل الاتصال الحي؛ تُعرَض الأسعار المحفوظة من 2027-01-01 20:21 UTC مع استمرار المحاولة.",
+priceStatusLive:"أسعار حية · آخر تحديث {time}",
+priceStatusStored:"أسعار الافتتاح المحفوظة (2027-01-01 20:21 UTC) · فشل الاتصال الحي، جارٍ إعادة المحاولة",
+alerts:"تنبيهات الأسعار",alertsSub:"سنعلمك هنا فور وصول السعر إلى هدفك. تبقى التنبيهات فعالة في هذه الجلسة.",
+token:"الرمز",condition:"الشرط",above:"أعلى من",below:"أدنى من",targetPrice:"السعر المستهدف (دولار)",targetPh:"مثال: 200",addAlert:"إضافة تنبيه",
+alertEmpty:"لا تنبيهات بعد.<br>مثال: SOL أعلى من 200 دولار",del:"حذف",now:"الآن",hit:"تحقق! 🎯",
+referral:"دعوة الأصدقاء",referralSub:"أرسل رابطك الخاص واحصل على حصة من رسوم كل صفقة يجريها مدعوّوك.",
+copy:"نسخ",refNoteId:"معرّف تيليجرام الخاص بك: {id} — رابطك الخاص جاهز.",
+refNoteNoId:"افتح هذه الصفحة من داخل بوت AgentSwap ليُضاف معرّف تيليجرام الخاص بك إلى الرابط تلقائيًا.",
+step1:"<b>شارك الرابط</b> — يدخل صديقك البوت عبره ويُسجَّل كمدعوّ منك.",
+step2:"<b>يقوم بالمبادلة</b> — على أي من الشبكات السبع، بمحفظته الخاصة.",
+step3:"<b>تحصل على حصتك</b> — جزء من رسم 1% على كل صفقة من صفقاته يذهب إليك، دون اقتطاع إضافي من أحد.",
+shareTg:"المشاركة في تيليجرام",networksTitle:"الشبكات المدعومة",
+networksSub:"7 شبكات. للتبديل بين الشبكات غيّر الشبكة أولًا ثم اختر الرموز.",wallet:"المحفظة",
+footer:'AgentSwap · رسم ثابت <span class="num">1%</span> على كل مبادلة · الأسعار من CoinGecko ومسار سولانا عبر Jupiter<br>هذه الصفحة تطبيق مصغر HTML من ملف واحد؛ يمكنك تنزيل نسخة واستضافتها في أي مكان.',
+download:"تنزيل هذه الصفحة (HTML)",navSwap:"مبادلة",navPrices:"الأسعار",navAlerts:"تنبيه",navReferral:"دعوة",navAria:"التنقل",
+modalTitle:"تأكيد المبادلة",modalNote:"عند التأكيد تُرسَل نية المبادلة إلى بوت AgentSwap ويستمر التوقيع في محفظتك. لا تتحرك أي أموال دون توقيعك.",
+cancel:"إلغاء",confirmSend:"تأكيد وإرسال",mNetwork:"الشبكة",mPay:"الدفع",mReceive:"الاستلام التقديري",mFee:"الرسوم (1%)",mMin:"الحد الأدنى للاستلام",mRoute:"المسار",mWallet:"المحفظة",
+walletNotConnected:"غير مرتبطة بعد",estimated:"تقديري",diffTokens:"اختر رمزَين مختلفَين",
+chartLoading:"جارٍ تحميل الرسم البياني…",chartUnavailable:"بيانات الرسم البياني غير متاحة حاليًا",chartMin:"الأدنى",chartMax:"الأعلى",
+connected:"مرتبطة: {addr} · {wallet}",connectNamed:"ربط {wallet}",
+fromTokenAria:"رمز الدفع",toTokenAria:"رمز الاستلام",amountPayAria:"مبلغ الدفع",amountReceiveAria:"مبلغ الاستلام التقديري",
+flipAria:"تبديل الرمزَين",chartAria:"الرسم البياني للسعر",refLinkAria:"رابط الدعوة",customPh:"Mint / Contract address",customAria:"عنوان عقد الرمز",
+tPhantom:"لم يتم العثور على Phantom؛ افتح هذه الصفحة في متصفح Phantom أو مع إضافته.",tCancelled:"أُلغي الاتصال.",
+tSolConnected:"ارتبطت محفظة سولانا: {addr}",tEvmNotFound:"لم يتم العثور على محفظة EVM؛ ثبّت MetaMask أو ما شابه.",
+tWalletConnected:"ارتبطت المحفظة: {addr}",tSwitchNet:"غيّر الشبكة في محفظتك يدويًا إلى {net}.",
+tTronNotFound:"لم يتم العثور على TronLink؛ ثبّت إضافة TronLink.",tTronConnected:"ارتبط TronLink: {addr}",
+tTronConfirm:"وافق على الحساب في TronLink ثم اضغط مجددًا.",tEnterAmount:"أدخل المبلغ أولًا.",
+tConnectFirst:"اربط محفظة {wallet} أولًا لتوقّع بنفسك.",tIntentSent:"أُرسلت نية المبادلة إلى البوت ✅",
+tIntentCopied:"نُسخت نية المبادلة؛ الصقها في بوت AgentSwap للمتابعة.",tInvalidAddr:"أدخل عنوان عقد صالحًا.",
+tFindingToken:"جارٍ البحث عن الرمز…",tTokenAdded:"أُضيف الرمز {sym} ✅",tTokenNotFound:"لم يتم العثور على رمز بهذا العنوان على {net}.",
+tInvalidTarget:"أدخل سعرًا مستهدفًا صالحًا.",tAlertSet:"تم تعيين التنبيه 🔔",tAlertHit:"🎯 تنبيه سعر: وصل {sym} إلى {price}",
+tRefCopied:"نُسخ رابط الدعوة ✅",tDownloaded:"تم تنزيل agentswap.html.",
+shareText:"بادِل على 7 شبكات مع AgentSwap — سولانا وإيثيريوم وBase وأربيتروم وبوليجون وBNB وترون 👇"},
+hi:{docTitle:"AgentSwap — मल्टी-चेन स्वैप",subtitle:"मल्टी-चेन स्वैप",fee:"शुल्क",connectWallet:"वॉलेट जोड़ें",langAria:"भाषा",
+heroTitle:'कोई भी टोकन, <span class="g">7 नेटवर्क</span> पर,<br>सीधे आपके अपने वॉलेट से।',
+heroP:"सोलाना, एथेरियम, Base, आर्बिट्रम, पॉलीगॉन, BNB Chain और ट्रॉन — बिना बिचौलिये की पूंजी। हर ट्रेड आप अपने वॉलेट से पुष्ट और साइन करते हैं; AgentSwap केवल स्वैप रूट खोजता है और 1% शुल्क लेता है।",
+priceLoading:"सहेजी गई शुरुआती कीमतें · लाइव कीमतें लाई जा रही हैं…",priceSource:"कीमतें: CoinGecko · सोलाना रूट: Jupiter",networksAria:"नेटवर्क चुनें",
+swap:"स्वैप",swapSub:"{net} नेटवर्क — रूट: {route} · वॉलेट: {wallet}",youPay:"आप देते हैं",youReceive:"आपको मिलता है",
+customLabel:"कॉन्ट्रैक्ट पते से कोई अन्य टोकन",add:"जोड़ें",
+customNote:"इस नेटवर्क के किसी भी टोकन का कॉन्ट्रैक्ट पता चिपकाएँ; उसका नाम और कीमत DexScreener से लेकर सूची में जोड़ दी जाएगी।",
+rate:"दर",feeLabel:'AgentSwap शुल्क (<span class="num">1%</span>)',minReceived:"न्यूनतम प्राप्ति",priceImpact:"कीमत प्रभाव",slippage:"स्लिपेज",
+reviewSwap:"स्वैप देखें और पुष्ट करें",
+walletNote:"सोलाना: Phantom · EVM नेटवर्क: इंजेक्टेड वॉलेट (MetaMask या समान) · ट्रॉन: TronLink। हर लेनदेन आप अपने वॉलेट में साइन करते हैं।",
+seedWarn:"🔒 अपना सीड फ्रेज़ या प्राइवेट की यहाँ या कहीं और कभी न डालें; AgentSwap इसे कभी नहीं माँगता।",
+tf1:"24 घंटे",tf7:"7 दिन",tf30:"30 दिन",chartHint:"हर बिंदु की कीमत देखने के लिए चार्ट पर घुमाएँ",
+chartNote:"चार्ट CoinGecko के ऐतिहासिक डेटा से बनता है और भुगतान टोकन बदलने पर बदल जाता है।",
+prices:"कीमतें",pricesLive:"लाइव कीमतें",pricesStored:"सहेजी गई कीमतें",
+pricesSubLoading:"CoinGecko से लाइव कीमतें लाई जा रही हैं… स्वैप में चुनने के लिए किसी टोकन पर टैप करें।",
+pricesSubLive:"हर 60 सेकंड में CoinGecko से अपडेट होता है। स्वैप में चुनने के लिए किसी टोकन पर टैप करें।",
+pricesSubStored:"लाइव कनेक्शन विफल; 2027-01-01 20:21 UTC की सहेजी कीमतें दिखाई जा रही हैं, प्रयास जारी है।",
+priceStatusLive:"लाइव कीमतें · अपडेट {time}",
+priceStatusStored:"सहेजी गई शुरुआती कीमतें (2027-01-01 20:21 UTC) · लाइव कनेक्शन विफल, पुनः प्रयास जारी",
+alerts:"कीमत अलर्ट",alertsSub:"कीमत आपके लक्ष्य तक पहुँचते ही हम यहीं बता देंगे। अलर्ट इस सत्र में सक्रिय रहते हैं।",
+token:"टोकन",condition:"शर्त",above:"से ऊपर",below:"से नीचे",targetPrice:"लक्ष्य कीमत (USD)",targetPh:"जैसे 200",addAlert:"अलर्ट जोड़ें",
+alertEmpty:"अभी कोई अलर्ट नहीं।<br>उदाहरण: SOL $200 से ऊपर",del:"हटाएँ",now:"अभी",hit:"पहुँच गया! 🎯",
+referral:"दोस्तों को बुलाएँ",referralSub:"अपना निजी लिंक भेजें और अपने आमंत्रितों के हर ट्रेड के शुल्क में हिस्सा पाएँ।",
+copy:"कॉपी",refNoteId:"आपकी Telegram ID: {id} — आपका निजी लिंक तैयार है।",
+refNoteNoId:"यह पेज AgentSwap बॉट के अंदर से खोलें ताकि आपकी Telegram ID लिंक में अपने आप जुड़ जाए।",
+step1:"<b>लिंक साझा करें</b> — आपका दोस्त उसी से बॉट में आता है और आपके आमंत्रित के रूप में दर्ज होता है।",
+step2:"<b>वह स्वैप करता है</b> — 7 नेटवर्कों में से किसी पर भी, अपने वॉलेट से।",
+step3:"<b>आपको हिस्सा मिलता है</b> — उसके हर ट्रेड के 1% शुल्क का एक हिस्सा आपको मिलता है, किसी से अतिरिक्त कटौती के बिना।",
+shareTg:"Telegram पर साझा करें",networksTitle:"समर्थित नेटवर्क",
+networksSub:"7 नेटवर्क। नेटवर्क बदलने के लिए पहले नेटवर्क बदलें, फिर टोकन चुनें।",wallet:"वॉलेट",
+footer:'AgentSwap · हर स्वैप पर स्थिर <span class="num">1%</span> शुल्क · कीमतें CoinGecko से, सोलाना रूट Jupiter से<br>यह पेज एकल-फ़ाइल HTML मिनी-ऐप है; आप इसकी प्रति डाउनलोड करके कहीं भी होस्ट कर सकते हैं।',
+download:"यह पेज डाउनलोड करें (HTML)",navSwap:"स्वैप",navPrices:"कीमतें",navAlerts:"अलर्ट",navReferral:"आमंत्रण",navAria:"नेविगेशन",
+modalTitle:"स्वैप की पुष्टि करें",modalNote:"पुष्टि करने पर आपका स्वैप इरादा AgentSwap बॉट को भेजा जाता है और साइनिंग आपके अपने वॉलेट में जारी रहती है। आपके हस्ताक्षर के बिना कोई धन नहीं चलता।",
+cancel:"रद्द करें",confirmSend:"पुष्ट करें और भेजें",mNetwork:"नेटवर्क",mPay:"भुगतान",mReceive:"अनुमानित प्राप्ति",mFee:"शुल्क (1%)",mMin:"न्यूनतम प्राप्ति",mRoute:"रूट",mWallet:"वॉलेट",
+walletNotConnected:"अभी जुड़ा नहीं",estimated:"अनुमानित",diffTokens:"दो अलग टोकन चुनें",
+chartLoading:"चार्ट लोड हो रहा है…",chartUnavailable:"चार्ट डेटा अभी उपलब्ध नहीं है",chartMin:"न्यूनतम",chartMax:"अधिकतम",
+connected:"जुड़ा है: {addr} · {wallet}",connectNamed:"{wallet} जोड़ें",
+fromTokenAria:"भुगतान टोकन",toTokenAria:"प्राप्ति टोकन",amountPayAria:"भुगतान राशि",amountReceiveAria:"अनुमानित प्राप्ति राशि",
+flipAria:"दोनों टोकन बदलें",chartAria:"कीमत चार्ट",refLinkAria:"रेफरल लिंक",customPh:"Mint / Contract address",customAria:"टोकन कॉन्ट्रैक्ट पता",
+tPhantom:"Phantom नहीं मिला; यह पेज Phantom ब्राउज़र या उसके एक्सटेंशन में खोलें।",tCancelled:"कनेक्शन रद्द हुआ।",
+tSolConnected:"सोलाना वॉलेट जुड़ गया: {addr}",tEvmNotFound:"EVM वॉलेट नहीं मिला; MetaMask या समान इंस्टॉल करें।",
+tWalletConnected:"वॉलेट जुड़ गया: {addr}",tSwitchNet:"अपने वॉलेट में नेटवर्क मैन्युअल रूप से {net} पर बदलें।",
+tTronNotFound:"TronLink नहीं मिला; TronLink एक्सटेंशन इंस्टॉल करें।",tTronConnected:"TronLink जुड़ गया: {addr}",
+tTronConfirm:"TronLink में खाता स्वीकृत करें और फिर से टैप करें।",tEnterAmount:"पहले राशि डालें।",
+tConnectFirst:"पहले अपना {wallet} वॉलेट जोड़ें ताकि आप स्वयं साइन कर सकें।",tIntentSent:"स्वैप इरादा बॉट को भेज दिया गया ✅",
+tIntentCopied:"स्वैप इरादा कॉपी हो गया; जारी रखने के लिए AgentSwap बॉट में चिपकाएँ।",tInvalidAddr:"मान्य कॉन्ट्रैक्ट पता डालें।",
+tFindingToken:"टोकन खोजा जा रहा है…",tTokenAdded:"टोकन {sym} जुड़ गया ✅",tTokenNotFound:"{net} पर इस पते का टोकन नहीं मिला।",
+tInvalidTarget:"मान्य लक्ष्य कीमत डालें।",tAlertSet:"अलर्ट सेट हो गया 🔔",tAlertHit:"🎯 कीमत अलर्ट: {sym} {price} तक पहुँचा",
+tRefCopied:"रेफरल लिंक कॉपी हो गया ✅",tDownloaded:"agentswap.html डाउनलोड हो गया।",
+shareText:"AgentSwap से 7 नेटवर्कों पर स्वैप करें — सोलाना, एथेरियम, Base, आर्बिट्रम, पॉलीगॉन, BNB और ट्रॉन 👇"},
+zh:{docTitle:"AgentSwap — 多链兑换",subtitle:"多链兑换",fee:"手续费",connectWallet:"连接钱包",langAria:"语言",
+heroTitle:'任意代币，<span class="g">7 条网络</span>，<br>直接用你自己的钱包。',
+heroP:"Solana、以太坊、Base、Arbitrum、Polygon、BNB Chain 和 Tron——没有中间人资金。每笔交易都由你用自己的钱包确认并签名；AgentSwap 只负责寻找兑换路径并收取 1% 手续费。",
+priceLoading:"已保存的开盘价格 · 正在获取实时价格…",priceSource:"价格：CoinGecko · Solana 路径：Jupiter",networksAria:"选择网络",
+swap:"兑换",swapSub:"{net} 网络 — 路径：{route} · 钱包：{wallet}",youPay:"你支付",youReceive:"你收到",
+customLabel:"通过合约地址添加任意代币",add:"添加",
+customNote:"粘贴本网络上任意代币的合约地址；其名称和价格将从 DexScreener 获取并加入列表。",
+rate:"汇率",feeLabel:'AgentSwap 手续费（<span class="num">1%</span>）',minReceived:"最少收到",priceImpact:"价格影响",slippage:"滑点",
+reviewSwap:"查看并确认兑换",
+walletNote:"Solana：Phantom · EVM 网络：注入式钱包（MetaMask 或类似）· Tron：TronLink。每笔交易都由你在自己的钱包中签名。",
+seedWarn:"🔒 切勿在此处或任何地方输入你的助记词或私钥；AgentSwap 永远不会索取。",
+tf1:"24 小时",tf7:"7 天",tf30:"30 天",chartHint:"在图表上移动以查看每个点的价格",
+chartNote:"图表使用 CoinGecko 历史数据绘制，并随支付代币的变化而变化。",
+prices:"价格",pricesLive:"实时价格",pricesStored:"已保存价格",
+pricesSubLoading:"正在从 CoinGecko 获取实时价格…点击任意代币即可在兑换中选中。",
+pricesSubLive:"每 60 秒从 CoinGecko 更新。点击任意代币即可在兑换中选中。",
+pricesSubStored:"实时连接失败；正在显示 2027-01-01 20:21 UTC 保存的价格，并持续重试。",
+priceStatusLive:"实时价格 · 更新于 {time}",
+priceStatusStored:"已保存的开盘价格（2027-01-01 20:21 UTC）· 实时连接失败，正在重试",
+alerts:"价格提醒",alertsSub:"价格达到你的目标时，我们会在此处通知你。提醒在本会话中保持有效。",
+token:"代币",condition:"条件",above:"高于",below:"低于",targetPrice:"目标价格（美元）",targetPh:"例如 200",addAlert:"添加提醒",
+alertEmpty:"暂无提醒。<br>例如：SOL 高于 200 美元",del:"删除",now:"当前",hit:"已达到！🎯",
+referral:"邀请好友",referralSub:"发送你的专属链接，从被邀请者的每笔交易手续费中获得分成。",
+copy:"复制",refNoteId:"你的 Telegram ID：{id}——你的专属链接已准备好。",
+refNoteNoId:"请从 AgentSwap 机器人内打开此页面，以便自动将你的 Telegram ID 加入链接。",
+step1:"<b>分享链接</b>——你的朋友通过该链接进入机器人，并登记为你的被邀请者。",
+step2:"<b>他进行兑换</b>——在 7 条网络中的任意一条上，用他自己的钱包。",
+step3:"<b>你获得分成</b>——他每笔交易 1% 手续费的一部分归你，不会额外扣任何人的钱。",
+shareTg:"分享到 Telegram",networksTitle:"支持的网络",
+networksSub:"7 条网络。切换网络时请先更换网络，再选择代币。",wallet:"钱包",
+footer:'AgentSwap · 每笔兑换固定 <span class="num">1%</span> 手续费 · 价格来自 CoinGecko，Solana 路径经 Jupiter<br>本页是单文件 HTML 小程序；你可以下载副本并托管在任何地方。',
+download:"下载本页（HTML）",navSwap:"兑换",navPrices:"价格",navAlerts:"提醒",navReferral:"邀请",navAria:"导航",
+modalTitle:"确认兑换",modalNote:"确认后，你的兑换意向将发送给 AgentSwap 机器人，签名在你自己的钱包中继续。没有你的签名，任何资金都不会移动。",
+cancel:"取消",confirmSend:"确认并发送",mNetwork:"网络",mPay:"支付",mReceive:"预计收到",mFee:"手续费（1%）",mMin:"最少收到",mRoute:"路径",mWallet:"钱包",
+walletNotConnected:"尚未连接",estimated:"预计",diffTokens:"请选择两个不同的代币",
+chartLoading:"图表加载中…",chartUnavailable:"图表数据暂时不可用",chartMin:"最低",chartMax:"最高",
+connected:"已连接：{addr} · {wallet}",connectNamed:"连接 {wallet}",
+fromTokenAria:"支付代币",toTokenAria:"收到代币",amountPayAria:"支付金额",amountReceiveAria:"预计收到金额",
+flipAria:"交换两个代币",chartAria:"价格图表",refLinkAria:"邀请链接",customPh:"Mint / Contract address",customAria:"代币合约地址",
+tPhantom:"未找到 Phantom；请在 Phantom 浏览器或其扩展中打开本页。",tCancelled:"连接已取消。",
+tSolConnected:"Solana 钱包已连接：{addr}",tEvmNotFound:"未找到 EVM 钱包；请安装 MetaMask 或类似钱包。",
+tWalletConnected:"钱包已连接：{addr}",tSwitchNet:"请在钱包中手动将网络切换到 {net}。",
+tTronNotFound:"未找到 TronLink；请安装 TronLink 扩展。",tTronConnected:"TronLink 已连接：{addr}",
+tTronConfirm:"在 TronLink 中批准账户后再次点击。",tEnterAmount:"请先输入金额。",
+tConnectFirst:"请先连接你的 {wallet} 钱包，以便亲自签名。",tIntentSent:"兑换意向已发送给机器人 ✅",
+tIntentCopied:"兑换意向已复制；粘贴到 AgentSwap 机器人中继续。",tInvalidAddr:"请输入有效的合约地址。",
+tFindingToken:"正在查找代币…",tTokenAdded:"代币 {sym} 已添加 ✅",tTokenNotFound:"在 {net} 上未找到此地址的代币。",
+tInvalidTarget:"请输入有效的目标价格。",tAlertSet:"提醒已设置 🔔",tAlertHit:"🎯 价格提醒：{sym} 已达到 {price}",
+tRefCopied:"邀请链接已复制 ✅",tDownloaded:"agentswap.html 已下载。",
+shareText:"用 AgentSwap 在 7 条网络上兑换——Solana、以太坊、Base、Arbitrum、Polygon、BNB 和 Tron 👇"},
+es:{docTitle:"AgentSwap — Intercambio multichain",subtitle:"Intercambio multichain",fee:"Comisión",connectWallet:"Conectar billetera",langAria:"Idioma",
+heroTitle:'Cualquier token, en <span class="g">7 redes</span>,<br>directo desde tu billetera.',
+heroP:"Solana, Ethereum, Base, Arbitrum, Polygon, BNB Chain y Tron: sin capital intermediario. Tú confirmas y firmas cada operación con tu billetera; AgentSwap solo busca la ruta de intercambio y cobra un 1%.",
+priceLoading:"Precios iniciales guardados · obteniendo precios en vivo…",priceSource:"Precios: CoinGecko · ruta Solana: Jupiter",networksAria:"Elegir red",
+swap:"Intercambiar",swapSub:"Red {net} — ruta: {route} · billetera: {wallet}",youPay:"Pagas",youReceive:"Recibes",
+customLabel:"Otro token por dirección de contrato",add:"Añadir",
+customNote:"Pega la dirección de contrato de cualquier token de esta red; su nombre y precio se obtienen de DexScreener y se añade a la lista.",
+rate:"Tipo de cambio",feeLabel:'Comisión AgentSwap (<span class="num">1%</span>)',minReceived:"Mínimo a recibir",priceImpact:"Impacto en el precio",slippage:"Deslizamiento",
+reviewSwap:"Revisar y confirmar intercambio",
+walletNote:"Solana: Phantom · redes EVM: billetera inyectada (MetaMask o similar) · Tron: TronLink. Firmas cada transacción en tu billetera.",
+seedWarn:"🔒 Nunca ingreses tu frase semilla ni tu clave privada aquí ni en ningún sitio; AgentSwap nunca la pide.",
+tf1:"24 horas",tf7:"7 días",tf30:"30 días",chartHint:"Muévete sobre el gráfico para ver el precio en cada punto",
+chartNote:"El gráfico usa datos históricos de CoinGecko y cambia con el token que pagas.",
+prices:"Precios",pricesLive:"Precios en vivo",pricesStored:"Precios guardados",
+pricesSubLoading:"Obteniendo precios en vivo de CoinGecko… Toca un token para seleccionarlo en el intercambio.",
+pricesSubLive:"Se actualiza desde CoinGecko cada 60 segundos. Toca un token para seleccionarlo en el intercambio.",
+pricesSubStored:"Falló la conexión en vivo; se muestran precios guardados del 2027-01-01 20:21 UTC mientras reintentamos.",
+priceStatusLive:"Precios en vivo · actualizado {time}",
+priceStatusStored:"Precios iniciales guardados (2027-01-01 20:21 UTC) · falló la conexión en vivo, reintentando",
+alerts:"Alertas de precio",alertsSub:"Te avisaremos aquí cuando el precio alcance tu objetivo. Las alertas siguen activas en esta sesión.",
+token:"Token",condition:"Condición",above:"Por encima de",below:"Por debajo de",targetPrice:"Precio objetivo (USD)",targetPh:"p. ej. 200",addAlert:"Añadir alerta",
+alertEmpty:"Aún no hay alertas.<br>Por ejemplo: SOL por encima de $200",del:"Eliminar",now:"ahora",hit:"¡Alcanzado! 🎯",
+referral:"Invitar amigos",referralSub:"Envía tu enlace personal y gana una parte de la comisión de cada operación de tus invitados.",
+copy:"Copiar",refNoteId:"Tu ID de Telegram: {id} — tu enlace personal está listo.",
+refNoteNoId:"Abre esta página desde el bot AgentSwap para que tu ID de Telegram se añada al enlace automáticamente.",
+step1:"<b>Comparte el enlace</b>: tu amigo entra al bot con él y queda registrado como tu invitado.",
+step2:"<b>Él intercambia</b>: en cualquiera de las 7 redes, con su billetera.",
+step3:"<b>Tú ganas</b>: parte de la comisión del 1% de cada operación suya va para ti, sin quitar nada extra a nadie.",
+shareTg:"Compartir en Telegram",networksTitle:"Redes compatibles",
+networksSub:"7 redes. Para cambiar de red, cambia primero la red y luego elige los tokens.",wallet:"Billetera",
+footer:'AgentSwap · comisión fija del <span class="num">1%</span> en cada intercambio · precios de CoinGecko, ruta Solana vía Jupiter<br>Esta página es una miniapp HTML de un solo archivo; puedes descargar una copia y alojarla donde quieras.',
+download:"Descargar esta página (HTML)",navSwap:"Intercambiar",navPrices:"Precios",navAlerts:"Alertas",navReferral:"Invitar",navAria:"Navegación",
+modalTitle:"Confirmar intercambio",modalNote:"Al confirmar, tu intención de intercambio se envía al bot AgentSwap y la firma continúa en tu billetera. Ningún fondo se mueve sin tu firma.",
+cancel:"Cancelar",confirmSend:"Confirmar y enviar",mNetwork:"Red",mPay:"Pagas",mReceive:"Recibes (estimado)",mFee:"Comisión (1%)",mMin:"Mínimo a recibir",mRoute:"Ruta",mWallet:"Billetera",
+walletNotConnected:"aún no conectada",estimated:"estimado",diffTokens:"Elige dos tokens distintos",
+chartLoading:"Cargando gráfico…",chartUnavailable:"Los datos del gráfico no están disponibles ahora",chartMin:"Mínimo",chartMax:"Máximo",
+connected:"Conectada: {addr} · {wallet}",connectNamed:"Conectar {wallet}",
+fromTokenAria:"Token que pagas",toTokenAria:"Token que recibes",amountPayAria:"Cantidad que pagas",amountReceiveAria:"Cantidad estimada que recibes",
+flipAria:"Intercambiar los dos tokens",chartAria:"Gráfico de precios",refLinkAria:"Enlace de invitación",customPh:"Mint / Contract address",customAria:"Dirección de contrato del token",
+tPhantom:"Phantom no encontrado; abre esta página en el navegador de Phantom o con su extensión.",tCancelled:"Conexión cancelada.",
+tSolConnected:"Billetera Solana conectada: {addr}",tEvmNotFound:"No se encontró billetera EVM; instala MetaMask o similar.",
+tWalletConnected:"Billetera conectada: {addr}",tSwitchNet:"Cambia la red en tu billetera a {net} manualmente.",
+tTronNotFound:"TronLink no encontrado; instala la extensión TronLink.",tTronConnected:"TronLink conectado: {addr}",
+tTronConfirm:"Aprueba la cuenta en TronLink y toca de nuevo.",tEnterAmount:"Ingresa primero una cantidad.",
+tConnectFirst:"Conecta primero tu billetera {wallet} para firmar tú mismo.",tIntentSent:"Intención de intercambio enviada al bot ✅",
+tIntentCopied:"Intención copiada; pégala en el bot AgentSwap para continuar.",tInvalidAddr:"Ingresa una dirección de contrato válida.",
+tFindingToken:"Buscando el token…",tTokenAdded:"Token {sym} añadido ✅",tTokenNotFound:"No se encontró un token con esa dirección en {net}.",
+tInvalidTarget:"Ingresa un precio objetivo válido.",tAlertSet:"Alerta creada 🔔",tAlertHit:"🎯 Alerta de precio: {sym} llegó a {price}",
+tRefCopied:"Enlace de invitación copiado ✅",tDownloaded:"agentswap.html descargado.",
+shareText:"Intercambia en 7 redes con AgentSwap: Solana, Ethereum, Base, Arbitrum, Polygon, BNB y Tron 👇"},
+ru:{docTitle:"AgentSwap — мультичейн-обмен",subtitle:"Мультичейн-обмен",fee:"Комиссия",connectWallet:"Подключить кошелёк",langAria:"Язык",
+heroTitle:'Любой токен, в <span class="g">7 сетях</span>,<br>прямо из вашего кошелька.',
+heroP:"Solana, Ethereum, Base, Arbitrum, Polygon, BNB Chain и Tron — без капитала посредника. Каждую сделку вы подтверждаете и подписываете своим кошельком; AgentSwap только находит маршрут обмена и берёт 1%.",
+priceLoading:"Сохранённые цены открытия · получаем живые цены…",priceSource:"Цены: CoinGecko · маршрут Solana: Jupiter",networksAria:"Выбор сети",
+swap:"Обмен",swapSub:"Сеть {net} — маршрут: {route} · кошелёк: {wallet}",youPay:"Вы отдаёте",youReceive:"Вы получаете",
+customLabel:"Другой токен по адресу контракта",add:"Добавить",
+customNote:"Вставьте адрес контракта любого токена этой сети; его название и цена будут получены с DexScreener и добавлены в список.",
+rate:"Курс",feeLabel:'Комиссия AgentSwap (<span class="num">1%</span>)',minReceived:"Минимум к получению",priceImpact:"Влияние на цену",slippage:"Проскальзывание",
+reviewSwap:"Проверить и подтвердить обмен",
+walletNote:"Solana: Phantom · сети EVM: встроенный кошелёк (MetaMask и подобные) · Tron: TronLink. Каждую транзакцию вы подписываете в своём кошельке.",
+seedWarn:"🔒 Никогда не вводите сид-фразу или приватный ключ здесь или где-либо ещё; AgentSwap никогда их не запрашивает.",
+tf1:"24 часа",tf7:"7 дней",tf30:"30 дней",chartHint:"Проведите по графику, чтобы увидеть цену в каждой точке",
+chartNote:"График строится по историческим данным CoinGecko и меняется вместе с токеном оплаты.",
+prices:"Цены",pricesLive:"Живые цены",pricesStored:"Сохранённые цены",
+pricesSubLoading:"Получаем живые цены с CoinGecko… Нажмите токен, чтобы выбрать его в обмене.",
+pricesSubLive:"Обновляется с CoinGecko каждые 60 секунд. Нажмите токен, чтобы выбрать его в обмене.",
+pricesSubStored:"Живое соединение не удалось; показываются сохранённые цены от 2027-01-01 20:21 UTC, попытки продолжаются.",
+priceStatusLive:"Живые цены · обновлено {time}",
+priceStatusStored:"Сохранённые цены открытия (2027-01-01 20:21 UTC) · живое соединение не удалось, повторяем",
+alerts:"Ценовые оповещения",alertsSub:"Мы сообщим прямо здесь, когда цена достигнет вашей цели. Оповещения активны в этой сессии.",
+token:"Токен",condition:"Условие",above:"Выше",below:"Ниже",targetPrice:"Целевая цена (USD)",targetPh:"например, 200",addAlert:"Добавить оповещение",
+alertEmpty:"Оповещений пока нет.<br>Например: SOL выше $200",del:"Удалить",now:"сейчас",hit:"Достигнуто! 🎯",
+referral:"Пригласить друзей",referralSub:"Отправьте свою ссылку и получайте часть комиссии с каждой сделки приглашённых.",
+copy:"Копировать",refNoteId:"Ваш Telegram ID: {id} — ваша ссылка готова.",
+refNoteNoId:"Откройте эту страницу из бота AgentSwap, чтобы ваш Telegram ID автоматически добавился в ссылку.",
+step1:"<b>Поделитесь ссылкой</b> — друг входит в бота по ней и регистрируется как ваш приглашённый.",
+step2:"<b>Он обменивает</b> — в любой из 7 сетей, со своего кошелька.",
+step3:"<b>Вы зарабатываете</b> — часть комиссии 1% с каждой его сделки идёт вам, без лишних удержаний с кого-либо.",
+shareTg:"Поделиться в Telegram",networksTitle:"Поддерживаемые сети",
+networksSub:"7 сетей. Чтобы сменить сеть, сначала смените сеть, затем выберите токены.",wallet:"Кошелёк",
+footer:'AgentSwap · фиксированная комиссия <span class="num">1%</span> на каждый обмен · цены с CoinGecko, маршрут Solana через Jupiter<br>Эта страница — однофайловое HTML-мини-приложение; вы можете скачать копию и разместить её где угодно.',
+download:"Скачать эту страницу (HTML)",navSwap:"Обмен",navPrices:"Цены",navAlerts:"Оповещения",navReferral:"Пригласить",navAria:"Навигация",
+modalTitle:"Подтверждение обмена",modalNote:"При подтверждении ваше намерение обмена отправляется боту AgentSwap, а подписание продолжается в вашем кошельке. Без вашей подписи средства не движутся.",
+cancel:"Отмена",confirmSend:"Подтвердить и отправить",mNetwork:"Сеть",mPay:"Отдаёте",mReceive:"Получаете (оценка)",mFee:"Комиссия (1%)",mMin:"Минимум к получению",mRoute:"Маршрут",mWallet:"Кошелёк",
+walletNotConnected:"ещё не подключён",estimated:"оценка",diffTokens:"Выберите два разных токена",
+chartLoading:"Загрузка графика…",chartUnavailable:"Данные графика сейчас недоступны",chartMin:"Минимум",chartMax:"Максимум",
+connected:"Подключён: {addr} · {wallet}",connectNamed:"Подключить {wallet}",
+fromTokenAria:"Токен оплаты",toTokenAria:"Токен получения",amountPayAria:"Сумма оплаты",amountReceiveAria:"Оценочная сумма получения",
+flipAria:"Поменять токены местами",chartAria:"График цены",refLinkAria:"Реферальная ссылка",customPh:"Mint / Contract address",customAria:"Адрес контракта токена",
+tPhantom:"Phantom не найден; откройте эту страницу в браузере Phantom или с его расширением.",tCancelled:"Подключение отменено.",
+tSolConnected:"Кошелёк Solana подключён: {addr}",tEvmNotFound:"Кошелёк EVM не найден; установите MetaMask или подобный.",
+tWalletConnected:"Кошелёк подключён: {addr}",tSwitchNet:"Смените сеть в кошельке на {net} вручную.",
+tTronNotFound:"TronLink не найден; установите расширение TronLink.",tTronConnected:"TronLink подключён: {addr}",
+tTronConfirm:"Подтвердите аккаунт в TronLink и нажмите ещё раз.",tEnterAmount:"Сначала введите сумму.",
+tConnectFirst:"Сначала подключите кошелёк {wallet}, чтобы подписать самому.",tIntentSent:"Намерение обмена отправлено боту ✅",
+tIntentCopied:"Намерение скопировано; вставьте его в бот AgentSwap, чтобы продолжить.",tInvalidAddr:"Введите действительный адрес контракта.",
+tFindingToken:"Ищем токен…",tTokenAdded:"Токен {sym} добавлен ✅",tTokenNotFound:"Токен с этим адресом в сети {net} не найден.",
+tInvalidTarget:"Введите действительную целевую цену.",tAlertSet:"Оповещение установлено 🔔",tAlertHit:"🎯 Ценовое оповещение: {sym} достиг {price}",
+tRefCopied:"Реферальная ссылка скопирована ✅",tDownloaded:"agentswap.html скачан.",
+shareText:"Обменивайте в 7 сетях с AgentSwap — Solana, Ethereum, Base, Arbitrum, Polygon, BNB и Tron 👇"}
+};
+function initialLang(){
+  try {
+    var q = new URLSearchParams(window.location.search).get("lang");
+    if (q && LANGS.indexOf(q.toLowerCase()) >= 0) return q.toLowerCase();
+  } catch (e) {}
+  var code = tgUser && tgUser.language_code ? String(tgUser.language_code).toLowerCase().split("-")[0] : "";
+  if (LANGS.indexOf(code) >= 0) return code;
+  return "fa";
+}
+function t(key, vars){
+  var dict = I18N[state.lang] || I18N.fa;
+  var s = (dict && dict[key]) || I18N.en[key] || key;
+  if (vars) Object.keys(vars).forEach(function(k){ s = s.split("{"+k+"}").join(String(vars[k])); });
+  return s;
+}
+function netName(n){ var m = NET_NAMES[n.id]; return m ? (m[state.lang] || m.en) : n.en; }
+function locale(){ return LOCALES[state.lang] || "en-US"; }
+
+
 
 function $(id){ return document.getElementById(id); }
+function esc(v){ return String(v).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function tokenOf(sym){ for (var i=0;i<state.net.tokens.length;i++) if (state.net.tokens[i].sym===sym) return state.net.tokens[i]; return state.net.tokens[0]; }
 function priceOf(tok){ var p = prices[tok.cg]; return p ? p.usd : null; }
 function fmt(n, maxFrac){
@@ -443,16 +837,16 @@ function renderNetworks(){
   NETWORKS.forEach(function(n){
     var b=document.createElement("button"); b.type="button";
     b.className="net-btn"+(n.id===state.net.id?" active":"");
-    b.innerHTML='<span class="nd" style="background:'+n.color+'"></span>'+n.fa+' <small>'+n.en+'</small>';
+    b.innerHTML='<span class="nd" style="background:'+esc(n.color)+'"></span>'+esc(netName(n))+(netName(n)===n.en?'':' <small>'+esc(n.en)+'</small>');
     b.onclick=function(){ selectNetwork(n); };
     box.appendChild(b);
   });
   var grid=$("netGrid"); grid.innerHTML="";
   NETWORKS.forEach(function(n){
     var c=document.createElement("button"); c.type="button"; c.className="net-card";
-    c.innerHTML='<span class="nd" style="background:'+n.color+'"></span><b>'+n.fa+'</b>'+
-      '<small>'+n.en+' · '+n.tokens.map(function(t){return t.sym;}).join(" · ")+'</small>'+
-      '<small>Wallet: '+n.wallet+'</small>';
+    c.innerHTML='<span class="nd" style="background:'+esc(n.color)+'"></span><b>'+esc(netName(n))+'</b>'+
+      '<small><span class="num">'+esc(n.en)+' · '+n.tokens.map(function(t){return esc(t.sym);}).join(" · ")+'</span></small>'+
+      '<small>'+esc(t("wallet"))+': '+esc(n.wallet)+'</small>';
     c.onclick=function(){ selectNetwork(n); document.getElementById("swap").scrollIntoView({behavior:"smooth"}); };
     grid.appendChild(c);
   });
@@ -472,7 +866,7 @@ function selectNetwork(n){
   renderNetworks();
   fillTokenSelect($("fromToken"),state.from);
   fillTokenSelect($("toToken"),state.to);
-  $("swapSub").textContent="شبکه‌ی "+n.fa+" ("+n.en+") — مسیر: "+n.route+" · کیف پول: "+n.wallet;
+  $("swapSub").textContent=t("swapSub",{net:netName(n)+(netName(n)===n.en?"":" ("+n.en+")"), route:n.route, wallet:n.wallet});
   $("routeTag").textContent=n.route;
   updateWalletBtn(); updateQuote(); loadChart();
 }
@@ -491,7 +885,7 @@ function updateQuote(){
     $("rateLine").textContent = (pf&&pt&&from.sym!==to.sym) ? "1 "+from.sym+" ≈ "+fmt(pf/pt)+" "+to.sym : "—";
     $("feeLine").textContent="—"; $("minLine").textContent="—"; $("impactLine").textContent="—";
     $("swapBtn").disabled = !(isFinite(amt)&&amt>0&&from.sym!==to.sym);
-    if (from.sym===to.sym) $("rateLine").textContent="دو توکن متفاوت انتخاب کن";
+    if (from.sym===to.sym) $("rateLine").textContent=t("diffTokens");
     updateChartHead(); return;
   }
   $("swapBtn").disabled=false;
@@ -504,7 +898,7 @@ function updateQuote(){
   var feeAmt=gross*FEE, received=gross-feeAmt;
   var minReceived=received*(1-state.slip/100);
   $("toAmount").value=fmt(received);
-  $("toUsd").textContent="≈ "+fmtUsd(received*pt)+(source==="Jupiter"?" · Jupiter quote":" · تخمینی");
+  $("toUsd").textContent="≈ "+fmtUsd(received*pt)+(source==="Jupiter"?" · Jupiter":" · "+t("estimated"));
   $("rateLine").textContent="1 "+from.sym+" ≈ "+fmt(pf/pt)+" "+to.sym;
   $("feeLine").textContent=fmt(feeAmt)+" "+to.sym+" ("+fmtUsd(feeAmt*pt)+")";
   $("minLine").textContent=fmt(minReceived)+" "+to.sym;
@@ -553,17 +947,12 @@ function fetchPrices(){
       if (d[id] && typeof d[id].usd==="number"){ prices[id]={usd:d[id].usd, chg:d[id].usd_24h_change||0}; any=true; }
     });
     if (any){
-      livePrices=true;
-      var now=new Date();
-      $("priceStatus").textContent="قیمت زنده · آخرین به‌روزرسانی "+now.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-      $("pricesTitle").innerHTML='قیمت‌های زنده <span class="en">LIVE PRICES</span>';
-      $("pricesSub").textContent="هر ۶۰ ثانیه از CoinGecko به‌روز می‌شود. روی هر توکن بزن تا در سواپ انتخاب شود.";
+      livePrices=true; state.priceState="live"; state.priceTime=new Date();
+      renderPriceStatus();
       renderPrices(); updateQuote(); checkAlerts();
     }
   }).catch(function(){
-    if (!livePrices){ $("priceStatus").textContent="قیمت آغازین ذخیره‌شده (2027-01-01 20:21 UTC) · اتصال زنده برقرار نشد، دوباره تلاش می‌شود";
-      $("pricesTitle").innerHTML='قیمت‌های ذخیره‌شده <span class="en">STORED PRICES</span>';
-      $("pricesSub").textContent="اتصال زنده برقرار نشد؛ قیمت‌های ذخیره‌شده‌ی 2027-01-01 20:21 UTC نمایش داده می‌شود و تلاش برای اتصال ادامه دارد."; }
+    if (!livePrices){ state.priceState="stored"; renderPriceStatus(); }
   });
 }
 function renderPrices(){
@@ -574,8 +963,8 @@ function renderPrices(){
     var p=prices[r.t.cg];
     var b=document.createElement("button"); b.type="button"; b.className="price-row";
     var chg=p?p.chg:0;
-    b.innerHTML='<span class="tok-ic" style="background:'+r.t.c+'">'+r.t.sym.charAt(0)+'</span>'+
-      '<span class="nm"><b>'+r.t.sym+'</b><small>'+r.t.name+' · '+r.net.fa+'</small></span>'+
+    b.innerHTML='<span class="tok-ic" style="background:'+esc(r.t.c)+'">'+esc(r.t.sym.charAt(0))+'</span>'+
+      '<span class="nm"><b>'+esc(r.t.sym)+'</b><small>'+esc(r.t.name)+' · '+esc(netName(r.net))+'</small></span>'+
       '<span class="pv"><b>'+(p?fmtUsd(p.usd):"—")+'</b><small class="'+(chg>=0?"up":"down")+'">'+(chg>=0?"+":"")+fmt(chg,2)+'%</small></span>';
     b.onclick=function(){
       if (state.net.id!==r.net.id) selectNetwork(r.net);
@@ -604,10 +993,11 @@ function loadChart(){
   .then(function(d){
     if (!d.prices || !d.prices.length) throw new Error("empty");
     state.chartPts=d.prices.map(function(x){ return {t:x[0], v:x[1]}; });
+    state.chartState="ready"; $("chartHover").textContent=t("chartHint");
     drawChart(null);
   }).catch(function(){
-    state.chartPts=[]; drawChart(null);
-    $("chartHover").textContent="داده‌ی نمودار فعلاً در دسترس نیست";
+    state.chartPts=[]; state.chartState="unavailable"; drawChart(null);
+    $("chartHover").textContent=t("chartUnavailable");
   });
 }
 function drawChart(hoverIdx){
@@ -618,8 +1008,8 @@ function drawChart(hoverIdx){
   var ctx=cv.getContext("2d"); ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
   var pts=state.chartPts;
   if (!pts.length){
-    ctx.fillStyle="#62636e"; ctx.font="14px Vazirmatn,Tahoma"; ctx.textAlign="center";
-    ctx.fillText("نمودار در حال بارگذاری…", w/2, h/2); return;
+    ctx.fillStyle="#62636e"; ctx.font="12px Vazirmatn,Tahoma"; ctx.textAlign="center";
+    ctx.fillText(state.chartState==="unavailable"?t("chartUnavailable"):t("chartLoading"), w/2, h/2); return;
   }
   var min=Infinity,max=-Infinity;
   pts.forEach(function(p){ if(p.v<min)min=p.v; if(p.v>max)max=p.v; });
@@ -639,10 +1029,10 @@ function drawChart(hoverIdx){
     var p=pts[hoverIdx];
     ctx.strokeStyle="#3a3b47"; ctx.beginPath(); ctx.moveTo(X(hoverIdx),0); ctx.lineTo(X(hoverIdx),h); ctx.stroke();
     ctx.fillStyle=col; ctx.beginPath(); ctx.arc(X(hoverIdx),Y(p.v),4.5,0,Math.PI*2); ctx.fill();
-    $("chartHover").textContent=fmtUsd(p.v)+" · "+new Date(p.t).toLocaleString("fa-IR",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+    $("chartHover").textContent=fmtUsd(p.v)+" · "+new Date(p.t).toLocaleString(locale(),{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
   }
-  $("chartMin").textContent="کمینه "+fmtUsd(min+pad);
-  $("chartMax").textContent="بیشینه "+fmtUsd(max-pad);
+  $("chartMin").textContent=t("chartMin")+" "+fmtUsd(min+pad);
+  $("chartMax").textContent=t("chartMax")+" "+fmtUsd(max-pad);
 }
 $("chart").addEventListener("pointermove",function(e){
   if (!state.chartPts.length) return;
@@ -659,38 +1049,38 @@ function currentWallet(){ return state.wallets[state.net.type]||null; }
 function updateWalletBtn(){
   var w=currentWallet(), b=$("walletBtn");
   if (w){ b.textContent=shortAddr(w); b.classList.add("connected"); }
-  else { b.textContent="اتصال کیف پول"; b.classList.remove("connected"); }
-  $("connectBtn2").textContent=w ? ("متصل: "+shortAddr(w)+" · "+state.net.wallet) : ("اتصال "+state.net.wallet);
+  else { b.textContent=t("connectWallet"); b.classList.remove("connected"); }
+  $("connectBtn2").textContent=w ? t("connected",{addr:shortAddr(w),wallet:state.net.wallet}) : t("connectNamed",{wallet:state.net.wallet});
 }
 function connectWallet(){
   var type=state.net.type;
   if (type==="solana"){
     var provider=(window.phantom&&window.phantom.solana)||window.solana;
     if (!provider || !provider.isPhantom){
-      toast("Phantom پیدا نشد؛ این صفحه را در مرورگر Phantom یا با افزونه‌ی آن باز کن.");
+      toast(t("tPhantom"));
       window.open("https://phantom.app/","_blank"); return;
     }
     provider.connect().then(function(res){
       state.wallets.solana=res.publicKey.toString();
-      updateWalletBtn(); toast("کیف پول سولانا وصل شد: "+shortAddr(state.wallets.solana));
-    }).catch(function(){ toast("اتصال لغو شد."); });
+      updateWalletBtn(); toast(t("tSolConnected",{addr:shortAddr(state.wallets.solana)}));
+    }).catch(function(){ toast(t("tCancelled")); });
   } else if (type==="evm"){
-    if (!window.ethereum){ toast("کیف پول EVM پیدا نشد؛ MetaMask یا مشابه آن را نصب کن."); window.open("https://metamask.io/","_blank"); return; }
+    if (!window.ethereum){ toast(t("tEvmNotFound")); window.open("https://metamask.io/","_blank"); return; }
     window.ethereum.request({method:"eth_requestAccounts"}).then(function(accs){
       state.wallets.evm=accs[0]; updateWalletBtn();
-      toast("کیف پول وصل شد: "+shortAddr(accs[0]));
+      toast(t("tWalletConnected",{addr:shortAddr(accs[0])}));
       if (state.net.chainId){
         window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:state.net.chainId}]})
-        .catch(function(){ toast("شبکه را در کیف پولت دستی به "+state.net.en+" عوض کن."); });
+        .catch(function(){ toast(t("tSwitchNet",{net:state.net.en})); });
       }
-    }).catch(function(){ toast("اتصال لغو شد."); });
+    }).catch(function(){ toast(t("tCancelled")); });
   } else if (type==="tron"){
-    if (!window.tronLink){ toast("TronLink پیدا نشد؛ افزونه‌ی TronLink را نصب کن."); window.open("https://www.tronlink.org/","_blank"); return; }
+    if (!window.tronLink){ toast(t("tTronNotFound")); window.open("https://www.tronlink.org/","_blank"); return; }
     window.tronLink.request({method:"tron_requestAccounts"}).then(function(){
       var addr=window.tronWeb && window.tronWeb.defaultAddress && window.tronWeb.defaultAddress.base58;
-      if (addr){ state.wallets.tron=addr; updateWalletBtn(); toast("TronLink وصل شد: "+shortAddr(addr)); }
-      else toast("در TronLink حساب را تأیید کن و دوباره بزن.");
-    }).catch(function(){ toast("اتصال لغو شد."); });
+      if (addr){ state.wallets.tron=addr; updateWalletBtn(); toast(t("tTronConnected",{addr:shortAddr(addr)})); }
+      else toast(t("tTronConfirm"));
+    }).catch(function(){ toast(t("tCancelled")); });
   }
 }
 $("walletBtn").onclick=connectWallet;
@@ -716,31 +1106,31 @@ function swapIntent(){
 }
 $("swapBtn").onclick=function(){
   var amt=parseFloat($("fromAmount").value);
-  if (!isFinite(amt)||amt<=0){ toast("اول مقدار را وارد کن."); return; }
-  if (state.from===state.to){ toast("دو توکن متفاوت انتخاب کن."); return; }
+  if (!isFinite(amt)||amt<=0){ toast(t("tEnterAmount")); return; }
+  if (state.from===state.to){ toast(t("diffTokens")); return; }
   var intent=swapIntent();
   var rows=[
-    ["شبکه · Network", state.net.fa+" ("+state.net.en+")"],
-    ["پرداخت · Pay", fmt(amt)+" "+state.from],
-    ["دریافت تخمینی · Receive", $("toAmount").value+" "+state.to],
-    ["کارمزد · Fee (1%)", $("feeLine").textContent],
-    ["حداقل دریافتی · Min.", $("minLine").textContent],
-    ["مسیر · Route", state.net.route],
-    ["کیف پول · Wallet", currentWallet()?shortAddr(currentWallet()):"هنوز وصل نشده"]
+    [t("mNetwork"), netName(state.net)+(netName(state.net)===state.net.en?"":" ("+state.net.en+")")],
+    [t("mPay"), fmt(amt)+" "+state.from],
+    [t("mReceive"), $("toAmount").value+" "+state.to],
+    [t("mFee"), $("feeLine").textContent],
+    [t("mMin"), $("minLine").textContent],
+    [t("mRoute"), state.net.route],
+    [t("mWallet"), currentWallet()?shortAddr(currentWallet()):t("walletNotConnected")]
   ];
   $("modalBody").innerHTML=rows.map(function(r){
-    return '<div class="row"><span>'+r[0]+'</span><b class="num">'+r[1]+'</b></div>';
+    return '<div class="row"><span>'+esc(r[0])+'</span><b class="num">'+esc(r[1])+'</b></div>';
   }).join("");
   $("modalBg").classList.add("open");
   $("modalConfirm").onclick=function(){
     $("modalBg").classList.remove("open");
-    if (!currentWallet()){ toast("اول کیف پول "+state.net.wallet+" را وصل کن تا خودت امضا کنی."); connectWallet(); return; }
+    if (!currentWallet()){ toast(t("tConnectFirst",{wallet:state.net.wallet})); connectWallet(); return; }
     if (tg && tg.sendData){
-      try { tg.sendData(JSON.stringify(intent)); toast("قصد سواپ به ربات فرستاده شد ✅"); return; }
+      try { tg.sendData(JSON.stringify(intent)); toast(t("tIntentSent")); return; }
       catch(e){}
     }
     copyText(JSON.stringify(intent,null,2));
-    toast("قصد سواپ کپی شد؛ در ربات AgentSwap پیستش کن تا ادامه دهیم.");
+    toast(t("tIntentCopied"));
   };
 };
 $("modalCancel").onclick=function(){ $("modalBg").classList.remove("open"); };
@@ -772,8 +1162,8 @@ $("tfBox").addEventListener("click",function(e){
 var DEX_CHAIN={solana:"solana",ethereum:"ethereum",base:"base",arbitrum:"arbitrum",polygon:"polygon",bnb:"bsc",tron:"tron"};
 $("addCustom").onclick=function(){
   var addr=$("customAddr").value.trim();
-  if (addr.length<20){ toast("آدرس قرارداد معتبر وارد کن."); return; }
-  toast("در حال پیدا کردن توکن…");
+  if (addr.length<20){ toast(t("tInvalidAddr")); return; }
+  toast(t("tFindingToken"));
   fetch("https://api.dexscreener.com/latest/dex/tokens/"+encodeURIComponent(addr))
   .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
   .then(function(d){
@@ -795,8 +1185,8 @@ $("addCustom").onclick=function(){
     state.to=sym; state.jupQuote=null;
     fillTokenSelect($("fromToken"),state.from); fillTokenSelect($("toToken"),state.to);
     $("customAddr").value=""; updateQuote(); renderPrices();
-    toast("توکن "+sym+" اضافه شد ✅");
-  }).catch(function(){ toast("توکن با این آدرس روی شبکه‌ی "+state.net.fa+" پیدا نشد."); });
+    toast(t("tTokenAdded",{sym:sym}));
+  }).catch(function(){ toast(t("tTokenNotFound",{net:netName(state.net)})); });
 };
 
 /* ---------- Alerts (in-session) ---------- */
@@ -811,16 +1201,16 @@ function fillAlertTokens(){
 function renderAlerts(){
   var box=$("alertList");
   if (!state.alerts.length){
-    box.innerHTML='<div class="empty">هنوز هشداری نداری.<br>مثلاً: SOL بالاتر از 200 دلار</div>'; return;
+    box.innerHTML='<div class="empty">'+t("alertEmpty")+'</div>'; return;
   }
   box.innerHTML="";
   state.alerts.forEach(function(a,idx){
     var p=prices[a.cg];
     var d=document.createElement("div"); d.className="alert-item"+(a.hit?" hit":"");
-    d.innerHTML='<span class="grow"><b class="num">'+a.sym+'</b> '+(a.cond==="above"?"بالاتر از":"پایین‌تر از")+
-      ' <b class="num">'+fmtUsd(a.target)+'</b>'+(p?' · الان <span class="num">'+fmtUsd(p.usd)+'</span>':'')+
-      (a.hit?' · <b style="color:var(--amber)">رسید! 🎯</b>':'')+'</span>';
-    var del=document.createElement("button"); del.type="button"; del.className="del"; del.textContent="حذف";
+    d.innerHTML='<span class="grow"><b class="num">'+esc(a.sym)+'</b> '+(a.cond==="above"?t("above"):t("below"))+
+      ' <b class="num">'+fmtUsd(a.target)+'</b>'+(p?' · '+t("now")+' <span class="num">'+fmtUsd(p.usd)+'</span>':'')+
+      (a.hit?' · <b style="color:var(--amber)">'+t("hit")+'</b>':'')+'</span>';
+    var del=document.createElement("button"); del.type="button"; del.className="del"; del.textContent=t("del");
     del.onclick=function(){ state.alerts.splice(idx,1); renderAlerts(); };
     d.appendChild(del); box.appendChild(d);
   });
@@ -831,7 +1221,7 @@ function checkAlerts(){
     var p=prices[a.cg]; if(!p||a.hit) return;
     if ((a.cond==="above"&&p.usd>=a.target)||(a.cond==="below"&&p.usd<=a.target)){
       a.hit=true; changed=true;
-      toast("🎯 هشدار قیمت: "+a.sym+" به "+fmtUsd(p.usd)+" رسید");
+      toast(t("tAlertHit",{sym:a.sym,price:fmtUsd(p.usd)}));
       if (tg && tg.HapticFeedback) { try{ tg.HapticFeedback.notificationOccurred("warning"); }catch(e){} }
     }
   });
@@ -839,11 +1229,11 @@ function checkAlerts(){
 }
 $("addAlert").onclick=function(){
   var sel=$("alertToken"), target=parseFloat($("alertPrice").value);
-  if (!isFinite(target)||target<=0){ toast("قیمت هدف معتبر وارد کن."); return; }
+  if (!isFinite(target)||target<=0){ toast(t("tInvalidTarget")); return; }
   state.alerts.push({cg:sel.value, sym:sel.options[sel.selectedIndex].dataset.sym,
                      cond:$("alertCond").value, target:target, hit:false});
   $("alertPrice").value=""; renderAlerts(); checkAlerts();
-  toast("هشدار ثبت شد 🔔");
+  toast(t("tAlertSet"));
 };
 
 /* ---------- Referral ---------- */
@@ -851,11 +1241,9 @@ function setupReferral(){
   var uid=tgUser ? tgUser.id : null;
   var link="https://t.me/agentswapbot?start=ref_"+(uid||"YOUR_ID");
   $("refLink").value=link;
-  $("refNote").textContent=uid
-    ? ("آیدی تلگرام تو: "+uid+" — لینک اختصاصی‌ات آماده است.")
-    : "این صفحه را از داخل ربات AgentSwap باز کن تا آیدی تلگرامت خودکار در لینک قرار بگیرد.";
+  $("refNote").textContent=uid ? t("refNoteId",{id:uid}) : t("refNoteNoId");
   $("shareRef").href="https://t.me/share/url?url="+encodeURIComponent(link)+
-    "&text="+encodeURIComponent("با AgentSwap روی ۷ شبکه سواپ کن — سولانا، اتریوم، Base، آربیتروم، پالیگان، BNB و ترون 👇");
+    "&text="+encodeURIComponent(t("shareText"));
 }
 function copyText(txt){
   if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt);
@@ -863,7 +1251,7 @@ function copyText(txt){
   ta.select(); try{document.execCommand("copy");}catch(e){} ta.remove();
   return Promise.resolve();
 }
-$("copyRef").onclick=function(){ copyText($("refLink").value).then(function(){ toast("لینک دعوت کپی شد ✅"); }); };
+$("copyRef").onclick=function(){ copyText($("refLink").value).then(function(){ toast(t("tRefCopied")); }); };
 
 /* ---------- Download single-file HTML ---------- */
 $("downloadBtn").onclick=function(){
@@ -871,7 +1259,7 @@ $("downloadBtn").onclick=function(){
   var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="agentswap.html";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
-  toast("فایل agentswap.html دانلود شد.");
+  toast(t("tDownloaded"));
 };
 
 /* ---------- Bottom nav active state ---------- */
@@ -880,13 +1268,55 @@ navLinks.forEach(function(a){ a.addEventListener("click",function(){
   navLinks.forEach(function(x){ x.classList.remove("active"); }); a.classList.add("active");
 }); });
 
+/* ---------- Language ---------- */
+function renderPriceStatus(){
+  if (state.priceState==="live"){
+    var time=state.priceTime?state.priceTime.toLocaleTimeString(locale(),{hour:"2-digit",minute:"2-digit",second:"2-digit"}):"";
+    $("priceStatus").textContent=t("priceStatusLive",{time:time});
+    $("pricesTitle").innerHTML=t("pricesLive")+' <span class="en">LIVE PRICES</span>';
+    $("pricesSub").textContent=t("pricesSubLive");
+  } else if (state.priceState==="stored"){
+    $("priceStatus").textContent=t("priceStatusStored");
+    $("pricesTitle").innerHTML=t("pricesStored")+' <span class="en">STORED PRICES</span>';
+    $("pricesSub").textContent=t("pricesSubStored");
+  } else {
+    $("priceStatus").textContent=t("priceLoading");
+    $("pricesTitle").innerHTML=t("prices")+' <span class="en">PRICES</span>';
+    $("pricesSub").textContent=t("pricesSubLoading");
+  }
+}
+function applyLanguage(lang){
+  if (LANGS.indexOf(lang)<0) lang="fa";
+  state.lang=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=RTL_LANGS[lang]?"rtl":"ltr";
+  document.title=t("docTitle");
+  $("langSel").value=lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent=t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML=t(el.getAttribute("data-i18n-html")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder=t(el.getAttribute("data-i18n-ph")); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria"))); });
+  try {
+    var params=new URLSearchParams(window.location.search);
+    params.set("lang",lang);
+    window.history.replaceState(null,"","?"+params.toString()+window.location.hash);
+  } catch (e) {}
+  renderNetworks();
+  $("swapSub").textContent=t("swapSub",{net:netName(state.net)+(netName(state.net)===state.net.en?"":" ("+state.net.en+")"), route:state.net.route, wallet:state.net.wallet});
+  renderPriceStatus(); renderPrices(); renderAlerts(); setupReferral();
+  updateWalletBtn(); updateQuote();
+  $("chartHover").textContent=state.chartState==="unavailable"?t("chartUnavailable"):t("chartHint");
+  drawChart(null);
+}
+$("langSel").onchange=function(){ applyLanguage(this.value); };
+
 /* ---------- Init ---------- */
-renderNetworks();
+state.lang=initialLang();
 fillTokenSelect($("fromToken"),state.from);
 fillTokenSelect($("toToken"),state.to);
 fillAlertTokens();
-renderPrices(); renderAlerts(); setupReferral();
-updateWalletBtn(); updateQuote(); loadChart(); fetchPrices();
+applyLanguage(state.lang);
+loadChart(); fetchPrices();
 setInterval(fetchPrices,60000);
 </script>
 </body>
